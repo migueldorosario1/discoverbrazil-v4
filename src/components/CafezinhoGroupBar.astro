@@ -1,0 +1,202 @@
+---
+interface Props {
+	current: 'ocafezinho' | 'riocarta' | 'gsn' | 'mundotrilhos' | 'aiatolah' | 'mapario' | 'discoverbrazil' | 'mokareader';
+}
+const { current } = Astro.props;
+
+const sites = [
+	{ key: 'ocafezinho', label: 'O Cafezinho', url: 'https://www.ocafezinho.com/' },
+	{ key: 'riocarta', label: 'Rio Carta', url: 'https://www.riocarta.com/' },
+	{ key: 'gsn', label: 'Global South News', url: 'https://globalsouth.news/' },
+	{ key: 'mundotrilhos', label: 'Mundo Trilhos', url: 'https://www.mundotrilhos.com/' },
+	{ key: 'aiatolah', label: 'Aiatolá News', url: 'https://aiatolah.com/' },
+	{ key: 'mapario', label: 'Mapa Rio', url: 'https://mapario.com.br/' },
+	{ key: 'discoverbrazil', label: 'Discover Brazil', url: 'https://www.discoverbrazil.news/' },
+	{ key: 'mokareader', label: 'Moka Reader', url: 'https://www.mokareader.com/' },
+];
+---
+
+<div class="cmg-group-bar">
+	<div class="cmg-group-bar-inner">
+		<div class="cmg-group-brands" aria-label="Cafezinho Media Group">
+			<a class="cmg-gb-lead" href="https://cafezinhomediagroup.vercel.app/" target="_blank" rel="noopener">
+				<svg class="cmg-cup-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+					<path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+					<line x1="6" y1="2" x2="6" y2="4" /><line x1="10" y1="2" x2="10" y2="4" /><line x1="14" y1="2" x2="14" y2="4" />
+				</svg>
+				<span>Cafezinho Media Group</span>
+			</a>
+			<span class="cmg-gb-sep" aria-hidden="true">|</span>
+			{sites.map((s) =>
+				s.key === current ? (
+					<a class="cmg-gb-item is-current" href={s.url}>{s.label}</a>
+				) : (
+					<a class="cmg-gb-item" href={s.url} target="_blank" rel="noopener">{s.label}</a>
+				)
+			)}
+		</div>
+
+		<details class="cmg-mob-dd" aria-label="Cafezinho Media Group">
+			<summary>
+				<svg class="cmg-cup-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+					<path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+					<line x1="6" y1="2" x2="6" y2="4" /><line x1="10" y1="2" x2="10" y2="4" /><line x1="14" y1="2" x2="14" y2="4" />
+				</svg>
+				<span>Cafezinho Media Group</span>
+				<span class="cmg-mob-caret" aria-hidden="true">&#9662;</span>
+			</summary>
+			<div class="cmg-mob-panel" role="menu">
+				<a class="cmg-mob-hub" href="https://cafezinhomediagroup.vercel.app/" target="_blank" rel="noopener">
+					<span>Portal Cafezinho Media Group</span><span>&#8599;</span>
+				</a>
+				{sites.map((s) =>
+					s.key === current ? (
+						<a class="is-current" href={s.url}><span>{s.label}</span><span>&#9679;</span></a>
+					) : (
+						<a href={s.url} target="_blank" rel="noopener"><span>{s.label}</span><span>&#8599;</span></a>
+					)
+				)}
+			</div>
+		</details>
+	</div>
+</div>
+
+<script is:inline>
+	(function () {
+		document.addEventListener('click', function (e) {
+			var d = document.querySelector('.cmg-mob-dd[open]');
+			if (d && !d.contains(e.target)) d.removeAttribute('open');
+		});
+		document.addEventListener('keydown', function (e) {
+			if (e.key === 'Escape') {
+				var d = document.querySelector('.cmg-mob-dd[open]');
+				if (d) d.removeAttribute('open');
+			}
+		});
+	})();
+</script>
+
+<style>
+	.cmg-group-bar {
+		background: #1B1311;
+		color: #F4EFEA;
+		border-bottom: 2px solid #C81E2B;
+		padding: 6px 16px;
+		font-family: 'Inter', system-ui, -apple-system, sans-serif;
+		font-size: 12px;
+		position: relative;
+		z-index: 1050;
+	}
+	.cmg-group-bar-inner {
+		max-width: 1240px;
+		margin: 0 auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+	}
+	.cmg-group-brands {
+		display: flex;
+		align-items: center;
+		gap: 7px;
+		flex-wrap: wrap;
+	}
+	.cmg-gb-lead {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		color: #FFFFFF;
+		font-weight: 800;
+		letter-spacing: 0.02em;
+		text-decoration: none;
+		padding: 3px 9px 3px 7px;
+		border-radius: 4px;
+		background: #C81E2B;
+		white-space: nowrap;
+	}
+	.cmg-gb-lead:hover { background: #A51621; color: #FFFFFF; }
+	.cmg-cup-ico { flex-shrink: 0; color: #FFE8D6; }
+	.cmg-gb-sep { color: rgba(255, 255, 255, 0.28); }
+	.cmg-gb-item {
+		color: rgba(244, 239, 234, 0.86);
+		text-decoration: none;
+		font-weight: 700;
+		padding: 2px 6px;
+		border-radius: 4px;
+		transition: all 0.15s;
+		white-space: nowrap;
+	}
+	.cmg-gb-item:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.12); }
+	.cmg-gb-item.is-current {
+		color: #FFFFFF;
+		background: #0B3C5D;
+		border: 1px solid #C87D20;
+	}
+	.cmg-mob-dd { display: none; position: relative; }
+	.cmg-mob-dd > summary {
+		list-style: none;
+		cursor: pointer;
+		user-select: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		color: #FFFFFF;
+		font-weight: 800;
+		font-size: 12px;
+		letter-spacing: 0.02em;
+		padding: 4px 10px 4px 8px;
+		border-radius: 4px;
+		background: #C81E2B;
+		white-space: nowrap;
+	}
+	.cmg-mob-dd > summary::-webkit-details-marker { display: none; }
+	.cmg-mob-caret { font-size: 10px; opacity: 0.9; transition: transform 0.18s; margin-left: 2px; }
+	.cmg-mob-dd[open] .cmg-mob-caret { transform: rotate(180deg); }
+	.cmg-mob-panel {
+		position: absolute;
+		top: calc(100% + 8px);
+		left: 0;
+		min-width: 245px;
+		max-width: calc(100vw - 32px);
+		background: #1B1311;
+		border: 1px solid rgba(255, 255, 255, 0.18);
+		border-top: 2px solid #C81E2B;
+		border-radius: 8px;
+		box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+		padding: 6px;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		z-index: 1200;
+	}
+	.cmg-mob-panel a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 9px 11px;
+		border-radius: 5px;
+		font-size: 13px;
+		font-weight: 700;
+		color: #F4EFEA;
+		text-decoration: none;
+	}
+	.cmg-mob-panel a:hover, .cmg-mob-panel a:active { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+	.cmg-mob-panel a.cmg-mob-hub {
+		color: #FFD7B5;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+		border-radius: 5px 5px 0 0;
+		margin-bottom: 3px;
+		font-size: 12.5px;
+	}
+	.cmg-mob-panel a.is-current {
+		background: #0B3C5D;
+		border: 1px solid #C87D20;
+		color: #FFFFFF;
+	}
+	@media (max-width: 767px) {
+		.cmg-group-brands { display: none; }
+		.cmg-mob-dd { display: block; }
+	}
+</style>
