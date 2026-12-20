@@ -2,6 +2,7 @@
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
+import DualRatingCard from '../../components/DualRatingCard.astro';
 import { SITE_TITLE } from '../../consts';
 import curatedData from '../../data/curated_bars.json';
 
@@ -26,7 +27,37 @@ const criteria = [
 ];
 
 const mapsQuery = encodeURIComponent(`${bar.name}, ${bar.address || ''}, ${bar.cityName}, ${bar.state}, Brazil`);
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+const mapsUrl = bar.google_places?.maps_url || `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+const officialWebsite = bar.google_places?.website_url || bar.website || '';
+
+const barJsonLd: Record<string, unknown> = {
+	'@context': 'https://schema.org',
+	'@type': 'BarOrPub',
+	name: bar.name,
+	description: bar.desc_en,
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: bar.address || bar.neighborhood,
+		addressLocality: bar.cityName,
+		addressRegion: bar.state,
+		addressCountry: 'BR',
+	},
+	geo: {
+		'@type': 'GeoCoordinates',
+		latitude: bar.lat,
+		longitude: bar.lng,
+	},
+	url: `https://www.discoverbrazil.news/bars/${bar.id}/`,
+};
+if (bar.google_places?.rating && bar.google_places?.user_ratings_total) {
+	barJsonLd.aggregateRating = {
+		'@type': 'AggregateRating',
+		ratingValue: bar.google_places.rating,
+		reviewCount: bar.google_places.user_ratings_total,
+		bestRating: 5,
+		worstRating: 1,
+	};
+}
 ---
 
 <!doctype html>
@@ -40,28 +71,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
 			rel="stylesheet"
 			href="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.css"
 		/>
-		<script
-			type="application/ld+json"
-			set:html={JSON.stringify({
-				'@context': 'https://schema.org',
-				'@type': 'BarOrPub',
-				name: bar.name,
-				description: bar.desc_en,
-				address: {
-					'@type': 'PostalAddress',
-					streetAddress: bar.address || bar.neighborhood,
-					addressLocality: bar.cityName,
-					addressRegion: bar.state,
-					addressCountry: 'BR',
-				},
-				geo: {
-					'@type': 'GeoCoordinates',
-					latitude: bar.lat,
-					longitude: bar.lng,
-				},
-				url: `https://www.discoverbrazil.news/bars/${bar.id}/`,
-			})}
-		/>
+		<script type="application/ld+json" set:html={JSON.stringify(barJsonLd)} />
 		<style>
 			main {
 				width: min(1080px, calc(100% - 2em));
@@ -351,47 +361,16 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
 						</div>
 					</section>
 
-					<section class="card">
-						<h2 data-en="Editorial Evaluation (5 Axes)" data-pt="Avaliação Editorial (5 Critérios)">
-							Editorial Evaluation (5 Axes)
-						</h2>
-						<div class="dual-score">
-							<div class="score-tile is-ed">
-								<span class="score-lbl" data-en="Discover Brazil" data-pt="Nota Discover Brazil">
-									Discover Brazil
-								</span>
-								<span class="score-num">{bar.rating_editorial.toFixed(1)}</span>
-								<span class="score-sub" data-en="out of 10" data-pt="de 10 pontos">out of 10</span>
-							</div>
-							<div class="score-tile">
-								<span class="score-lbl">Google Places</span>
-								<span class="score-num">
-									{bar.google_places?.rating ? `★ ${bar.google_places.rating}` : 'Fase 2'}
-								</span>
-								<span
-									class="score-sub"
-									data-en={bar.google_places?.user_ratings_total ? `${bar.google_places.user_ratings_total} reviews` : 'Official API live next'}
-									data-pt={bar.google_places?.user_ratings_total ? `${bar.google_places.user_ratings_total} avaliações` : 'Integração oficial na Fase 2'}
-								>
-									{bar.google_places?.user_ratings_total ? `${bar.google_places.user_ratings_total} reviews` : 'Official API live next'}
-								</span>
-							</div>
-						</div>
-
-						<div class="axes-list">
-							{criteria.map((c) => (
-								<div class="axis-row">
-									<div class="axis-top">
-										<span data-en={c.en} data-pt={c.pt}>{c.en}</span>
-										<span>{c.val.toFixed(1)} / 10</span>
-									</div>
-									<div class="axis-track">
-										<div class="axis-fill" style={`width:${Math.min(100, Math.round(c.val * 10))}%`}></div>
-									</div>
-								</div>
-							))}
-						</div>
-					</section>
+					<DualRatingCard
+						barName={bar.name}
+						cityName={bar.cityName}
+						state={bar.state}
+						address={bar.address}
+						editorialScore={bar.rating_editorial}
+						scores={bar.scores}
+						googlePlaces={bar.google_places}
+						website={officialWebsite}
+					/>
 				</div>
 
 				<aside>
@@ -411,10 +390,10 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
 							>
 								Open in Google Maps ↗
 							</a>
-							{bar.website && (
+							{officialWebsite && (
 								<a
 									class="action-btn secondary"
-									href={bar.website}
+									href={officialWebsite}
 									target="_blank"
 									rel="noopener"
 									data-en="Official Bar Website ↗"

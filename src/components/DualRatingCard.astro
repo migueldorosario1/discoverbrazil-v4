@@ -1,0 +1,436 @@
+---
+interface GooglePlacesData {
+	place_id?: string | null;
+	rating?: number | null;
+	user_ratings_total?: number | null;
+	maps_url?: string | null;
+	website_url?: string | null;
+	hours?: string[] | null;
+	updated_utc?: string | null;
+	status?: string | null;
+}
+
+interface BarScores {
+	autenticidade?: number;
+	ambiente?: number;
+	comida_bebida?: number;
+	custo_beneficio?: number;
+	hospitalidade?: number;
+}
+
+interface Props {
+	barName: string;
+	cityName: string;
+	state: string;
+	address?: string;
+	editorialScore: number;
+	scores?: BarScores;
+	googlePlaces?: GooglePlacesData | null;
+	website?: string;
+}
+
+const {
+	barName,
+	cityName,
+	state,
+	address = '',
+	editorialScore,
+	scores = {},
+	googlePlaces = null,
+	website = '',
+} = Astro.props;
+
+const criteria = [
+	{ key: 'autenticidade', en: 'Authenticity', pt: 'Autenticidade', val: scores.autenticidade ?? 9.0 },
+	{ key: 'ambiente', en: 'Atmosphere & Music', pt: 'Ambiente & Música', val: scores.ambiente ?? 9.0 },
+	{ key: 'comida_bebida', en: 'Food & Drinks', pt: 'Comida & Bebida', val: scores.comida_bebida ?? 9.0 },
+	{ key: 'custo_beneficio', en: 'Value for Money', pt: 'Custo-Benefício', val: scores.custo_beneficio ?? 9.0 },
+	{ key: 'hospitalidade', en: 'Hospitality', pt: 'Hospitalidade', val: scores.hospitalidade ?? 9.0 },
+];
+
+const hasGoogleRating = typeof googlePlaces?.rating === 'number' && googlePlaces.rating > 0;
+const gpRating = hasGoogleRating ? Number(googlePlaces!.rating) : null;
+const gpCount = googlePlaces?.user_ratings_total ?? null;
+const fullStars = gpRating ? Math.round(gpRating) : 0;
+
+const mapsFallback = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+	`${barName}, ${address}, ${cityName}, ${state}, Brazil`,
+)}`;
+const mapsUrl = googlePlaces?.maps_url || mapsFallback;
+const officialSite = googlePlaces?.website_url || website || '';
+
+const sealEn =
+	editorialScore >= 9.6
+		? 'Essential Landmark'
+		: editorialScore >= 9.3
+			? 'Editors’ Choice'
+			: 'Curated Classic';
+const sealPt =
+	editorialScore >= 9.6
+		? 'Patrimônio Imperdível'
+		: editorialScore >= 9.3
+			? 'Escolha da Redação'
+			: 'Clássico Curado';
+---
+
+<section class="dual-card" aria-label="Dual Rating System">
+	<div class="dual-head">
+		<span
+			class="dual-kicker"
+			data-en="Dual Rating System · Editorial + Google Places"
+			data-pt="Sistema Duplo de Avaliação · Editorial + Google Places"
+		>
+			Dual Rating System · Editorial + Google Places
+		</span>
+		<h2
+			data-en="Discover Brazil Score vs. Public Reviews"
+			data-pt="Nota Discover Brazil × Avaliações do Público"
+		>
+			Discover Brazil Score vs. Public Reviews
+		</h2>
+	</div>
+
+	<div class="dual-panels">
+		<!-- Editorial Panel -->
+		<div class="score-panel is-editorial">
+			<div class="panel-top">
+				<span class="panel-tag" data-en="Discover Brazil Editorial" data-pt="Curadoria Discover Brazil">
+					Discover Brazil Editorial
+				</span>
+				<span class="panel-seal" data-en={sealEn} data-pt={sealPt}>{sealEn}</span>
+			</div>
+			<div class="big-score-row">
+				<span class="big-num">{editorialScore.toFixed(1)}</span>
+				<span class="big-denom">/ 10</span>
+			</div>
+			<p
+				class="panel-note"
+				data-en="Independent 5-axis journalism score — zero paid listings."
+				data-pt="Nota jornalística independente em 5 critérios — sem jabá ou anúncio pago."
+			>
+				Independent 5-axis journalism score — zero paid listings.
+			</p>
+		</div>
+
+		<!-- Google Places Panel -->
+		<div class="score-panel is-google">
+			<div class="panel-top">
+				<span class="panel-tag is-gp">Google Places</span>
+				<span
+					class="panel-attr"
+					data-en="Verified Maps Link"
+					data-pt="Link Direto Maps"
+				>
+					Verified Maps Link
+				</span>
+			</div>
+
+			{hasGoogleRating && gpRating !== null ? (
+				<>
+					<div class="big-score-row">
+						<span class="big-num is-gp-num">{gpRating.toFixed(1)}</span>
+						<span class="stars-row" aria-label={`${gpRating} out of 5 stars`}>
+							{[1, 2, 3, 4, 5].map((n) => (
+								<span class={n <= fullStars ? 'star on' : 'star'}>★</span>
+							))}
+						</span>
+					</div>
+					<p class="panel-note">
+						{gpCount ? (
+							<>
+								<strong>{gpCount.toLocaleString('pt-BR')}</strong>{' '}
+								<span data-en="Google user reviews" data-pt="avaliações no Google">Google user reviews</span>
+							</>
+						) : (
+							<span data-en="Live rating via Google Places API" data-pt="Nota oficial via Google Places API">
+								Live rating via Google Places API
+							</span>
+						)}
+					</p>
+				</>
+			) : (
+				<>
+					<div class="gp-live-cta">
+						<span class="gp-star-icon" aria-hidden="true">★</span>
+						<span
+							data-en="Check live ratings, photos & hours on Google Maps"
+							data-pt="Confira nota ao vivo, fotos e horários no Google Maps"
+						>
+							Check live ratings, photos & hours on Google Maps
+						</span>
+					</div>
+					<p
+						class="panel-note"
+						data-en="Official Google Places API sync ready for automated 30-day refresh."
+						data-pt="Sincronização oficial via Google Places API pronta para atualização automática."
+					>
+						Official Google Places API sync ready for automated 30-day refresh.
+					</p>
+				</>
+			)}
+
+			<div class="gp-links">
+				<a
+					class="gp-btn primary"
+					href={mapsUrl}
+					target="_blank"
+					rel="noopener"
+					data-en="Open on Google Maps ↗"
+					data-pt="Abrir no Google Maps ↗"
+				>
+					Open on Google Maps ↗
+				</a>
+				{officialSite && (
+					<a
+						class="gp-btn secondary"
+						href={officialSite}
+						target="_blank"
+						rel="noopener"
+						data-en="Bar Website ↗"
+						data-pt="Site do Bar ↗"
+					>
+						Bar Website ↗
+					</a>
+				)}
+			</div>
+		</div>
+	</div>
+
+	<div class="axes-grid">
+		{criteria.map((c) => (
+			<div class="axis-row">
+				<div class="axis-top">
+					<span data-en={c.en} data-pt={c.pt}>{c.en}</span>
+					<span>{c.val.toFixed(1)} / 10</span>
+				</div>
+				<div class="axis-track">
+					<div class="axis-fill" style={`width:${Math.min(100, Math.round(c.val * 10))}%`}></div>
+				</div>
+			</div>
+		))}
+	</div>
+
+	{googlePlaces?.hours && googlePlaces.hours.length > 0 && (
+		<details class="gp-hours">
+			<summary data-en="Opening hours (Google Places)" data-pt="Horários de funcionamento (Google Places)">
+				Opening hours (Google Places)
+			</summary>
+			<ul>
+				{googlePlaces.hours.map((line) => (
+					<li>{line}</li>
+				))}
+			</ul>
+		</details>
+	)}
+</section>
+
+<style>
+	.dual-card {
+		background: #ffffff;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 14px;
+		padding: 1.4rem;
+		margin-bottom: 1.25rem;
+	}
+	.dual-head {
+		margin-bottom: 1rem;
+	}
+	.dual-kicker {
+		display: block;
+		font-size: 0.72rem;
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.09em;
+		color: #d9822b;
+		margin-bottom: 0.25rem;
+	}
+	.dual-head h2 {
+		font-size: 1.25rem;
+		color: #073d26;
+		margin: 0;
+	}
+	.dual-panels {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.9rem;
+		margin-bottom: 1.2rem;
+	}
+	.score-panel {
+		border-radius: 12px;
+		padding: 1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+	.score-panel.is-editorial {
+		background: #e8f3ee;
+		border: 1px solid rgba(11, 93, 59, 0.26);
+	}
+	.score-panel.is-google {
+		background: #faf8f4;
+		border: 1px solid #e2dcd1;
+	}
+	.panel-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.4rem;
+		flex-wrap: wrap;
+	}
+	.panel-tag {
+		font-size: 0.72rem;
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.07em;
+		color: #073d26;
+	}
+	.panel-tag.is-gp {
+		color: #1f4e79;
+	}
+	.panel-seal {
+		font-size: 0.72rem;
+		font-weight: 700;
+		background: #0b5d3b;
+		color: #ffffff;
+		padding: 0.14rem 0.55rem;
+		border-radius: 999px;
+	}
+	.panel-attr {
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: #586676;
+	}
+	.big-score-row {
+		display: flex;
+		align-items: baseline;
+		gap: 0.35rem;
+	}
+	.big-num {
+		font-size: 2rem;
+		font-weight: 800;
+		color: #073d26;
+		line-height: 1.05;
+	}
+	.big-num.is-gp-num {
+		color: #14191f;
+	}
+	.big-denom {
+		font-size: 0.95rem;
+		font-weight: 700;
+		color: #4a6358;
+	}
+	.stars-row {
+		font-size: 1.15rem;
+		letter-spacing: 1px;
+	}
+	.star {
+		color: #d6d0c4;
+	}
+	.star.on {
+		color: #e08e1b;
+	}
+	.gp-live-cta {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-weight: 700;
+		font-size: 0.92rem;
+		color: #1c2630;
+		line-height: 1.35;
+	}
+	.gp-star-icon {
+		color: #e08e1b;
+		font-size: 1.35rem;
+		line-height: 1;
+	}
+	.panel-note {
+		margin: 0;
+		font-size: 0.8rem;
+		color: #51606e;
+		line-height: 1.4;
+	}
+	.gp-links {
+		margin-top: auto;
+		padding-top: 0.35rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+	}
+	.gp-btn {
+		font-size: 0.8rem;
+		font-weight: 700;
+		padding: 0.42rem 0.72rem;
+		border-radius: 8px;
+		text-decoration: none;
+		display: inline-flex;
+		align-items: center;
+	}
+	.gp-btn.primary {
+		background: #0b5d3b;
+		color: #ffffff;
+	}
+	.gp-btn.primary:hover {
+		background: #073d26;
+		color: #ffffff;
+	}
+	.gp-btn.secondary {
+		background: #ffffff;
+		color: #14191f;
+		border: 1px solid #cfc8bc;
+	}
+	.gp-btn.secondary:hover {
+		border-color: #0b5d3b;
+		color: #0b5d3b;
+	}
+	.axes-grid {
+		display: flex;
+		flex-direction: column;
+		gap: 0.62rem;
+	}
+	.axis-row {
+		display: flex;
+		flex-direction: column;
+		gap: 0.22rem;
+	}
+	.axis-top {
+		display: flex;
+		justify-content: space-between;
+		font-size: 0.86rem;
+		font-weight: 700;
+		color: #1c2630;
+	}
+	.axis-track {
+		height: 8px;
+		border-radius: 999px;
+		background: #ece8e0;
+		overflow: hidden;
+	}
+	.axis-fill {
+		height: 100%;
+		background: linear-gradient(90deg, #0b5d3b, #d9822b);
+		border-radius: 999px;
+	}
+	.gp-hours {
+		margin-top: 1rem;
+		background: #faf8f4;
+		border: 1px solid #e4dfd5;
+		border-radius: 10px;
+		padding: 0.65rem 0.9rem;
+		font-size: 0.85rem;
+	}
+	.gp-hours summary {
+		cursor: pointer;
+		font-weight: 700;
+		color: #073d26;
+	}
+	.gp-hours ul {
+		margin: 0.5rem 0 0;
+		padding-left: 1.1rem;
+		line-height: 1.5;
+	}
+	@media (max-width: 720px) {
+		.dual-panels {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

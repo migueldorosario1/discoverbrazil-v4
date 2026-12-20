@@ -593,10 +593,10 @@ const payload = JSON.stringify({
 
 			<p
 				class="osm-credit"
-				data-en="Open bar location layer powered by OpenStreetMap contributors (ODbL) via Overpass API, enriched with Discover Brazil independent editorial curation. Google Places live ratings integration launches in Phase 2."
-				data-pt="Camada aberta de localização alimentada por colaboradores do OpenStreetMap (ODbL) via Overpass API, enriquecida pela curadoria editorial independente do Discover Brazil. A integração ao vivo com a Google Places API entra na Fase 2."
+				data-en="Open bar location layer powered by OpenStreetMap contributors (ODbL) via Overpass API, enriched with Discover Brazil independent 5-axis editorial curation and official Google Places API integration."
+				data-pt="Camada aberta de localização alimentada por colaboradores do OpenStreetMap (ODbL) via Overpass API, enriquecida pela curadoria editorial independente em 5 critérios do Discover Brazil e integração oficial com a Google Places API."
 			>
-				Open bar location layer powered by OpenStreetMap contributors (ODbL) via Overpass API, enriched with Discover Brazil independent editorial curation. Google Places live ratings integration launches in Phase 2.
+				Open bar location layer powered by OpenStreetMap contributors (ODbL) via Overpass API, enriched with Discover Brazil independent 5-axis editorial curation and official Google Places API integration.
 			</p>
 		</main>
 		<Footer />
@@ -715,11 +715,11 @@ const payload = JSON.stringify({
 					if (elGpScore && elGpSub) {
 						var gp = bar.google_places || {};
 						if (gp.rating) {
-							elGpScore.textContent = '★ ' + gp.rating;
-							elGpSub.textContent = (gp.user_ratings_total || 0) + (lang === 'pt' ? ' avaliações' : ' reviews');
+							elGpScore.textContent = '★ ' + Number(gp.rating).toFixed(1) + ' / 5';
+							elGpSub.textContent = (gp.user_ratings_total || 0) + (lang === 'pt' ? ' avaliações Google' : ' Google reviews');
 						} else {
-							elGpScore.textContent = 'Fase 2';
-							elGpSub.textContent = lang === 'pt' ? 'Integração Google Places API' : 'Google Places API next';
+							elGpScore.textContent = '★ Maps';
+							elGpSub.textContent = lang === 'pt' ? 'Ver notas ao vivo no Maps ↗' : 'View live reviews on Maps ↗';
 						}
 					}
 
@@ -792,18 +792,20 @@ const payload = JSON.stringify({
 							elActions.appendChild(aProfile);
 						}
 						var q = encodeURIComponent(bar.name + ', ' + (bar.cityName || '') + ', ' + bar.state + ', Brazil');
+						var gpMaps = (bar.google_places && bar.google_places.maps_url) || ('https://www.google.com/maps/search/?api=1&query=' + q);
 						var aMaps = document.createElement('a');
 						aMaps.className = bar.source === 'curated' ? 'd-btn d-btn-secondary' : 'd-btn d-btn-primary';
-						aMaps.href = 'https://www.google.com/maps/search/?api=1&query=' + q;
+						aMaps.href = gpMaps;
 						aMaps.target = '_blank';
 						aMaps.rel = 'noopener';
 						aMaps.textContent = lang === 'pt' ? 'Abrir no Google Maps ↗' : 'Open in Google Maps ↗';
 						elActions.appendChild(aMaps);
 
-						if (bar.website) {
+						var siteHref = (bar.google_places && bar.google_places.website_url) || bar.website;
+						if (siteHref) {
 							var aWeb = document.createElement('a');
 							aWeb.className = 'd-btn d-btn-secondary';
-							aWeb.href = bar.website;
+							aWeb.href = siteHref;
 							aWeb.target = '_blank';
 							aWeb.rel = 'noopener';
 							aWeb.textContent = lang === 'pt' ? 'Site / Instagram do Bar ↗' : 'Bar Website / Instagram ↗';
