@@ -1,0 +1,152 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import BrazilInteractiveMap from '../components/BrazilInteractiveMap.astro';
+import { SITE_TITLE } from '../consts';
+import mapData from '../data/brazil_map.json';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Interactive Brazil Map · Mapa Interativo do Brasil | ${SITE_TITLE}`}
+			description="Interactive map of Brazil featuring all 5 macro-regions, major capitals, iconic destinations and curated guides to historic bars and local culture."
+		/>
+		<style>
+			main {
+				width: min(1240px, calc(100% - 2em));
+				max-width: 1240px;
+			}
+			.atlas-head {
+				margin-bottom: 1.5rem;
+			}
+			.atlas-head h1 {
+				margin-bottom: 0.4rem;
+				color: #073d26;
+			}
+			.atlas-head p {
+				color: #586676;
+				max-width: 780px;
+				margin: 0;
+			}
+			.dest-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+				gap: 1rem;
+				margin-top: 1.5rem;
+			}
+			.dest-card {
+				background: #ffffff;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 12px;
+				padding: 1.1rem;
+				display: flex;
+				flex-direction: column;
+				gap: 0.45rem;
+			}
+			.dest-top {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 0.5rem;
+			}
+			.dest-card h3 {
+				margin: 0;
+				font-size: 1.12rem;
+			}
+			.dest-uf {
+				font-size: 0.76rem;
+				font-weight: 800;
+				background: #e8f3ee;
+				color: #0b5d3b;
+				padding: 0.16rem 0.55rem;
+				border-radius: 999px;
+			}
+			.dest-vibe {
+				margin: 0;
+				font-size: 0.82rem;
+				font-weight: 700;
+				color: #b46214;
+			}
+			.dest-desc {
+				margin: 0;
+				font-size: 0.9rem;
+				color: #3a4654;
+				line-height: 1.5;
+			}
+			.dest-links {
+				margin-top: auto;
+				padding-top: 0.5rem;
+				display: flex;
+				gap: 0.75rem;
+				font-size: 0.86rem;
+				font-weight: 700;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="atlas-head">
+				<h1
+					data-en="Interactive Atlas of Real Brazil"
+					data-pt="Atlas Interativo do Brasil de Verdade"
+				>
+					Interactive Atlas of Real Brazil
+				</h1>
+				<p
+					data-en="Filter by macro-region, explore 20 capitals and iconic destinations, and jump straight into curated botecos, street food and neighborhood stories."
+					data-pt="Filtre por macro-região, explore 20 capitais e destinos emblemáticos e salte direto para os botecos curados, gastronomia de rua e histórias locais."
+				>
+					Filter by macro-region, explore 20 capitals and iconic destinations, and jump straight into curated botecos, street food and neighborhood stories.
+				</p>
+			</div>
+
+			<BrazilInteractiveMap compact={false} />
+
+			<section aria-label="Destination directory">
+				<h2
+					data-en="Featured Capitals & Destinations"
+					data-pt="Capitais e Destinos em Destaque"
+				>
+					Featured Capitals & Destinations
+				</h2>
+				<div class="dest-grid">
+					{mapData.destinations.map((d) => (
+						<article class="dest-card">
+							<div class="dest-top">
+								<h3>{d.name}</h3>
+								<span class="dest-uf">{d.state}</span>
+							</div>
+							<p class="dest-vibe" data-en={d.vibe_en} data-pt={d.vibe_pt}>{d.vibe_en}</p>
+							<p class="dest-desc" data-en={d.tagline_en} data-pt={d.tagline_pt}>{d.tagline_en}</p>
+							<div class="dest-links">
+								{d.foodSlug && (
+									<a
+										href={`/food/${d.foodSlug}`}
+										data-en="Bars & Food Guide →"
+										data-pt="Guia de Bares →"
+									>
+										Bars & Food Guide →
+									</a>
+								)}
+								<a
+									href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.name}, ${d.state}, Brazil`)}`}
+									target="_blank"
+									rel="noopener"
+									data-en="Google Maps ↗"
+									data-pt="Google Maps ↗"
+								>
+									Google Maps ↗
+								</a>
+							</div>
+						</article>
+					))}
+				</div>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>

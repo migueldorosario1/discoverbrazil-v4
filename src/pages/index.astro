@@ -5,6 +5,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import BrazilInteractiveMap from '../components/BrazilInteractiveMap.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import destaquesAll from '../data/destaques.json';
 import destaquesCfg from '../data/destaques_config.json';
@@ -327,14 +328,16 @@ const posts = _todosPosts.filter((post) => !_urlsDestaque.has(`/blog/${post.id}/
 					</a>
 					<a
 						class="db-btn-ghost"
-						href="/about"
-						data-en="About the Project"
-						data-pt="Sobre o Projeto"
+						href="/map"
+						data-en="Interactive Brazil Map"
+						data-pt="Mapa Interativo do Brasil"
 					>
-						About the Project
+						Interactive Brazil Map
 					</a>
 				</div>
 			</section>
+
+			<BrazilInteractiveMap compact={true} />
 
 			{destaques.length > 0 && (
 			<section class="featured-voices">

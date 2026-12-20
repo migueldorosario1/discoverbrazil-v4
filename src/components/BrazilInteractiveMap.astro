@@ -1,0 +1,622 @@
+---
+import mapData from '../data/brazil_map.json';
+import foodData from '../data/bars_food_by_city.json';
+
+interface Props {
+	compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+
+const foodBySlug = new Map(foodData.cities.map((c) => [c.slug, c]));
+
+const enrichedDestinations = mapData.destinations.map((d) => {
+	const foodCity = d.foodSlug ? foodBySlug.get(d.foodSlug) : undefined;
+	return {
+		...d,
+		venuesCount: foodCity ? foodCity.venues.length : 0,
+		sampleVenues: foodCity
+			? foodCity.venues.slice(0, 3).map((v) => ({
+					name: v.name,
+					neighborhood: v.neighborhood,
+					type: v.type,
+				}))
+			: [],
+	};
+});
+
+const payload = JSON.stringify({
+	regions: mapData.regions,
+	destinations: enrichedDestinations,
+});
+
+const mapId = compact ? 'db-map-home' : 'db-map-full';
+---
+
+<link
+	rel="stylesheet"
+	href="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.css"
+/>
+
+<section class={`db-map-section ${compact ? 'is-compact' : 'is-full'}`} aria-label="Interactive Brazil Map">
+	<div class="db-map-header">
+		<div>
+			<span
+				class="db-map-kicker"
+				data-en="Interactive Cartography · OpenStreetMap / MapLibre"
+				data-pt="Cartografia Interativa · OpenStreetMap / MapLibre"
+			>
+				Interactive Cartography · OpenStreetMap / MapLibre
+			</span>
+			<h2
+				data-en="Explore Brazil on the Map"
+				data-pt="Explore o Brasil no Mapa Interativo"
+			>
+				Explore Brazil on the Map
+			</h2>
+			<p
+				class="db-map-sub"
+				data-en="Click any capital or destination pin to see local culture, neighborhoods and curated bars."
+				data-pt="Clique em qualquer capital ou destino para abrir a alma local, os bairros e os bares curados."
+			>
+				Click any capital or destination pin to see local culture, neighborhoods and curated bars.
+			</p>
+		</div>
+		{compact && (
+			<a
+				href="/map"
+				class="db-map-expand"
+				data-en="Open Full Map →"
+				data-pt="Abrir Mapa Completo →"
+			>
+				Open Full Map →
+			</a>
+		)}
+	</div>
+
+	<div class="db-map-controls" role="toolbar" aria-label="Region filters">
+		{mapData.regions.map((r) => (
+			<button
+				type="button"
+				class={`db-reg-btn ${r.id === 'all' ? 'is-active' : ''}`}
+				data-region-btn={r.id}
+				data-en={r.name_en}
+				data-pt={r.name_pt}
+			>
+				{r.name_en}
+			</button>
+		))}
+		<button
+			type="button"
+			class="db-reg-btn db-reg-bars"
+			data-bars-only="false"
+			data-en="🍺 Curated Bar Guides (10)"
+			data-pt="🍺 Com Guia de Bares (10)"
+		>
+			🍺 Curated Bar Guides (10)
+		</button>
+	</div>
+
+	<div class="db-map-grid">
+		<div class="db-map-stage">
+			<div id={mapId} class="db-map-canvas" data-map-canvas></div>
+			<div class="db-map-legend" aria-hidden="true">
+				<span class="leg-item">
+					<i class="leg-dot leg-bar"></i>
+					<span data-en="Capital with Bar Guide" data-pt="Capital com Guia de Bares">Capital with Bar Guide</span>
+				</span>
+				<span class="leg-item">
+					<i class="leg-dot leg-polo"></i>
+					<span data-en="Iconic Destination" data-pt="Destino Emblemático">Iconic Destination</span>
+				</span>
+			</div>
+		</div>
+
+		<aside class="db-map-panel" data-map-panel aria-live="polite">
+			<div class="db-panel-badge" data-panel-region>Southeast · Sudeste</div>
+			<h3 class="db-panel-title" data-panel-title>Rio de Janeiro, RJ</h3>
+			<p class="db-panel-vibe" data-panel-vibe></p>
+			<p class="db-panel-desc" data-panel-desc></p>
+
+			<div class="db-panel-venues" data-panel-venues hidden>
+				<h4
+					data-en="Featured bars & stops"
+					data-pt="Bares e paradas em destaque"
+				>
+					Featured bars & stops
+				</h4>
+				<ul data-panel-venues-list></ul>
+			</div>
+
+			<div class="db-panel-actions" data-panel-actions></div>
+		</aside>
+	</div>
+</section>
+
+<script type="application/json" id={`${mapId}-data`} set:html={payload}></script>
+<script src="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.js" is:inline></script>
+
+<script is:inline define:vars={{ mapId }}>
+	(function () {
+		function initBrazilMap() {
+			var container = document.getElementById(mapId);
+			var dataEl = document.getElementById(mapId + '-data');
+			if (!container || !dataEl || typeof window.maplibregl === 'undefined') return;
+			if (container.dataset.initialized === '1') return;
+			container.dataset.initialized = '1';
+
+			var root = container.closest('.db-map-section');
+			var data = JSON.parse(dataEl.textContent || '{}');
+			var regions = data.regions || [];
+			var destinations = data.destinations || [];
+
+			var activeRegion = 'all';
+			var barsOnly = false;
+			var selectedSlug = 'rio-de-janeiro';
+
+			var primaryStyle = 'https://tiles.openfreemap.org/styles/liberty';
+			var fallbackStyle = 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json';
+			var usedFallback = false;
+
+			var map = new window.maplibregl.Map({
+				container: container,
+				style: primaryStyle,
+				center: [-52.5, -14.5],
+				zoom: window.innerWidth < 720 ? 2.8 : 3.4,
+				minZoom: 2.3,
+				maxZoom: 14,
+				attributionControl: true,
+			});
+
+			map.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+
+			map.on('error', function () {
+				if (!usedFallback) {
+					usedFallback = true;
+					map.setStyle(fallbackStyle);
+				}
+			});
+
+			var markers = [];
+
+			function getLang() {
+				return (window.getDiscoverLang && window.getDiscoverLang()) || document.documentElement.dataset.lang || 'en';
+			}
+
+			function renderPanel(dest) {
+				if (!dest || !root) return;
+				selectedSlug = dest.slug;
+				var lang = getLang();
+				var reg = regions.find(function (r) { return r.id === dest.region; });
+
+				var elReg = root.querySelector('[data-panel-region]');
+				var elTitle = root.querySelector('[data-panel-title]');
+				var elVibe = root.querySelector('[data-panel-vibe]');
+				var elDesc = root.querySelector('[data-panel-desc]');
+				var elVenuesBox = root.querySelector('[data-panel-venues]');
+				var elVenuesList = root.querySelector('[data-panel-venues-list]');
+				var elActions = root.querySelector('[data-panel-actions]');
+
+				if (elReg) elReg.textContent = (reg ? (lang === 'pt' ? reg.name_pt : reg.name_en) : dest.region) + ' · ' + dest.state;
+				if (elTitle) elTitle.textContent = dest.name + ', ' + dest.state;
+				if (elVibe) elVibe.textContent = lang === 'pt' ? dest.vibe_pt : dest.vibe_en;
+				if (elDesc) elDesc.textContent = lang === 'pt' ? dest.tagline_pt : dest.tagline_en;
+
+				if (elVenuesBox && elVenuesList) {
+					if (dest.sampleVenues && dest.sampleVenues.length > 0) {
+						elVenuesBox.hidden = false;
+						elVenuesList.innerHTML = '';
+						dest.sampleVenues.forEach(function (v) {
+							var li = document.createElement('li');
+							li.innerHTML = '<strong>' + v.name + '</strong> <span>· ' + v.neighborhood + '</span>';
+							elVenuesList.appendChild(li);
+						});
+					} else {
+						elVenuesBox.hidden = true;
+						elVenuesList.innerHTML = '';
+					}
+				}
+
+				if (elActions) {
+					elActions.innerHTML = '';
+					if (dest.foodSlug) {
+						var aBar = document.createElement('a');
+						aBar.className = 'db-panel-btn is-primary';
+						aBar.href = '/food/' + dest.foodSlug;
+						aBar.textContent =
+							lang === 'pt'
+								? 'Abrir Guia de Bares (' + dest.venuesCount + ')'
+								: 'Open Bars & Food Guide (' + dest.venuesCount + ')';
+						elActions.appendChild(aBar);
+					}
+					var aMaps = document.createElement('a');
+					aMaps.className = 'db-panel-btn is-secondary';
+					aMaps.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(dest.name + ', ' + dest.state + ', Brazil');
+					aMaps.target = '_blank';
+					aMaps.rel = 'noopener';
+					aMaps.textContent = lang === 'pt' ? 'Ver no Google Maps ↗' : 'View on Google Maps ↗';
+					elActions.appendChild(aMaps);
+				}
+
+				markers.forEach(function (m) {
+					m.el.classList.toggle('is-selected', m.dest.slug === dest.slug);
+				});
+			}
+
+			function applyFilters() {
+				markers.forEach(function (m) {
+					var matchReg = activeRegion === 'all' || m.dest.region === activeRegion;
+					var matchBars = !barsOnly || Boolean(m.dest.foodSlug);
+					m.el.style.display = matchReg && matchBars ? 'flex' : 'none';
+				});
+			}
+
+			destinations.forEach(function (dest) {
+				var el = document.createElement('button');
+				el.type = 'button';
+				el.className = 'db-pin ' + (dest.foodSlug ? 'is-bar' : 'is-polo');
+				el.title = dest.name + ' (' + dest.state + ')';
+				el.setAttribute('aria-label', dest.name + ', ' + dest.state);
+				el.innerHTML = '<span class="db-pin-dot"></span><span class="db-pin-label">' + dest.name + '</span>';
+
+				el.addEventListener('click', function () {
+					renderPanel(dest);
+					map.flyTo({ center: [dest.lng, dest.lat], zoom: Math.max(map.getZoom(), 6.2), duration: 700 });
+				});
+
+				var marker = new window.maplibregl.Marker({ element: el, anchor: 'left' })
+					.setLngLat([dest.lng, dest.lat])
+					.addTo(map);
+
+				markers.push({ marker: marker, el: el, dest: dest });
+			});
+
+			root.querySelectorAll('[data-region-btn]').forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					activeRegion = btn.getAttribute('data-region-btn') || 'all';
+					root.querySelectorAll('[data-region-btn]').forEach(function (b) {
+						b.classList.toggle('is-active', b === btn);
+					});
+					applyFilters();
+					var reg = regions.find(function (r) { return r.id === activeRegion; });
+					if (reg) {
+						map.flyTo({
+							center: reg.center,
+							zoom: window.innerWidth < 720 ? Math.max(2.6, reg.zoom - 0.6) : reg.zoom,
+							duration: 800,
+						});
+					}
+					var firstVisible = destinations.find(function (d) {
+						return (activeRegion === 'all' || d.region === activeRegion) && (!barsOnly || Boolean(d.foodSlug));
+					});
+					if (firstVisible) renderPanel(firstVisible);
+				});
+			});
+
+			var barsBtn = root.querySelector('[data-bars-only]');
+			if (barsBtn) {
+				barsBtn.addEventListener('click', function () {
+					barsOnly = !barsOnly;
+					barsBtn.classList.toggle('is-active', barsOnly);
+					barsBtn.setAttribute('data-bars-only', barsOnly ? 'true' : 'false');
+					applyFilters();
+					var firstVisible = destinations.find(function (d) {
+						return (activeRegion === 'all' || d.region === activeRegion) && (!barsOnly || Boolean(d.foodSlug));
+					});
+					if (firstVisible) renderPanel(firstVisible);
+				});
+			}
+
+			window.addEventListener('db:lang-change', function () {
+				var current = destinations.find(function (d) { return d.slug === selectedSlug; }) || destinations[0];
+				renderPanel(current);
+			});
+
+			renderPanel(destinations[0]);
+		}
+
+		if (document.readyState === 'complete') {
+			initBrazilMap();
+		} else {
+			window.addEventListener('load', initBrazilMap);
+		}
+	})();
+</script>
+
+<style>
+	.db-map-section {
+		background: #ffffff;
+		border: 1px solid rgba(11, 93, 59, 0.16);
+		border-radius: 16px;
+		padding: 1.5rem;
+		margin-bottom: 2.5rem;
+		box-shadow: 0 10px 28px rgba(20, 25, 31, 0.06);
+	}
+	.db-map-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 1rem;
+		flex-wrap: wrap;
+		margin-bottom: 1rem;
+	}
+	.db-map-kicker {
+		display: block;
+		font-size: 0.74rem;
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: #d9822b;
+		margin-bottom: 0.25rem;
+	}
+	.db-map-header h2 {
+		margin: 0 0 0.25rem;
+		font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.8rem);
+		color: #073d26;
+	}
+	.db-map-sub {
+		margin: 0;
+		font-size: 0.94rem;
+		color: #586676;
+	}
+	.db-map-expand {
+		font-weight: 700;
+		font-size: 0.92rem;
+		color: #0b5d3b;
+		background: #e8f3ee;
+		padding: 0.5rem 0.95rem;
+		border-radius: 999px;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	.db-map-expand:hover {
+		background: #0b5d3b;
+		color: #ffffff;
+	}
+	.db-map-controls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin-bottom: 1rem;
+	}
+	.db-reg-btn {
+		font-family: 'Outfit', system-ui, sans-serif;
+		font-size: 0.84rem;
+		font-weight: 600;
+		background: #f5f2eb;
+		color: #24303c;
+		border: 1px solid rgba(20, 25, 31, 0.12);
+		border-radius: 999px;
+		padding: 0.36rem 0.82rem;
+		cursor: pointer;
+		transition: all 0.15s;
+	}
+	.db-reg-btn:hover {
+		border-color: #0b5d3b;
+		color: #0b5d3b;
+	}
+	.db-reg-btn.is-active {
+		background: #0b5d3b;
+		color: #ffffff;
+		border-color: #0b5d3b;
+	}
+	.db-reg-bars.is-active {
+		background: #d9822b;
+		border-color: #d9822b;
+		color: #ffffff;
+	}
+	.db-map-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
+		gap: 1.25rem;
+		align-items: stretch;
+	}
+	.db-map-stage {
+		position: relative;
+		border-radius: 12px;
+		overflow: hidden;
+		border: 1px solid rgba(20, 25, 31, 0.12);
+		background: #dfece6;
+	}
+	.db-map-canvas {
+		width: 100%;
+		height: 430px;
+	}
+	.is-full .db-map-canvas {
+		height: 560px;
+	}
+	.db-map-legend {
+		position: absolute;
+		left: 10px;
+		bottom: 10px;
+		background: rgba(255, 255, 255, 0.94);
+		backdrop-filter: blur(6px);
+		border: 1px solid rgba(20, 25, 31, 0.12);
+		border-radius: 8px;
+		padding: 0.35rem 0.65rem;
+		display: flex;
+		gap: 0.85rem;
+		font-size: 0.76rem;
+		font-weight: 600;
+		color: #24303c;
+		z-index: 2;
+	}
+	.leg-item {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+	.leg-dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 999px;
+		display: inline-block;
+	}
+	.leg-bar {
+		background: #0b5d3b;
+	}
+	.leg-polo {
+		background: #d9822b;
+	}
+	.db-map-panel {
+		background: #faf8f4;
+		border: 1px solid #e4dfd5;
+		border-radius: 12px;
+		padding: 1.25rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.7rem;
+	}
+	.db-panel-badge {
+		display: inline-block;
+		width: fit-content;
+		font-size: 0.74rem;
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: #0b5d3b;
+		background: #e8f3ee;
+		padding: 0.22rem 0.65rem;
+		border-radius: 999px;
+	}
+	.db-panel-title {
+		margin: 0;
+		font-size: 1.45rem;
+		color: #14191f;
+	}
+	.db-panel-vibe {
+		margin: 0;
+		font-size: 0.86rem;
+		font-weight: 700;
+		color: #b46214;
+	}
+	.db-panel-desc {
+		margin: 0;
+		font-size: 0.95rem;
+		line-height: 1.55;
+		color: #2c3744;
+	}
+	.db-panel-venues {
+		background: #ffffff;
+		border: 1px solid #e6e1d8;
+		border-radius: 10px;
+		padding: 0.85rem 1rem;
+	}
+	.db-panel-venues h4 {
+		margin: 0 0 0.45rem;
+		font-size: 0.85rem;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: #0b5d3b;
+	}
+	.db-panel-venues ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.88rem;
+	}
+	.db-panel-venues li span {
+		color: #586676;
+	}
+	.db-panel-actions {
+		margin-top: auto;
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+		padding-top: 0.5rem;
+	}
+	:global(.db-panel-btn) {
+		display: inline-flex;
+		justify-content: center;
+		align-items: center;
+		text-decoration: none;
+		font-weight: 700;
+		font-size: 0.9rem;
+		padding: 0.65rem 1rem;
+		border-radius: 9px;
+		transition: background 0.15s, color 0.15s;
+	}
+	:global(.db-panel-btn.is-primary) {
+		background: #0b5d3b;
+		color: #ffffff;
+	}
+	:global(.db-panel-btn.is-primary:hover) {
+		background: #073d26;
+		color: #ffffff;
+	}
+	:global(.db-panel-btn.is-secondary) {
+		background: #ffffff;
+		color: #1c2630;
+		border: 1px solid rgba(20, 25, 31, 0.18);
+	}
+	:global(.db-panel-btn.is-secondary:hover) {
+		border-color: #0b5d3b;
+		color: #0b5d3b;
+	}
+	:global(.db-pin) {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		background: rgba(255, 255, 255, 0.95);
+		border: 2px solid #0b5d3b;
+		border-radius: 999px;
+		padding: 2px 8px 2px 5px;
+		cursor: pointer;
+		box-shadow: 0 3px 10px rgba(20, 25, 31, 0.2);
+		transition: transform 0.15s, background 0.15s;
+	}
+	:global(.db-pin.is-polo) {
+		border-color: #d9822b;
+	}
+	:global(.db-pin-dot) {
+		width: 9px;
+		height: 9px;
+		border-radius: 999px;
+		background: #0b5d3b;
+		flex-shrink: 0;
+	}
+	:global(.db-pin.is-polo .db-pin-dot) {
+		background: #d9822b;
+	}
+	:global(.db-pin-label) {
+		font-family: 'Outfit', system-ui, sans-serif;
+		font-size: 11px;
+		font-weight: 700;
+		color: #14191f;
+		white-space: nowrap;
+	}
+	:global(.db-pin:hover),
+	:global(.db-pin.is-selected) {
+		transform: scale(1.08);
+		background: #0b5d3b;
+		z-index: 10;
+	}
+	:global(.db-pin.is-polo:hover),
+	:global(.db-pin.is-polo.is-selected) {
+		background: #d9822b;
+	}
+	:global(.db-pin:hover .db-pin-label),
+	:global(.db-pin.is-selected .db-pin-label) {
+		color: #ffffff;
+	}
+	:global(.db-pin:hover .db-pin-dot),
+	:global(.db-pin.is-selected .db-pin-dot) {
+		background: #ffffff;
+	}
+
+	@media (max-width: 900px) {
+		.db-map-grid {
+			grid-template-columns: 1fr;
+		}
+		.db-map-canvas,
+		.is-full .db-map-canvas {
+			height: 360px;
+		}
+		.db-map-section {
+			padding: 1rem;
+		}
+	}
+</style>
