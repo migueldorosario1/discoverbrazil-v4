@@ -570,6 +570,7 @@ const payload = JSON.stringify({
 					</div>
 
 					<p class="detail-desc" id="d-desc"></p>
+					<div id="d-axes" hidden style="display:flex;flex-direction:column;gap:0.35rem;font-size:0.78rem;"></div>
 					<div class="detail-tip" id="d-tip" hidden></div>
 					<div class="detail-actions" id="d-actions"></div>
 				</aside>
@@ -749,11 +750,50 @@ const payload = JSON.stringify({
 						}
 					}
 
+					var elAxes = document.getElementById('d-axes');
+					if (elAxes) {
+						if (bar.source === 'curated' && bar.scores) {
+							elAxes.hidden = false;
+							var axes = [
+								['autenticidade', lang === 'pt' ? 'Autenticidade' : 'Authenticity'],
+								['ambiente', lang === 'pt' ? 'Ambiente & Música' : 'Atmosphere'],
+								['comida_bebida', lang === 'pt' ? 'Comida & Bebida' : 'Food & Drink'],
+								['custo_beneficio', lang === 'pt' ? 'Custo-Benefício' : 'Value'],
+								['hospitalidade', lang === 'pt' ? 'Hospitalidade' : 'Hospitality'],
+							];
+							elAxes.innerHTML = axes
+								.map(function (a) {
+									var v = Number(bar.scores[a[0]] || 0);
+									var pct = Math.min(100, Math.round(v * 10));
+									return (
+										'<div><div style="display:flex;justify-content:space-between;font-weight:700;color:#24303c;"><span>' +
+										a[1] +
+										'</span><span>' +
+										v.toFixed(1) +
+										'</span></div><div style="height:6px;background:#ece8e0;border-radius:99px;overflow:hidden;"><div style="height:100%;width:' +
+										pct +
+										'%;background:linear-gradient(90deg,#0b5d3b,#d9822b);"></div></div></div>'
+									);
+								})
+								.join('');
+						} else {
+							elAxes.hidden = true;
+							elAxes.innerHTML = '';
+						}
+					}
+
 					if (elActions) {
 						elActions.innerHTML = '';
+						if (bar.source === 'curated') {
+							var aProfile = document.createElement('a');
+							aProfile.className = 'd-btn d-btn-primary';
+							aProfile.href = '/bars/' + bar.id;
+							aProfile.textContent = lang === 'pt' ? 'Abrir Ficha Completa do Bar →' : 'Open Full Bar Profile →';
+							elActions.appendChild(aProfile);
+						}
 						var q = encodeURIComponent(bar.name + ', ' + (bar.cityName || '') + ', ' + bar.state + ', Brazil');
 						var aMaps = document.createElement('a');
-						aMaps.className = 'd-btn d-btn-primary';
+						aMaps.className = bar.source === 'curated' ? 'd-btn d-btn-secondary' : 'd-btn d-btn-primary';
 						aMaps.href = 'https://www.google.com/maps/search/?api=1&query=' + q;
 						aMaps.target = '_blank';
 						aMaps.rel = 'noopener';

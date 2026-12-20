@@ -122,19 +122,44 @@ def normalize(slug, city_name, state, elements, seen):
 
 def main():
     out_path = sys.argv[1] if len(sys.argv) > 1 else "/home/miguel/discoverbrazil-v4/public/data/osm_bars_brazil.json"
+    only_cities = set(sys.argv[2:]) if len(sys.argv) > 2 else None
+
+    existing_by_city = {}
+    if os.path.exists(out_path):
+        try:
+            prev = json.load(open(out_path, encoding="utf-8"))
+            for b in prev.get("bars", []):
+                existing_by_city.setdefault(b["city"], []).append(b)
+        except Exception:
+            pass
+
     all_bars = []
     counts = {}
 
     for idx, (slug, city_name, state, bboxes) in enumerate(CITIES):
+        prev_list = existing_by_city.get(slug, [])
+        if only_cities and slug not in only_cities:
+            counts[slug] = len(prev_list)
+            all_bars.extend(prev_list)
+            continue
+
         seen = set()
         city_bars = []
+        for b in prev_list:
+            key = (b["name"].lower(), round(float(b["lat"]), 4), round(float(b["lng"]), 4))
+            seen.add(key)
+            city_bars.append(b)
+
+        added = 0
         for bbox in bboxes:
             els = query_bbox(bbox, limit=80)
-            city_bars.extend(normalize(slug, city_name, state, els, seen))
+            new_items = normalize(slug, city_name, state, els, seen)
+            city_bars.extend(new_items)
+            added += len(new_items)
             time.sleep(0.5)
         counts[slug] = len(city_bars)
         all_bars.extend(city_bars)
-        print(f"[{idx+1}/{len(CITIES)}] {city_name} ({state}): {len(city_bars)} bares OSM", flush=True)
+        print(f"[{idx+1}/{len(CITIES)}] {city_name} ({state}): {len(city_bars)} bares OSM (+{added} novos)", flush=True)
 
     payload = {
         "schema_version": "v1",

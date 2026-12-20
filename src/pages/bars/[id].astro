@@ -1,0 +1,488 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { SITE_TITLE } from '../../consts';
+import curatedData from '../../data/curated_bars.json';
+
+export function getStaticPaths() {
+	return curatedData.bars.map((bar) => ({
+		params: { id: bar.id },
+		props: { bar },
+	}));
+}
+
+const { bar } = Astro.props;
+const tagMap = new Map(curatedData.tags_catalog.map((t) => [t.id, t]));
+const barTags = (bar.tags || []).map((tid) => tagMap.get(tid)).filter(Boolean);
+const sameCityBars = curatedData.bars.filter((b) => b.city === bar.city && b.id !== bar.id);
+
+const criteria = [
+	{ key: 'autenticidade', en: 'Authenticity', pt: 'Autenticidade', val: bar.scores?.autenticidade ?? 9.0 },
+	{ key: 'ambiente', en: 'Atmosphere & Music', pt: 'Ambiente & Música', val: bar.scores?.ambiente ?? 9.0 },
+	{ key: 'comida_bebida', en: 'Food & Drinks', pt: 'Comida & Bebida', val: bar.scores?.comida_bebida ?? 9.0 },
+	{ key: 'custo_beneficio', en: 'Value for Money', pt: 'Custo-Benefício', val: bar.scores?.custo_beneficio ?? 9.0 },
+	{ key: 'hospitalidade', en: 'Hospitality', pt: 'Hospitalidade', val: bar.scores?.hospitalidade ?? 9.0 },
+];
+
+const mapsQuery = encodeURIComponent(`${bar.name}, ${bar.address || ''}, ${bar.cityName}, ${bar.state}, Brazil`);
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`${bar.name} (${bar.cityName}, ${bar.state}) | ${SITE_TITLE}`}
+			description={`${bar.name} in ${bar.neighborhood}, ${bar.cityName}: ${bar.desc_en}`}
+		/>
+		<link
+			rel="stylesheet"
+			href="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.css"
+		/>
+		<script
+			type="application/ld+json"
+			set:html={JSON.stringify({
+				'@context': 'https://schema.org',
+				'@type': 'BarOrPub',
+				name: bar.name,
+				description: bar.desc_en,
+				address: {
+					'@type': 'PostalAddress',
+					streetAddress: bar.address || bar.neighborhood,
+					addressLocality: bar.cityName,
+					addressRegion: bar.state,
+					addressCountry: 'BR',
+				},
+				geo: {
+					'@type': 'GeoCoordinates',
+					latitude: bar.lat,
+					longitude: bar.lng,
+				},
+				url: `https://www.discoverbrazil.news/bars/${bar.id}/`,
+			})}
+		/>
+		<style>
+			main {
+				width: min(1080px, calc(100% - 2em));
+				max-width: 1080px;
+			}
+			.crumb {
+				display: inline-flex;
+				gap: 0.45rem;
+				align-items: center;
+				font-size: 0.9rem;
+				font-weight: 700;
+				text-decoration: none;
+				margin-bottom: 1.25rem;
+			}
+			.bar-header {
+				background: linear-gradient(135deg, #073d26 0%, #0b5d3b 70%, #12744b 100%);
+				color: #faf8f4;
+				border-radius: 16px;
+				padding: 1.8rem 2rem;
+				margin-bottom: 1.75rem;
+			}
+			.bar-kicker {
+				font-size: 0.76rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.1em;
+				color: #f4c98e;
+				display: block;
+				margin-bottom: 0.35rem;
+			}
+			.bar-header h1 {
+				color: #ffffff;
+				margin: 0 0 0.4rem;
+			}
+			.bar-subloc {
+				margin: 0 0 1rem;
+				color: rgba(250, 248, 244, 0.9);
+				font-size: 1rem;
+			}
+			.tag-row {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.45rem;
+			}
+			.tag-pill {
+				font-size: 0.76rem;
+				font-weight: 700;
+				color: #ffffff;
+				padding: 0.24rem 0.72rem;
+				border-radius: 999px;
+				border: 1px solid rgba(255, 255, 255, 0.25);
+			}
+			.bar-grid {
+				display: grid;
+				grid-template-columns: minmax(0, 1.35fr) minmax(290px, 1fr);
+				gap: 1.5rem;
+				align-items: start;
+			}
+			.card {
+				background: #ffffff;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 14px;
+				padding: 1.4rem;
+				margin-bottom: 1.25rem;
+			}
+			.card h2 {
+				font-size: 1.25rem;
+				color: #073d26;
+				margin-bottom: 0.75rem;
+			}
+			.story-text {
+				font-size: 1.03rem;
+				line-height: 1.65;
+				margin: 0 0 1rem;
+			}
+			.tips-grid {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 0.85rem;
+			}
+			.tip-box {
+				background: #fdf7ee;
+				border-left: 4px solid #d9822b;
+				padding: 0.85rem 1rem;
+				border-radius: 0 10px 10px 0;
+				font-size: 0.92rem;
+			}
+			.tip-label {
+				display: block;
+				font-size: 0.74rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: #9a4e0c;
+				margin-bottom: 0.25rem;
+			}
+			.dual-score {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 0.75rem;
+				margin-bottom: 1.1rem;
+			}
+			.score-tile {
+				background: #faf8f4;
+				border: 1px solid #e4dfd5;
+				border-radius: 12px;
+				padding: 0.85rem;
+				text-align: center;
+			}
+			.score-tile.is-ed {
+				background: #e8f3ee;
+				border-color: rgba(11, 93, 59, 0.28);
+			}
+			.score-num {
+				font-size: 1.7rem;
+				font-weight: 800;
+				color: #073d26;
+				display: block;
+				line-height: 1.1;
+			}
+			.score-lbl {
+				font-size: 0.74rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.07em;
+				color: #586676;
+				display: block;
+				margin-bottom: 0.25rem;
+			}
+			.score-sub {
+				font-size: 0.78rem;
+				color: #586676;
+			}
+			.axes-list {
+				display: flex;
+				flex-direction: column;
+				gap: 0.65rem;
+			}
+			.axis-row {
+				display: flex;
+				flex-direction: column;
+				gap: 0.22rem;
+			}
+			.axis-top {
+				display: flex;
+				justify-content: space-between;
+				font-size: 0.86rem;
+				font-weight: 700;
+			}
+			.axis-track {
+				height: 8px;
+				border-radius: 999px;
+				background: #ece8e0;
+				overflow: hidden;
+			}
+			.axis-fill {
+				height: 100%;
+				background: linear-gradient(90deg, #0b5d3b, #d9822b);
+				border-radius: 999px;
+			}
+			#bar-mini-map {
+				width: 100%;
+				height: 270px;
+				border-radius: 11px;
+				overflow: hidden;
+				border: 1px solid rgba(11, 93, 59, 0.2);
+				margin-bottom: 0.9rem;
+			}
+			.btn-stack {
+				display: flex;
+				flex-direction: column;
+				gap: 0.55rem;
+			}
+			.action-btn {
+				display: inline-flex;
+				justify-content: center;
+				align-items: center;
+				padding: 0.68rem 1rem;
+				border-radius: 10px;
+				font-weight: 700;
+				font-size: 0.92rem;
+				text-decoration: none;
+			}
+			.action-btn.primary {
+				background: #0b5d3b;
+				color: #ffffff;
+			}
+			.action-btn.primary:hover {
+				background: #073d26;
+				color: #ffffff;
+			}
+			.action-btn.secondary {
+				background: #faf8f4;
+				color: #14191f;
+				border: 1px solid #d5cfc4;
+			}
+			.action-btn.secondary:hover {
+				border-color: #0b5d3b;
+				color: #0b5d3b;
+			}
+			.related-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+				gap: 0.9rem;
+			}
+			.rel-card {
+				display: block;
+				background: #faf8f4;
+				border: 1px solid #e4dfd5;
+				border-radius: 10px;
+				padding: 0.9rem;
+				text-decoration: none;
+				color: inherit;
+			}
+			.rel-card:hover {
+				border-color: #0b5d3b;
+				background: #ffffff;
+			}
+			.rel-card h3 {
+				font-size: 1rem;
+				margin: 0 0 0.2rem;
+			}
+			.rel-card p {
+				margin: 0;
+				font-size: 0.84rem;
+				color: #586676;
+			}
+			@media (max-width: 840px) {
+				.bar-grid,
+				.tips-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<a
+				class="crumb"
+				href="/bars"
+				data-en="← Back to National Map of Brazilian Bars"
+				data-pt="← Voltar ao Mapa Nacional de Bares e Botecos"
+			>
+				← Back to National Map of Brazilian Bars
+			</a>
+
+			<section class="bar-header">
+				<span
+					class="bar-kicker"
+					data-en="Discover Brazil Curated Bar Profile"
+					data-pt="Ficha Curatorial Discover Brazil"
+				>
+					Discover Brazil Curated Bar Profile
+				</span>
+				<h1>{bar.name}</h1>
+				<p class="bar-subloc">
+					{bar.neighborhood} · {bar.address ? `${bar.address} · ` : ''}{bar.cityName}, {bar.state}
+				</p>
+				<div class="tag-row">
+					{barTags.map((t) => (
+						<span class="tag-pill" style={`background:${t.color}`} data-en={t.en} data-pt={t.pt}>
+							{t.en}
+						</span>
+					))}
+				</div>
+			</section>
+
+			<div class="bar-grid">
+				<div>
+					<section class="card">
+						<h2 data-en="Why this bar matters" data-pt="Por que este bar importa">
+							Why this bar matters
+						</h2>
+						<p class="story-text" data-en={bar.desc_en} data-pt={bar.desc_pt}>
+							{bar.desc_en}
+						</p>
+						<div class="tips-grid">
+							<div class="tip-box">
+								<span class="tip-label" data-en="What to order" data-pt="O que pedir">What to order</span>
+								<span data-en={bar.order_en} data-pt={bar.order_pt}>{bar.order_en}</span>
+							</div>
+							<div class="tip-box">
+								<span class="tip-label" data-en="Best time to go" data-pt="Melhor horário">Best time to go</span>
+								<span data-en={bar.best_time_en} data-pt={bar.best_time_pt}>{bar.best_time_en}</span>
+							</div>
+						</div>
+					</section>
+
+					<section class="card">
+						<h2 data-en="Editorial Evaluation (5 Axes)" data-pt="Avaliação Editorial (5 Critérios)">
+							Editorial Evaluation (5 Axes)
+						</h2>
+						<div class="dual-score">
+							<div class="score-tile is-ed">
+								<span class="score-lbl" data-en="Discover Brazil" data-pt="Nota Discover Brazil">
+									Discover Brazil
+								</span>
+								<span class="score-num">{bar.rating_editorial.toFixed(1)}</span>
+								<span class="score-sub" data-en="out of 10" data-pt="de 10 pontos">out of 10</span>
+							</div>
+							<div class="score-tile">
+								<span class="score-lbl">Google Places</span>
+								<span class="score-num">
+									{bar.google_places?.rating ? `★ ${bar.google_places.rating}` : 'Fase 2'}
+								</span>
+								<span
+									class="score-sub"
+									data-en={bar.google_places?.user_ratings_total ? `${bar.google_places.user_ratings_total} reviews` : 'Official API live next'}
+									data-pt={bar.google_places?.user_ratings_total ? `${bar.google_places.user_ratings_total} avaliações` : 'Integração oficial na Fase 2'}
+								>
+									{bar.google_places?.user_ratings_total ? `${bar.google_places.user_ratings_total} reviews` : 'Official API live next'}
+								</span>
+							</div>
+						</div>
+
+						<div class="axes-list">
+							{criteria.map((c) => (
+								<div class="axis-row">
+									<div class="axis-top">
+										<span data-en={c.en} data-pt={c.pt}>{c.en}</span>
+										<span>{c.val.toFixed(1)} / 10</span>
+									</div>
+									<div class="axis-track">
+										<div class="axis-fill" style={`width:${Math.min(100, Math.round(c.val * 10))}%`}></div>
+									</div>
+								</div>
+							))}
+						</div>
+					</section>
+				</div>
+
+				<aside>
+					<section class="card">
+						<h2 data-en="Location & Directions" data-pt="Localização e Como Chegar">
+							Location & Directions
+						</h2>
+						<div id="bar-mini-map"></div>
+						<div class="btn-stack">
+							<a
+								class="action-btn primary"
+								href={mapsUrl}
+								target="_blank"
+								rel="noopener"
+								data-en="Open in Google Maps ↗"
+								data-pt="Abrir no Google Maps ↗"
+							>
+								Open in Google Maps ↗
+							</a>
+							{bar.website && (
+								<a
+									class="action-btn secondary"
+									href={bar.website}
+									target="_blank"
+									rel="noopener"
+									data-en="Official Bar Website ↗"
+									data-pt="Site Oficial do Bar ↗"
+								>
+									Official Bar Website ↗
+								</a>
+							)}
+							<a
+								class="action-btn secondary"
+								href={`/food/${bar.city}`}
+								data-en={`Full ${bar.cityName} Food Guide →`}
+								data-pt={`Guia Completo de ${bar.cityName} →`}
+							>
+								Full {bar.cityName} Food Guide →
+							</a>
+						</div>
+					</section>
+				</aside>
+			</div>
+
+			{sameCityBars.length > 0 && (
+				<section class="card">
+					<h2
+						data-en={`More curated bars in ${bar.cityName}`}
+						data-pt={`Mais bares curados em ${bar.cityName}`}
+					>
+						More curated bars in {bar.cityName}
+					</h2>
+					<div class="related-grid">
+						{sameCityBars.map((rel) => (
+							<a class="rel-card" href={`/bars/${rel.id}`}>
+								<h3>{rel.name}</h3>
+								<p>{rel.neighborhood} · ★ {rel.rating_editorial.toFixed(1)}/10</p>
+							</a>
+						))}
+					</div>
+				</section>
+			)}
+		</main>
+		<Footer />
+
+		<script src="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.js" is:inline></script>
+		<script is:inline define:vars={{ lat: bar.lat, lng: bar.lng, name: bar.name }}>
+			(function () {
+				function initMini() {
+					if (typeof window.maplibregl === 'undefined') return;
+					var primaryStyle = 'https://tiles.openfreemap.org/styles/liberty';
+					var fallbackStyle = 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json';
+					var usedFallback = false;
+					var map = new window.maplibregl.Map({
+						container: 'bar-mini-map',
+						style: primaryStyle,
+						center: [lng, lat],
+						zoom: 15,
+					});
+					map.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+					new window.maplibregl.Marker({ color: '#0b5d3b' }).setLngLat([lng, lat]).addTo(map);
+					map.on('error', function () {
+						if (!usedFallback) {
+							usedFallback = true;
+							map.setStyle(fallbackStyle);
+						}
+					});
+				}
+				if (document.readyState === 'complete') initMini();
+				else window.addEventListener('load', initMini);
+			})();
+		</script>
+	</body>
+</html>
