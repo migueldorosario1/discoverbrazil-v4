@@ -3,40 +3,90 @@ import Layout from '../layouts/BlogPost.astro';
 ---
 
 <Layout
-	title="About Us"
-	description="Discover Brazil is an English-language guide to traveling in Brazil — destinations, itineraries, nature, culture and practical tips for international visitors."
+	title="About Discover Brazil · Sobre o Discover Brazil"
+	description="Discover Brazil is a bilingual (Portuguese and English) guide to real Brazil — destinations, historic bars, street food, neighborhoods, practical safety and living culture."
 	pubDate={new Date('2026-05-13T13:00:00Z')}
 	heroImage="/hero/about-discover-brazil.jpg"
 >
-	<p>
-		<strong>Discover Brazil</strong> is an English-language publication dedicated exclusively to
-		<strong>tourism in Brazil</strong>: destinations, itineraries, nature, beaches, historic
-		towns, gastronomy and practical travel advice for international visitors.
-	</p>
+	<div class="lang-en-only">
+		<p>
+			<strong>Discover Brazil</strong> is a bilingual publication (English and Portuguese) dedicated
+			exclusively to <strong>authentic travel, urban culture and gastronomy in Brazil</strong>:
+			cities beyond the postcards, historic bars and botecos, beaches, nature, music, practical
+			neighborhood safety and on-the-ground advice for both international and Brazilian travelers.
+		</p>
 
-	<p>
-		From the Iguaçu Falls to the Amazon, from Rio de Janeiro's skyline to the colonial streets of
-		Ouro Preto, our mission is to show Brazil as it really is — diverse, welcoming and
-		unforgettable — with reliable, on-the-ground information in clear English.
-	</p>
+		<p>
+			From Salvador's Pelourinho and Rio's historic botecos to Recife's cultural circuits, Belém's
+			Amazonian markets, Iguaçu Falls and the Pantanal, our mission is to show Brazil as it really
+			is — diverse, welcoming, flavorful and unfiltered — with reliable, honest information.
+		</p>
 
-	<p>
-		Discover Brazil is part of the <a href="https://cafezinhomediagroup.vercel.app/" target="_blank" rel="noopener">Cafezinho Media Group</a>,
-		an independent media network founded by Brazilian journalist <strong>Miguel do Rosário</strong>,
-		creator and editor of <a href="https://www.ocafezinho.com/" target="_blank" rel="noopener">O Cafezinho</a>.
-	</p>
+		<p>
+			Discover Brazil is part of the{' '}
+			<a href="https://cafezinhomediagroup.vercel.app/" target="_blank" rel="noopener">
+				Cafezinho Media Group
+			</a>
+			, an independent media network founded by Brazilian journalist{' '}
+			<strong>Miguel do Rosário</strong>, creator and editor of{' '}
+			<a href="https://www.ocafezinho.com/" target="_blank" rel="noopener">O Cafezinho</a>.
+		</p>
 
-	<h2>The team</h2>
-	<p>
-		The newsroom is coordinated by <strong>Miguel do Rosário</strong> together with a network of
-		contributors who know Brazil beyond the postcards — writers, photographers and local guides
-		who live in the destinations they cover.
-	</p>
+		<h2>Editorial leadership</h2>
+		<p>
+			<strong>Founder &amp; Editor-in-Chief:</strong> Miguel do Rosário. The newsroom works with a
+			network of contributors, local guides and cultural researchers who know Brazil street by
+			street.
+		</p>
 
-	<hr />
+		<hr />
 
-	<p>
-		<strong>Contact:</strong> <a href="mailto:migueldorosario@gmail.com">migueldorosario@gmail.com</a><br />
-		<em>Cover photo: Iguazu Falls, by Mayra Vazquez (Wikimedia Commons, CC BY 3.0).</em>
-	</p>
+		<p>
+			<strong>Contact:</strong>{' '}
+			<a href="mailto:migueldorosario@gmail.com">migueldorosario@gmail.com</a>
+			<br />
+			<em>Cover photo: Iguazu Falls, by Mayra Vazquez (Wikimedia Commons, CC BY 3.0).</em>
+		</p>
+	</div>
+
+	<div class="lang-pt-only">
+		<p>
+			O <strong>Discover Brazil</strong> é uma publicação bilíngue (português e inglês) dedicada
+			exclusivamente ao <strong>turismo brasileiro de verdade, cultura urbana e boemia popular</strong>:
+			cidades fora dos clichês pasteurizados, bares históricos e botecos, praias, natureza, música,
+			gastronomia de rua e segurança prática para viajantes brasileiros e estrangeiros.
+		</p>
+
+		<p>
+			Dos botecos históricos do Rio e das ladeiras de Salvador aos mercados amazônicos de Belém,
+			passando por Recife, Belo Horizonte, São Paulo, Pantanal e Foz do Iguaçu, nossa missão é
+			mostrar o Brasil como ele realmente é — diverso, acolhedor, saboroso e sem filtros — com
+			informação honesta e útil no bolso.
+		</p>
+
+		<p>
+			O Discover Brazil integra o{' '}
+			<a href="https://cafezinhomediagroup.vercel.app/" target="_blank" rel="noopener">
+				Cafezinho Media Group
+			</a>
+			, rede independente de jornalismo fundada pelo jornalista{' '}
+			<strong>Miguel do Rosário</strong>, criador e editor de{' '}
+			<a href="https://www.ocafezinho.com/" target="_blank" rel="noopener">O Cafezinho</a>.
+		</p>
+
+		<h2>Direção editorial</h2>
+		<p>
+			<strong>Fundador e Editor-Chefe:</strong> Miguel do Rosário. A redação atua em parceria com
+			pesquisadores urbanos, cronistas e guias locais que conhecem o Brasil esquina por esquina.
+		</p>
+
+		<hr />
+
+		<p>
+			<strong>Contato:</strong>{' '}
+			<a href="mailto:migueldorosario@gmail.com">migueldorosario@gmail.com</a>
+			<br />
+			<em>Foto de capa: Cataratas do Iguaçu, por Mayra Vazquez (Wikimedia Commons, CC BY 3.0).</em>
+		</p>
+	</div>
 </Layout>

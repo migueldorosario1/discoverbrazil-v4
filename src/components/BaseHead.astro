@@ -98,3 +98,67 @@ if (typeof image === 'string') {
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8991943608456423"
      crossorigin="anonymous"></script>
+
+<!-- Bilingual Engine (PT-BR / EN) -->
+<script is:inline>
+	(function () {
+		function resolveLang() {
+			try {
+				var params = new URLSearchParams(window.location.search);
+				var q = (params.get('lang') || '').toLowerCase();
+				if (q === 'pt' || q === 'pt-br') return 'pt';
+				if (q === 'en' || q === 'en-us') return 'en';
+				var saved = (localStorage.getItem('db_lang') || '').toLowerCase();
+				if (saved === 'pt' || saved === 'en') return saved;
+				var nav = (navigator.language || 'en').toLowerCase();
+				return nav.indexOf('pt') === 0 ? 'pt' : 'en';
+			} catch (e) {
+				return 'en';
+			}
+		}
+
+		function applyLang(lang, persist) {
+			var norm = lang === 'pt' ? 'pt' : 'en';
+			document.documentElement.dataset.lang = norm;
+			document.documentElement.lang = norm === 'pt' ? 'pt-BR' : 'en';
+			if (persist) {
+				try {
+					localStorage.setItem('db_lang', norm);
+				} catch (e) {}
+			}
+			var els = document.querySelectorAll('[data-en][data-pt]');
+			for (var i = 0; i < els.length; i++) {
+				var el = els[i];
+				var val = norm === 'pt' ? el.getAttribute('data-pt') : el.getAttribute('data-en');
+				if (val !== null) el.textContent = val;
+			}
+			var btns = document.querySelectorAll('[data-lang-btn]');
+			for (var j = 0; j < btns.length; j++) {
+				var b = btns[j];
+				var active = b.getAttribute('data-lang-btn') === norm;
+				b.classList.toggle('is-active', active);
+				b.setAttribute('aria-pressed', active ? 'true' : 'false');
+			}
+			window.dispatchEvent(new CustomEvent('db:lang-change', { detail: { lang: norm } }));
+		}
+
+		var initial = resolveLang();
+		document.documentElement.dataset.lang = initial;
+		document.documentElement.lang = initial === 'pt' ? 'pt-BR' : 'en';
+
+		window.getDiscoverLang = function () {
+			return document.documentElement.dataset.lang || 'en';
+		};
+		window.setDiscoverLang = function (lang) {
+			applyLang(lang, true);
+		};
+
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', function () {
+				applyLang(initial, false);
+			});
+		} else {
+			applyLang(initial, false);
+		}
+	})();
+</script>

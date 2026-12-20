@@ -211,11 +211,131 @@ const posts = _todosPosts.filter((post) => !_urlsDestaque.has(`/blog/${post.id}/
 			background: var(--accent);
 			border-radius: 2px;
 		}
+		.db-hero-strip {
+			background: linear-gradient(135deg, #073d26 0%, #0b5d3b 65%, #12744b 100%);
+			color: #faf8f4;
+			border-radius: 16px;
+			padding: 1.75rem 2rem;
+			margin-bottom: 2.25rem;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1.5rem;
+			flex-wrap: wrap;
+			box-shadow: 0 12px 30px rgba(7, 61, 38, 0.16);
+		}
+		.db-hero-copy {
+			max-width: 720px;
+		}
+		.db-hero-kicker {
+			display: inline-block;
+			font-size: 0.72rem;
+			font-weight: 800;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+			color: #f4c98e;
+			margin-bottom: 0.45rem;
+		}
+		.db-hero-strip h1 {
+			color: #ffffff;
+			font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.15rem);
+			margin: 0 0 0.5rem;
+			line-height: 1.18;
+		}
+		.db-hero-strip p {
+			color: rgba(250, 248, 244, 0.9);
+			margin: 0;
+			font-size: 0.98rem;
+			line-height: 1.5;
+		}
+		.db-hero-actions {
+			display: flex;
+			gap: 0.75rem;
+			flex-wrap: wrap;
+		}
+		.db-btn-primary {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.4rem;
+			background: #d9822b;
+			color: #ffffff;
+			font-weight: 700;
+			font-size: 0.95rem;
+			padding: 0.7rem 1.2rem;
+			border-radius: 10px;
+			text-decoration: none;
+			transition: background 0.18s, transform 0.18s;
+		}
+		.db-btn-primary:hover {
+			background: #bf6d1d;
+			color: #ffffff;
+			transform: translateY(-1px);
+		}
+		.db-btn-ghost {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.4rem;
+			background: rgba(255, 255, 255, 0.12);
+			color: #ffffff;
+			border: 1px solid rgba(255, 255, 255, 0.28);
+			font-weight: 600;
+			font-size: 0.95rem;
+			padding: 0.7rem 1.15rem;
+			border-radius: 10px;
+			text-decoration: none;
+			transition: background 0.18s;
+		}
+		.db-btn-ghost:hover {
+			background: rgba(255, 255, 255, 0.22);
+			color: #ffffff;
+		}
 </style>
 	</head>
 	<body>
 		<Header />
 		<main>
+			<section class="db-hero-strip" aria-label="Discover Brazil Intro">
+				<div class="db-hero-copy">
+					<span
+						class="db-hero-kicker"
+						data-en="Bilingual Edition · English & Português"
+						data-pt="Edição Bilíngue · Português & English"
+					>
+						Bilingual Edition · English & Português
+					</span>
+					<h1
+						data-en="Real Brazil beyond the postcards"
+						data-pt="O Brasil de verdade fora do cartão-postal"
+					>
+						Real Brazil beyond the postcards
+					</h1>
+					<p
+						data-en="Historic botecos, street food, neighborhoods, practical safety and living urban culture for Brazilian and international travelers."
+						data-pt="Botecos históricos, gastronomia de rua, bairros, segurança prática e cultura urbana viva para viajantes brasileiros e estrangeiros."
+					>
+						Historic botecos, street food, neighborhoods, practical safety and living urban culture for Brazilian and international travelers.
+					</p>
+				</div>
+				<div class="db-hero-actions">
+					<a
+						class="db-btn-primary"
+						href="/food"
+						data-en="Explore Bars & Food (10 Cities)"
+						data-pt="Explorar Bares & Gastronomia (10 Cidades)"
+					>
+						Explore Bars & Food (10 Cities)
+					</a>
+					<a
+						class="db-btn-ghost"
+						href="/about"
+						data-en="About the Project"
+						data-pt="Sobre o Projeto"
+					>
+						About the Project
+					</a>
+				</div>
+			</section>
+
 			{destaques.length > 0 && (
 			<section class="featured-voices">
 				<h2 class="fv-section-title fv-mini">Featured</h2>

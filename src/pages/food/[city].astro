@@ -13,17 +13,17 @@ export function getStaticPaths() {
 }
 
 const { city } = Astro.props;
-const typeLabels = {
-	cafe: 'Cafe',
-	boteco: 'Boteco',
-	restaurant: 'Restaurant',
-	'fine-dining': 'Fine dining',
-	market: 'Market',
-	'street-food': 'Street food',
-	churrascaria: 'Churrascaria',
-	cervejaria: 'Brewery',
-	lanchonete: 'Snack bar',
-	deli: 'Deli',
+const typeLabels: Record<string, { en: string; pt: string }> = {
+	cafe: { en: 'Cafe', pt: 'Café' },
+	boteco: { en: 'Boteco / Bar', pt: 'Boteco / Bar' },
+	restaurant: { en: 'Restaurant', pt: 'Restaurante' },
+	'fine-dining': { en: 'Fine dining', pt: 'Alta gastronomia' },
+	market: { en: 'Public Market', pt: 'Mercado Público' },
+	'street-food': { en: 'Street food', pt: 'Comida de rua' },
+	churrascaria: { en: 'Churrascaria', pt: 'Churrascaria' },
+	cervejaria: { en: 'Brewery', pt: 'Cervejaria' },
+	lanchonete: { en: 'Classic Diner', pt: 'Lanchonete Clássica' },
+	deli: { en: 'Deli', pt: 'Empório' },
 };
 ---
 
@@ -31,96 +31,129 @@ const typeLabels = {
 <html lang="en">
 	<head>
 		<BaseHead
-			title={`${city.menu_label_en} Food Guide | ${SITE_TITLE}`}
-			description={`Iconic restaurants, markets, cafes and botecos in ${city.name}, Brazil.`}
+			title={`${city.name} Bars & Food Guide | ${SITE_TITLE}`}
+			description={`Iconic bars, botecos, markets, cafes and restaurants in ${city.name}, ${city.state}, Brazil.`}
 		/>
 		<style>
 			main {
 				max-width: 1080px;
+				width: min(1080px, calc(100% - 2em));
 			}
 			.back {
+				display: inline-block;
 				font-size: 0.95rem;
+				font-weight: 600;
+				margin-bottom: 1rem;
+				text-decoration: none;
 			}
 			.kicker {
-				color: rgb(var(--gray));
-				font-size: 0.9rem;
-				font-weight: 700;
-				letter-spacing: 0;
+				color: var(--accent);
+				font-size: 0.85rem;
+				font-weight: 800;
+				letter-spacing: 0.1em;
 				text-transform: uppercase;
 			}
 			.summary {
 				display: flex;
 				flex-wrap: wrap;
 				gap: 0.75rem;
-				margin: 1.5rem 0;
+				margin: 1.25rem 0;
 			}
 			.pill {
-				border: 1px solid rgb(var(--gray-light));
+				border: 1px solid rgba(11, 93, 59, 0.2);
 				border-radius: 999px;
-				background: #fff;
-				font-size: 0.95rem;
-				padding: 0.35rem 0.75rem;
+				background: var(--accent-soft);
+				color: var(--accent-dark);
+				font-size: 0.9rem;
+				font-weight: 600;
+				padding: 0.35rem 0.85rem;
 			}
 			.note {
-				border-left: 4px solid #27ae60;
+				border-left: 4px solid var(--gold);
+				background: #fff;
 				color: rgb(var(--gray-dark));
-				margin: 2rem 0;
-				padding-left: 1rem;
+				margin: 1.5rem 0 2rem;
+				padding: 0.9rem 1.1rem;
+				border-radius: 0 10px 10px 0;
+				font-size: 0.95rem;
 			}
 			.venue-list {
 				display: grid;
-				gap: 1rem;
+				grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+				gap: 1.1rem;
 			}
 			.venue {
 				background: #fff;
 				border: 1px solid rgb(var(--gray-light));
-				border-radius: 8px;
-				padding: 1rem;
+				border-radius: 12px;
+				padding: 1.2rem;
 			}
 			.venue h2 {
-				font-size: 1.25rem;
-				margin-bottom: 0.25rem;
+				font-size: 1.2rem;
+				margin-bottom: 0.3rem;
 			}
 			.meta {
-				color: rgb(var(--gray));
-				font-size: 0.95rem;
-				margin: 0 0 0.5rem;
+				color: var(--accent);
+				font-size: 0.88rem;
+				font-weight: 700;
+				margin: 0 0 0.6rem;
 			}
 			.tradition {
 				margin-bottom: 0;
+				font-size: 0.96rem;
+				line-height: 1.55;
 			}
 		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<a class="back" href="/food">Back to Brazil Food Guide</a>
+			<a class="back" href="/food" data-en="← Back to Brazil Bars & Food Guide" data-pt="← Voltar ao Guia Nacional de Bares e Gastronomia">
+				← Back to Brazil Bars & Food Guide
+			</a>
 			<section>
-				<div class="kicker">Brazil Food Guide</div>
-				<h1>{city.menu_label_en}</h1>
-				<p>Selected food stops in {city.name}, {city.state}, Brazil. This page is an editorial pre-launch curation.</p>
+				<div class="kicker" data-en="Brazil Bars & Food Guide" data-pt="Guia de Bares e Gastronomia">
+					Brazil Bars & Food Guide
+				</div>
+				<h1>{city.name}</h1>
+				<p>
+					<span
+						data-en={`Selected bars, botecos, markets and restaurants in ${city.name}, ${city.state}.`}
+						data-pt={`Seleção editorial de bares, botecos, mercados e restaurantes em ${city.name}, ${city.state}.`}
+					>
+						Selected bars, botecos, markets and restaurants in {city.name}, {city.state}.
+					</span>
+				</p>
 				<div class="summary">
-					<span class="pill">{city.venues.length} venues</span>
-					<span class="pill">{city.state}, Brazil</span>
+					<span class="pill">
+						{city.venues.length} <span data-en="venues" data-pt="endereços">venues</span>
+					</span>
+					<span class="pill">{city.state}, Brasil</span>
 				</div>
 			</section>
 
-			<p class="note">
-				This list is not an official registry. Opening hours, menus and operating status may change. Last review: May 2026.
-				Corrections can be sent to migueldorosario@gmail.com.
+			<p
+				class="note"
+				data-en="Editorial curation in expansion — coordinates, interactive map, Google Places ratings and cultural/political bar tags are being rolled out in the next updates."
+				data-pt="Curadoria editorial em expansão — coordenadas, mapa interativo, notas do Google Places e selos de bares históricos, culturais e políticos entram nas próximas etapas."
+			>
+				Editorial curation in expansion — coordinates, interactive map, Google Places ratings and cultural/political bar tags are being rolled out in the next updates.
 			</p>
 
-			<section class="venue-list" aria-label={`${city.name} food venues`}>
+			<section class="venue-list" aria-label={`${city.name} venues`}>
 				{
-					city.venues.map((venue) => (
-						<article class="venue">
-							<h2>{venue.name}</h2>
-							<p class="meta">
-								{typeLabels[venue.type] || venue.type} · {venue.neighborhood}
-							</p>
-							<p class="tradition">{venue.tradition}</p>
-						</article>
-					))
+					city.venues.map((venue) => {
+						const lbl = typeLabels[venue.type] || { en: venue.type, pt: venue.type };
+						return (
+							<article class="venue">
+								<h2>{venue.name}</h2>
+								<p class="meta">
+									<span data-en={lbl.en} data-pt={lbl.pt}>{lbl.en}</span> · {venue.neighborhood}
+								</p>
+								<p class="tradition">{venue.tradition}</p>
+							</article>
+						);
+					})
 				}
 			</section>
 		</main>
