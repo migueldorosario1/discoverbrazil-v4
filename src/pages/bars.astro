@@ -1,0 +1,1052 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+import curatedData from '../data/curated_bars.json';
+import mapData from '../data/brazil_map.json';
+
+const capitalCities = mapData.destinations
+	.filter((d) => d.foodSlug)
+	.map((d) => ({
+		slug: d.slug,
+		name: d.name,
+		state: d.state,
+		lat: d.lat,
+		lng: d.lng,
+	}));
+
+const payload = JSON.stringify({
+	tagsCatalog: curatedData.tags_catalog,
+	curatedBars: curatedData.bars,
+	cities: capitalCities,
+});
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`National Map of Brazilian Bars & Botecos · Mapa Nacional de Bares e Botecos | ${SITE_TITLE}`}
+			description="Interactive national map of Brazilian bars, classic botecos, historic, cultural and progressive bars — combining OpenStreetMap open data with Discover Brazil editorial curation."
+		/>
+		<link
+			rel="stylesheet"
+			href="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.css"
+		/>
+		<style>
+			main {
+				width: min(1260px, calc(100% - 2em));
+				max-width: 1260px;
+			}
+			.bars-hero {
+				margin-bottom: 1.5rem;
+			}
+			.bars-kicker {
+				display: inline-block;
+				font-size: 0.78rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.1em;
+				color: #d9822b;
+				margin-bottom: 0.3rem;
+			}
+			.bars-hero h1 {
+				color: #073d26;
+				margin-bottom: 0.45rem;
+			}
+			.bars-hero p {
+				color: #4a5968;
+				max-width: 820px;
+				margin: 0 0 1rem;
+			}
+			.stats-row {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.6rem;
+			}
+			.stat-pill {
+				background: #e8f3ee;
+				color: #073d26;
+				border: 1px solid rgba(11, 93, 59, 0.22);
+				border-radius: 999px;
+				padding: 0.3rem 0.85rem;
+				font-size: 0.86rem;
+				font-weight: 700;
+			}
+			.stat-pill.is-gold {
+				background: #fdf2e6;
+				color: #9a4e0c;
+				border-color: rgba(217, 130, 43, 0.35);
+			}
+			.controls-card {
+				background: #ffffff;
+				border: 1px solid rgba(11, 93, 59, 0.15);
+				border-radius: 14px;
+				padding: 1rem 1.2rem;
+				margin-bottom: 1.25rem;
+				display: flex;
+				flex-direction: column;
+				gap: 0.85rem;
+				box-shadow: 0 6px 20px rgba(20, 25, 31, 0.04);
+			}
+			.controls-top {
+				display: grid;
+				grid-template-columns: 1.1fr 1fr 1.4fr;
+				gap: 0.75rem;
+			}
+			.ctrl-field {
+				display: flex;
+				flex-direction: column;
+				gap: 0.25rem;
+			}
+			.ctrl-field label {
+				font-size: 0.74rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.07em;
+				color: #586676;
+			}
+			.ctrl-field select,
+			.ctrl-field input {
+				font-family: inherit;
+				font-size: 0.94rem;
+				padding: 0.55rem 0.75rem;
+				border-radius: 9px;
+				border: 1px solid #d5cfc4;
+				background: #faf8f4;
+				color: #14191f;
+			}
+			.tag-chips {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.45rem;
+				align-items: center;
+			}
+			.chip-btn {
+				font-family: 'Outfit', system-ui, sans-serif;
+				font-size: 0.82rem;
+				font-weight: 600;
+				background: #f5f2eb;
+				color: #24303c;
+				border: 1px solid rgba(20, 25, 31, 0.14);
+				border-radius: 999px;
+				padding: 0.32rem 0.78rem;
+				cursor: pointer;
+				transition: all 0.15s;
+			}
+			.chip-btn:hover {
+				border-color: #0b5d3b;
+				color: #0b5d3b;
+			}
+			.chip-btn.is-active {
+				background: #0b5d3b;
+				color: #ffffff;
+				border-color: #0b5d3b;
+			}
+			.chip-btn[data-tag-btn='politico_esquerda'].is-active {
+				background: #b91c1c;
+				border-color: #b91c1c;
+			}
+			.bars-layout {
+				display: grid;
+				grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+				gap: 1.25rem;
+				margin-bottom: 2.25rem;
+			}
+			.map-box {
+				position: relative;
+				border-radius: 14px;
+				overflow: hidden;
+				border: 1px solid rgba(11, 93, 59, 0.18);
+				background: #dfece6;
+				min-height: 520px;
+			}
+			#db-bars-map {
+				width: 100%;
+				height: 540px;
+			}
+			.map-legend {
+				position: absolute;
+				left: 10px;
+				bottom: 10px;
+				background: rgba(255, 255, 255, 0.95);
+				border: 1px solid rgba(20, 25, 31, 0.12);
+				border-radius: 9px;
+				padding: 0.4rem 0.7rem;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.75rem;
+				font-size: 0.76rem;
+				font-weight: 700;
+				z-index: 2;
+			}
+			.leg {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35rem;
+			}
+			.dot {
+				width: 11px;
+				height: 11px;
+				border-radius: 999px;
+				display: inline-block;
+			}
+			.dot-cur { background: #d9822b; border: 2px solid #073d26; }
+			.dot-pol { background: #b91c1c; border: 2px solid #ffffff; }
+			.dot-osm { background: #0b5d3b; }
+
+			.detail-card {
+				background: #ffffff;
+				border: 1px solid rgba(11, 93, 59, 0.18);
+				border-radius: 14px;
+				padding: 1.3rem;
+				display: flex;
+				flex-direction: column;
+				gap: 0.75rem;
+				box-shadow: 0 8px 24px rgba(20, 25, 31, 0.05);
+			}
+			.detail-source {
+				font-size: 0.74rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: #0b5d3b;
+			}
+			.detail-title {
+				margin: 0;
+				font-size: 1.45rem;
+				color: #14191f;
+			}
+			.detail-loc {
+				margin: 0;
+				font-size: 0.9rem;
+				color: #586676;
+				font-weight: 600;
+			}
+			.detail-tags {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.35rem;
+			}
+			:global(.bar-tag) {
+				font-size: 0.73rem;
+				font-weight: 700;
+				padding: 0.2rem 0.6rem;
+				border-radius: 999px;
+				color: #ffffff;
+			}
+			.dual-rating {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 0.6rem;
+			}
+			.rating-box {
+				background: #faf8f4;
+				border: 1px solid #e4dfd5;
+				border-radius: 10px;
+				padding: 0.65rem 0.75rem;
+			}
+			.rating-box-label {
+				font-size: 0.7rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
+				color: #586676;
+				display: block;
+			}
+			.rating-box-val {
+				font-size: 1.25rem;
+				font-weight: 800;
+				color: #0b5d3b;
+			}
+			.rating-box-sub {
+				font-size: 0.75rem;
+				color: #6a7785;
+				display: block;
+			}
+			.detail-desc {
+				margin: 0;
+				font-size: 0.94rem;
+				line-height: 1.55;
+				color: #24303c;
+			}
+			.detail-tip {
+				background: #fdf7ee;
+				border-left: 3px solid #d9822b;
+				padding: 0.6rem 0.8rem;
+				border-radius: 0 8px 8px 0;
+				font-size: 0.86rem;
+				color: #362a1d;
+			}
+			.detail-actions {
+				margin-top: auto;
+				display: flex;
+				flex-direction: column;
+				gap: 0.5rem;
+				padding-top: 0.4rem;
+			}
+			:global(.d-btn) {
+				display: inline-flex;
+				justify-content: center;
+				align-items: center;
+				padding: 0.62rem 0.95rem;
+				border-radius: 9px;
+				font-weight: 700;
+				font-size: 0.88rem;
+				text-decoration: none;
+				text-align: center;
+			}
+			:global(.d-btn-primary) {
+				background: #0b5d3b;
+				color: #ffffff;
+			}
+			:global(.d-btn-primary:hover) {
+				background: #073d26;
+				color: #ffffff;
+			}
+			:global(.d-btn-secondary) {
+				background: #ffffff;
+				color: #14191f;
+				border: 1px solid #cfc8bc;
+			}
+			:global(.d-btn-secondary:hover) {
+				border-color: #0b5d3b;
+				color: #0b5d3b;
+			}
+
+			.list-header {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				flex-wrap: wrap;
+				gap: 0.75rem;
+				margin-bottom: 1rem;
+			}
+			.list-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+				gap: 1rem;
+			}
+			:global(.bar-card) {
+				background: #ffffff;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 12px;
+				padding: 1rem 1.1rem;
+				display: flex;
+				flex-direction: column;
+				gap: 0.4rem;
+				cursor: pointer;
+				transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+			}
+			:global(.bar-card:hover) {
+				transform: translateY(-2px);
+				border-color: #0b5d3b;
+				box-shadow: 0 8px 22px rgba(11, 93, 59, 0.08);
+			}
+			:global(.bar-card.is-curated) {
+				border-left: 4px solid #d9822b;
+			}
+			:global(.bar-card-top) {
+				display: flex;
+				justify-content: space-between;
+				align-items: flex-start;
+				gap: 0.5rem;
+			}
+			:global(.bar-card h3) {
+				margin: 0;
+				font-size: 1.06rem;
+				color: #14191f;
+			}
+			:global(.bar-score-pill) {
+				background: #0b5d3b;
+				color: #ffffff;
+				font-size: 0.76rem;
+				font-weight: 800;
+				padding: 0.16rem 0.5rem;
+				border-radius: 999px;
+				white-space: nowrap;
+			}
+			:global(.bar-osm-pill) {
+				background: #eef2f5;
+				color: #4a5968;
+				font-size: 0.72rem;
+				font-weight: 700;
+				padding: 0.15rem 0.5rem;
+				border-radius: 999px;
+				white-space: nowrap;
+			}
+			:global(.bar-card-meta) {
+				font-size: 0.84rem;
+				color: #586676;
+				margin: 0;
+			}
+			:global(.bar-card-excerpt) {
+				font-size: 0.86rem;
+				color: #2f3b47;
+				margin: 0.15rem 0 0;
+				line-height: 1.45;
+			}
+			.load-more-wrap {
+				text-align: center;
+				margin-top: 1.5rem;
+			}
+			.load-more-btn {
+				background: #0b5d3b;
+				color: #ffffff;
+				border: none;
+				border-radius: 999px;
+				padding: 0.65rem 1.5rem;
+				font-weight: 700;
+				font-size: 0.92rem;
+				cursor: pointer;
+			}
+			.load-more-btn:hover {
+				background: #073d26;
+			}
+			.osm-credit {
+				margin-top: 2rem;
+				font-size: 0.82rem;
+				color: #586676;
+				border-top: 1px solid #e4dfd5;
+				padding-top: 1rem;
+			}
+
+			@media (max-width: 920px) {
+				.controls-top {
+					grid-template-columns: 1fr;
+				}
+				.bars-layout {
+					grid-template-columns: 1fr;
+				}
+				#db-bars-map {
+					height: 380px;
+				}
+				.map-box {
+					min-height: 380px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="bars-hero">
+				<span
+					class="bars-kicker"
+					data-en="OpenStreetMap + Editorial Curation · 10 Capitals"
+					data-pt="OpenStreetMap + Curadoria Editorial · 10 Capitais"
+				>
+					OpenStreetMap + Editorial Curation · 10 Capitals
+				</span>
+				<h1
+					data-en="National Map of Brazilian Bars & Botecos"
+					data-pt="Mapa Nacional de Bares e Botecos do Brasil"
+				>
+					National Map of Brazilian Bars & Botecos
+				</h1>
+				<p
+					data-en="Explore historic taverns, samba & choro houses, political & progressive bars, classic neighborhood botecos and hundreds of open-map bars across Brazil."
+					data-pt="Explore botecos centenários, casas de samba e choro, bares históricos, culturais e políticos (bares de esquerda) e centenas de bares da base aberta OpenStreetMap em todo o Brasil."
+				>
+					Explore historic taverns, samba & choro houses, political & progressive bars, classic neighborhood botecos and hundreds of open-map bars across Brazil.
+				</p>
+				<div class="stats-row">
+					<span class="stat-pill is-gold">
+						★ <span id="stat-curated">{curatedData.bars.length}</span>{' '}
+						<span data-en="Curated Editorial Bars" data-pt="Bares na Curadoria Editorial">Curated Editorial Bars</span>
+					</span>
+					<span class="stat-pill">
+						🗺️ <span id="stat-osm">...</span>{' '}
+						<span data-en="OpenStreetMap Bars Loaded" data-pt="Bares da Base OpenStreetMap">OpenStreetMap Bars Loaded</span>
+					</span>
+					<span class="stat-pill">
+						📍 10 <span data-en="Brazilian Capitals" data-pt="Capitais Brasileiras">Brazilian Capitals</span>
+					</span>
+				</div>
+			</section>
+
+			<section class="controls-card" aria-label="Bar map filters">
+				<div class="controls-top">
+					<div class="ctrl-field">
+						<label for="filter-city" data-en="City" data-pt="Cidade">City</label>
+						<select id="filter-city">
+							<option value="all" data-en="All 10 Capitals" data-pt="Todas as 10 Capitais">All 10 Capitals</option>
+							{capitalCities.map((c) => (
+								<option value={c.slug}>{c.name} ({c.state})</option>
+							))}
+						</select>
+					</div>
+
+					<div class="ctrl-field">
+						<label for="filter-layer" data-en="Map Layer" data-pt="Camada do Mapa">Map Layer</label>
+						<select id="filter-layer">
+							<option value="all" data-en="All (Curated + OpenStreetMap)" data-pt="Todos (Curadoria + OpenStreetMap)">
+								All (Curated + OpenStreetMap)
+							</option>
+							<option value="curated" data-en="Editorial Curation Only" data-pt="Somente Curadoria Editorial">
+								Editorial Curation Only
+							</option>
+							<option value="osm" data-en="OpenStreetMap Layer Only" data-pt="Somente Base OpenStreetMap">
+								OpenStreetMap Layer Only
+							</option>
+						</select>
+					</div>
+
+					<div class="ctrl-field">
+						<label for="filter-search" data-en="Search bar or neighborhood" data-pt="Buscar bar ou bairro">
+							Search bar or neighborhood
+						</label>
+						<input
+							id="filter-search"
+							type="search"
+							placeholder="Ex.: Bip Bip, Santa Teresa, Pelourinho, Bixiga..."
+						/>
+					</div>
+				</div>
+
+				<div class="tag-chips" role="toolbar" aria-label="Editorial profile filters">
+					<button
+						type="button"
+						class="chip-btn is-active"
+						data-tag-btn="all"
+						data-en="All Profiles"
+						data-pt="Todos os Perfis"
+					>
+						All Profiles
+					</button>
+					{curatedData.tags_catalog.map((t) => (
+						<button
+							type="button"
+							class="chip-btn"
+							data-tag-btn={t.id}
+							data-en={t.en}
+							data-pt={t.pt}
+						>
+							{t.en}
+						</button>
+					))}
+				</div>
+			</section>
+
+			<section class="bars-layout">
+				<div class="map-box">
+					<div id="db-bars-map"></div>
+					<div class="map-legend">
+						<span class="leg">
+							<i class="dot dot-cur"></i>
+							<span data-en="Editorial Curation" data-pt="Curadoria Editorial">Editorial Curation</span>
+						</span>
+						<span class="leg">
+							<i class="dot dot-pol"></i>
+							<span data-en="Political / Progressive" data-pt="Político / Bar de Esquerda">Political / Progressive</span>
+						</span>
+						<span class="leg">
+							<i class="dot dot-osm"></i>
+							<span data-en="OpenStreetMap (clusters)" data-pt="OpenStreetMap (clusters)">OpenStreetMap (clusters)</span>
+						</span>
+					</div>
+				</div>
+
+				<aside class="detail-card" id="bar-detail-panel" aria-live="polite">
+					<div class="detail-source" id="d-source"></div>
+					<h2 class="detail-title" id="d-title">Bip Bip</h2>
+					<p class="detail-loc" id="d-loc"></p>
+					<div class="detail-tags" id="d-tags"></div>
+
+					<div class="dual-rating">
+						<div class="rating-box">
+							<span class="rating-box-label" data-en="Discover Brazil Score" data-pt="Nota Discover Brazil">
+								Discover Brazil Score
+							</span>
+							<span class="rating-box-val" id="d-ed-score">—</span>
+							<span class="rating-box-sub" id="d-ed-sub"></span>
+						</div>
+						<div class="rating-box">
+							<span class="rating-box-label">Google Places</span>
+							<span class="rating-box-val" id="d-gp-score">—</span>
+							<span class="rating-box-sub" id="d-gp-sub"></span>
+						</div>
+					</div>
+
+					<p class="detail-desc" id="d-desc"></p>
+					<div class="detail-tip" id="d-tip" hidden></div>
+					<div class="detail-actions" id="d-actions"></div>
+				</aside>
+			</section>
+
+			<section aria-label="Filtered bars directory">
+				<div class="list-header">
+					<h2 data-en="Bars Matching Your Filters" data-pt="Bares Encontrados no Filtro">
+						Bars Matching Your Filters
+					</h2>
+					<span id="results-count" class="stat-pill"></span>
+				</div>
+				<div id="bars-list-grid" class="list-grid"></div>
+				<div class="load-more-wrap">
+					<button type="button" id="btn-load-more" class="load-more-btn" hidden>
+						<span data-en="Load more bars" data-pt="Carregar mais bares">Load more bars</span>
+					</button>
+				</div>
+			</section>
+
+			<p
+				class="osm-credit"
+				data-en="Open bar location layer powered by OpenStreetMap contributors (ODbL) via Overpass API, enriched with Discover Brazil independent editorial curation. Google Places live ratings integration launches in Phase 2."
+				data-pt="Camada aberta de localização alimentada por colaboradores do OpenStreetMap (ODbL) via Overpass API, enriquecida pela curadoria editorial independente do Discover Brazil. A integração ao vivo com a Google Places API entra na Fase 2."
+			>
+				Open bar location layer powered by OpenStreetMap contributors (ODbL) via Overpass API, enriched with Discover Brazil independent editorial curation. Google Places live ratings integration launches in Phase 2.
+			</p>
+		</main>
+		<Footer />
+
+		<script type="application/json" id="bars-bootstrap-data" set:html={payload}></script>
+		<script src="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.js" is:inline></script>
+		<script is:inline>
+			(function () {
+				var bootEl = document.getElementById('bars-bootstrap-data');
+				if (!bootEl) return;
+				var boot = JSON.parse(bootEl.textContent || '{}');
+				var tagsCatalog = boot.tagsCatalog || [];
+				var tagMap = {};
+				tagsCatalog.forEach(function (t) { tagMap[t.id] = t; });
+
+				var cities = boot.cities || [];
+				var cityMap = {};
+				cities.forEach(function (c) { cityMap[c.slug] = c; });
+
+				var curatedBars = (boot.curatedBars || []).map(function (b) {
+					return Object.assign({}, b, { source: 'curated' });
+				});
+				var osmBars = [];
+				var filteredBars = [];
+				var visibleLimit = 24;
+				var selectedBar = curatedBars[0] || null;
+
+				var state = {
+					city: 'all',
+					layer: 'all',
+					tag: 'all',
+					search: '',
+				};
+
+				function getLang() {
+					return (window.getDiscoverLang && window.getDiscoverLang()) || document.documentElement.dataset.lang || 'en';
+				}
+
+				function toGeoJSON(list) {
+					return {
+						type: 'FeatureCollection',
+						features: list.map(function (b) {
+							return {
+								type: 'Feature',
+								geometry: { type: 'Point', coordinates: [b.lng, b.lat] },
+								properties: {
+									id: b.id,
+									name: b.name,
+									source: b.source,
+									isPolitical: Array.isArray(b.tags) && b.tags.indexOf('politico_esquerda') !== -1 ? 1 : 0,
+								},
+							};
+						}),
+					};
+				}
+
+				function renderDetail(bar) {
+					if (!bar) return;
+					selectedBar = bar;
+					var lang = getLang();
+
+					var elSource = document.getElementById('d-source');
+					var elTitle = document.getElementById('d-title');
+					var elLoc = document.getElementById('d-loc');
+					var elTags = document.getElementById('d-tags');
+					var elEdScore = document.getElementById('d-ed-score');
+					var elEdSub = document.getElementById('d-ed-sub');
+					var elGpScore = document.getElementById('d-gp-score');
+					var elGpSub = document.getElementById('d-gp-sub');
+					var elDesc = document.getElementById('d-desc');
+					var elTip = document.getElementById('d-tip');
+					var elActions = document.getElementById('d-actions');
+
+					if (elSource) {
+						elSource.textContent =
+							bar.source === 'curated'
+								? lang === 'pt'
+									? '★ Curadoria Editorial Discover Brazil'
+									: '★ Discover Brazil Editorial Pick'
+								: lang === 'pt'
+									? '🗺️ Base Aberta OpenStreetMap'
+									: '🗺️ OpenStreetMap Open Layer';
+					}
+					if (elTitle) elTitle.textContent = bar.name;
+					if (elLoc) {
+						var parts = [];
+						if (bar.neighborhood) parts.push(bar.neighborhood);
+						if (bar.address) parts.push(bar.address);
+						parts.push((bar.cityName || bar.city) + ' · ' + bar.state);
+						elLoc.textContent = parts.join(' — ');
+					}
+
+					if (elTags) {
+						elTags.innerHTML = '';
+						(bar.tags || []).forEach(function (tid) {
+							var info = tagMap[tid];
+							if (!info) return;
+							var span = document.createElement('span');
+							span.className = 'bar-tag';
+							span.style.background = info.color;
+							span.textContent = lang === 'pt' ? info.pt : info.en;
+							elTags.appendChild(span);
+						});
+					}
+
+					if (elEdScore && elEdSub) {
+						if (bar.rating_editorial) {
+							elEdScore.textContent = bar.rating_editorial.toFixed(1) + ' / 10';
+							elEdSub.textContent = lang === 'pt' ? 'Avaliação em 5 critérios' : '5-axis editorial rating';
+						} else {
+							elEdScore.textContent = lang === 'pt' ? 'A avaliar' : 'Unrated';
+							elEdSub.textContent = lang === 'pt' ? 'Base aberta OSM' : 'OSM open entry';
+						}
+					}
+
+					if (elGpScore && elGpSub) {
+						var gp = bar.google_places || {};
+						if (gp.rating) {
+							elGpScore.textContent = '★ ' + gp.rating;
+							elGpSub.textContent = (gp.user_ratings_total || 0) + (lang === 'pt' ? ' avaliações' : ' reviews');
+						} else {
+							elGpScore.textContent = 'Fase 2';
+							elGpSub.textContent = lang === 'pt' ? 'Integração Google Places API' : 'Google Places API next';
+						}
+					}
+
+					if (elDesc) {
+						if (bar.source === 'curated') {
+							elDesc.textContent = lang === 'pt' ? bar.desc_pt : bar.desc_en;
+						} else {
+							elDesc.textContent =
+								lang === 'pt'
+									? 'Bar/boteco mapeado na base aberta OpenStreetMap' +
+										(bar.hours ? ' · Horário OSM: ' + bar.hours : '.')
+									: 'Bar/pub mapped on OpenStreetMap open database' +
+										(bar.hours ? ' · OSM hours: ' + bar.hours : '.');
+						}
+					}
+
+					if (elTip) {
+						if (bar.source === 'curated' && (bar.order_pt || bar.best_time_pt)) {
+							elTip.hidden = false;
+							var ord = lang === 'pt' ? bar.order_pt : bar.order_en;
+							var best = lang === 'pt' ? bar.best_time_pt : bar.best_time_en;
+							elTip.innerHTML =
+								'<strong>' + (lang === 'pt' ? 'O que pedir: ' : 'What to order: ') + '</strong>' + ord +
+								'<br/><strong>' + (lang === 'pt' ? 'Melhor hora: ' : 'Best time: ') + '</strong>' + best;
+						} else {
+							elTip.hidden = true;
+							elTip.innerHTML = '';
+						}
+					}
+
+					if (elActions) {
+						elActions.innerHTML = '';
+						var q = encodeURIComponent(bar.name + ', ' + (bar.cityName || '') + ', ' + bar.state + ', Brazil');
+						var aMaps = document.createElement('a');
+						aMaps.className = 'd-btn d-btn-primary';
+						aMaps.href = 'https://www.google.com/maps/search/?api=1&query=' + q;
+						aMaps.target = '_blank';
+						aMaps.rel = 'noopener';
+						aMaps.textContent = lang === 'pt' ? 'Abrir no Google Maps ↗' : 'Open in Google Maps ↗';
+						elActions.appendChild(aMaps);
+
+						if (bar.website) {
+							var aWeb = document.createElement('a');
+							aWeb.className = 'd-btn d-btn-secondary';
+							aWeb.href = bar.website;
+							aWeb.target = '_blank';
+							aWeb.rel = 'noopener';
+							aWeb.textContent = lang === 'pt' ? 'Site / Instagram do Bar ↗' : 'Bar Website / Instagram ↗';
+							elActions.appendChild(aWeb);
+						}
+
+						if (bar.city) {
+							var aCity = document.createElement('a');
+							aCity.className = 'd-btn d-btn-secondary';
+							aCity.href = '/food/' + bar.city;
+							aCity.textContent =
+								lang === 'pt'
+									? 'Ver Guia Completo de ' + (bar.cityName || bar.city)
+									: 'Full Guide to ' + (bar.cityName || bar.city);
+							elActions.appendChild(aCity);
+						}
+					}
+				}
+
+				function renderList() {
+					var grid = document.getElementById('bars-list-grid');
+					var countEl = document.getElementById('results-count');
+					var moreBtn = document.getElementById('btn-load-more');
+					var lang = getLang();
+					if (!grid) return;
+
+					if (countEl) {
+						countEl.textContent =
+							filteredBars.length + (lang === 'pt' ? ' bares exibidos' : ' bars found');
+					}
+
+					grid.innerHTML = '';
+					var slice = filteredBars.slice(0, visibleLimit);
+					slice.forEach(function (bar) {
+						var card = document.createElement('article');
+						card.className = 'bar-card ' + (bar.source === 'curated' ? 'is-curated' : '');
+						var pill =
+							bar.source === 'curated'
+								? '<span class="bar-score-pill">★ ' + bar.rating_editorial.toFixed(1) + '</span>'
+								: '<span class="bar-osm-pill">OSM</span>';
+						var loc = (bar.neighborhood ? bar.neighborhood + ' · ' : '') + (bar.cityName || bar.city) + ' (' + bar.state + ')';
+						var excerpt =
+							bar.source === 'curated'
+								? (lang === 'pt' ? bar.desc_pt : bar.desc_en).slice(0, 130) + '…'
+								: (bar.address || (lang === 'pt' ? 'Localização verificada via OpenStreetMap' : 'Location mapped via OpenStreetMap'));
+
+						card.innerHTML =
+							'<div class="bar-card-top"><h3>' + bar.name + '</h3>' + pill + '</div>' +
+							'<p class="bar-card-meta">' + loc + '</p>' +
+							'<p class="bar-card-excerpt">' + excerpt + '</p>';
+
+						card.addEventListener('click', function () {
+							renderDetail(bar);
+							if (window.__dbBarsMap) {
+								window.__dbBarsMap.flyTo({ center: [bar.lng, bar.lat], zoom: 15, duration: 750 });
+							}
+							var mapEl = document.getElementById('db-bars-map');
+							if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+						});
+						grid.appendChild(card);
+					});
+
+					if (moreBtn) {
+						moreBtn.hidden = filteredBars.length <= visibleLimit;
+					}
+				}
+
+				function updateFilter() {
+					var q = state.search.trim().toLowerCase();
+					var pool = [];
+					if (state.layer === 'all' || state.layer === 'curated') pool = pool.concat(curatedBars);
+					if ((state.layer === 'all' || state.layer === 'osm') && state.tag === 'all') pool = pool.concat(osmBars);
+
+					filteredBars = pool.filter(function (b) {
+						if (state.city !== 'all' && b.city !== state.city) return false;
+						if (state.tag !== 'all') {
+							if (!Array.isArray(b.tags) || b.tags.indexOf(state.tag) === -1) return false;
+						}
+						if (q) {
+							var hay = ((b.name || '') + ' ' + (b.neighborhood || '') + ' ' + (b.cityName || '') + ' ' + (b.address || '')).toLowerCase();
+							if (hay.indexOf(q) === -1) return false;
+						}
+						return true;
+					});
+
+					visibleLimit = 24;
+					renderList();
+					if (filteredBars.length > 0 && (!selectedBar || filteredBars.indexOf(selectedBar) === -1)) {
+						renderDetail(filteredBars[0]);
+					}
+
+					var map = window.__dbBarsMap;
+					if (map && map.getSource('osm-bars') && map.getSource('curated-bars')) {
+						var osmList = filteredBars.filter(function (b) { return b.source === 'osm'; });
+						var curList = filteredBars.filter(function (b) { return b.source === 'curated'; });
+						map.getSource('osm-bars').setData(toGeoJSON(osmList));
+						map.getSource('curated-bars').setData(toGeoJSON(curList));
+					}
+				}
+
+				function initMap() {
+					if (typeof window.maplibregl === 'undefined') return;
+					var primaryStyle = 'https://tiles.openfreemap.org/styles/liberty';
+					var fallbackStyle = 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json';
+					var usedFallback = false;
+
+					var map = new window.maplibregl.Map({
+						container: 'db-bars-map',
+						style: primaryStyle,
+						center: [-46.8, -16.2],
+						zoom: window.innerWidth < 720 ? 3.2 : 3.9,
+						minZoom: 2.5,
+						maxZoom: 18,
+					});
+					window.__dbBarsMap = map;
+					map.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+
+					function addDataLayers() {
+						if (map.getSource('osm-bars')) return;
+						var osmList = filteredBars.filter(function (b) { return b.source === 'osm'; });
+						var curList = filteredBars.filter(function (b) { return b.source === 'curated'; });
+
+						map.addSource('osm-bars', {
+							type: 'geojson',
+							data: toGeoJSON(osmList),
+							cluster: true,
+							clusterMaxZoom: 13,
+							clusterRadius: 46,
+						});
+
+						map.addLayer({
+							id: 'osm-clusters',
+							type: 'circle',
+							source: 'osm-bars',
+							filter: ['has', 'point_count'],
+							paint: {
+								'circle-color': ['step', ['get', 'point_count'], '#15803d', 25, '#0b5d3b', 80, '#073d26'],
+								'circle-radius': ['step', ['get', 'point_count'], 16, 25, 22, 80, 28],
+								'circle-stroke-width': 2,
+								'circle-stroke-color': '#ffffff',
+							},
+						});
+
+						map.addLayer({
+							id: 'osm-cluster-count',
+							type: 'symbol',
+							source: 'osm-bars',
+							filter: ['has', 'point_count'],
+							layout: {
+								'text-field': ['get', 'point_count_abbreviated'],
+								'text-size': 12,
+							},
+							paint: { 'text-color': '#ffffff' },
+						});
+
+						map.addLayer({
+							id: 'osm-points',
+							type: 'circle',
+							source: 'osm-bars',
+							filter: ['!', ['has', 'point_count']],
+							paint: {
+								'circle-color': '#0b5d3b',
+								'circle-radius': 6,
+								'circle-stroke-width': 1.5,
+								'circle-stroke-color': '#ffffff',
+							},
+						});
+
+						map.addSource('curated-bars', {
+							type: 'geojson',
+							data: toGeoJSON(curList),
+						});
+
+						map.addLayer({
+							id: 'curated-points',
+							type: 'circle',
+							source: 'curated-bars',
+							paint: {
+								'circle-color': ['case', ['==', ['get', 'isPolitical'], 1], '#b91c1c', '#d9822b'],
+								'circle-radius': 9,
+								'circle-stroke-width': 2.5,
+								'circle-stroke-color': '#ffffff',
+							},
+						});
+
+						map.on('click', 'osm-clusters', function (e) {
+							var features = map.queryRenderedFeatures(e.point, { layers: ['osm-clusters'] });
+							if (!features.length) return;
+							var clusterId = features[0].properties.cluster_id;
+							map.getSource('osm-bars').getClusterExpansionZoom(clusterId).then(function (zoom) {
+								map.easeTo({ center: features[0].geometry.coordinates, zoom: zoom });
+							});
+						});
+
+						function selectFromFeature(e) {
+							if (!e.features || !e.features.length) return;
+							var id = e.features[0].properties.id;
+							var found = filteredBars.find(function (b) { return b.id === id; });
+							if (found) renderDetail(found);
+						}
+						map.on('click', 'curated-points', selectFromFeature);
+						map.on('click', 'osm-points', selectFromFeature);
+
+						['osm-clusters', 'curated-points', 'osm-points'].forEach(function (layerId) {
+							map.on('mouseenter', layerId, function () { map.getCanvas().style.cursor = 'pointer'; });
+							map.on('mouseleave', layerId, function () { map.getCanvas().style.cursor = ''; });
+						});
+					}
+
+					map.on('style.load', addDataLayers);
+					map.on('error', function () {
+						if (!usedFallback) {
+							usedFallback = true;
+							map.setStyle(fallbackStyle);
+						}
+					});
+				}
+
+				document.getElementById('filter-city').addEventListener('change', function (e) {
+					state.city = e.target.value;
+					updateFilter();
+					var map = window.__dbBarsMap;
+					if (map) {
+						if (state.city === 'all') {
+							map.flyTo({ center: [-46.8, -16.2], zoom: 3.9, duration: 750 });
+						} else if (cityMap[state.city]) {
+							var c = cityMap[state.city];
+							map.flyTo({ center: [c.lng, c.lat], zoom: 12.2, duration: 850 });
+						}
+					}
+				});
+
+				document.getElementById('filter-layer').addEventListener('change', function (e) {
+					state.layer = e.target.value;
+					updateFilter();
+				});
+
+				document.getElementById('filter-search').addEventListener('input', function (e) {
+					state.search = e.target.value;
+					updateFilter();
+				});
+
+				document.querySelectorAll('[data-tag-btn]').forEach(function (btn) {
+					btn.addEventListener('click', function () {
+						state.tag = btn.getAttribute('data-tag-btn') || 'all';
+						document.querySelectorAll('[data-tag-btn]').forEach(function (b) {
+							b.classList.toggle('is-active', b === btn);
+						});
+						updateFilter();
+					});
+				});
+
+				document.getElementById('btn-load-more').addEventListener('click', function () {
+					visibleLimit += 24;
+					renderList();
+				});
+
+				window.addEventListener('db:lang-change', function () {
+					renderDetail(selectedBar);
+					renderList();
+				});
+
+				updateFilter();
+				if (selectedBar) renderDetail(selectedBar);
+
+				if (document.readyState === 'complete') initMap();
+				else window.addEventListener('load', initMap);
+
+				fetch('/data/osm_bars_brazil.json')
+					.then(function (r) { return r.json(); })
+					.then(function (d) {
+						osmBars = (d.bars || []).map(function (b) {
+							return Object.assign({}, b, { source: 'osm' });
+						});
+						var statEl = document.getElementById('stat-osm');
+						if (statEl) statEl.textContent = String(osmBars.length);
+						updateFilter();
+					})
+					.catch(function () {
+						var statEl = document.getElementById('stat-osm');
+						if (statEl) statEl.textContent = '0';
+					});
+			})();
+		</script>
+	</body>
+</html>

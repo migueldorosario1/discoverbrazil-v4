@@ -222,12 +222,21 @@ const mapId = compact ? 'db-map-home' : 'db-map-full';
 					if (dest.foodSlug) {
 						var aBar = document.createElement('a');
 						aBar.className = 'db-panel-btn is-primary';
-						aBar.href = '/food/' + dest.foodSlug;
+						aBar.href = '/bars';
 						aBar.textContent =
 							lang === 'pt'
-								? 'Abrir Guia de Bares (' + dest.venuesCount + ')'
-								: 'Open Bars & Food Guide (' + dest.venuesCount + ')';
+								? 'Abrir Mapa Nacional de Bares 🍺'
+								: 'Open National Bars Map 🍺';
 						elActions.appendChild(aBar);
+
+						var aFood = document.createElement('a');
+						aFood.className = 'db-panel-btn is-secondary';
+						aFood.href = '/food/' + dest.foodSlug;
+						aFood.textContent =
+							lang === 'pt'
+								? 'Guia Gastronômico (' + dest.venuesCount + ')'
+								: 'Food Guide (' + dest.venuesCount + ')';
+						elActions.appendChild(aFood);
 					}
 					var aMaps = document.createElement('a');
 					aMaps.className = 'db-panel-btn is-secondary';
