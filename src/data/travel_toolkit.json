@@ -1,0 +1,162 @@
+{
+  "schema_version": "v1",
+  "updated": "2026-12-21",
+  "survival_guides": [
+    {
+      "id": "pix-money",
+      "icon": "💳",
+      "title_pt": "PIX, Cartões & Câmbio (Wise/Nomad)",
+      "title_en": "PIX, Cards & Money (Wise/Nomad)",
+      "summary_pt": "O Brasil é um dos países mais digitais do mundo para pagamentos: da barraca de coco na praia ao boteco raiz, quase tudo aceita cartão por aproximação (Visa/Mastercard) e PIX.",
+      "summary_en": "Brazil is one of the world's most cashless societies: from beach coconut stands to neighborhood botecos, nearly everyone accepts contactless Visa/Mastercard and PIX.",
+      "bullets_pt": [
+        "Estrangeiros: cartões globais como Wise ou Revolut funcionam perfeitamente na maquininha (escolha sempre pagar em BRL, nunca na moeda de casa para evitar câmbio ruim).",
+        "PIX para visitantes: se não tiver CPF, apps parceiros internacionais já permitem pagar QR codes PIX, mas cartão por aproximação resolve 95% das compras.",
+        "Tenha apenas R$ 100–200 em notas pequenas para feiras livres, ambulantes raros ou ônibus urbanos."
+      ],
+      "bullets_en": [
+        "International visitors: Wise, Revolut or no-FX-fee Visa/Mastercards work everywhere (always choose 'BRL / Reais' on the terminal, never your home currency).",
+        "PIX for foreigners: without a Brazilian CPF tax ID, tap-to-pay cards cover ~95% of places, and international PIX-bridge apps cover the rest.",
+        "Carry only R$ 100–200 in small bills for street markets, small beach stalls or city buses."
+      ]
+    },
+    {
+      "id": "esim-internet",
+      "icon": "📶",
+      "title_pt": "Internet, eSIM & Chips Pré-Pagos",
+      "title_en": "Internet, eSIM & Local SIM Cards",
+      "summary_pt": "Chegar conectado facilita chamar Uber no aeroporto, consultar o Mapa de Bares e traduzir cardápios na hora.",
+      "summary_en": "Landing connected makes airport Uber pickups, bar maps and instant menu lookups effortless.",
+      "bullets_pt": [
+        "Opção mais rápida para gringos: eSIM internacional (Airalo, Holafly, Nomad) ativado antes do embarque — zero fila e sem precisar de CPF.",
+        "Chip local (Vivo, Claro ou TIM): melhor sinal em praias e interior (Vivo lidera cobertura rural/litoral). Estrangeiros podem comprar em loja oficial no shopping apresentando o passaporte.",
+        "Todas as 10 capitais do guia têm cobertura 5G ampla nas áreas centrais e turísticas."
+      ],
+      "bullets_en": [
+        "Fastest option: install a travel eSIM (Airalo, Holafly, Nomad) before takeoff — zero paperwork and no CPF tax number required.",
+        "Local SIM (Vivo, Claro, TIM): best coverage on remote beaches and inland (Vivo leads rural reach). Buy at official mall stores with your passport.",
+        "All 10 capitals in our guide enjoy fast 4G/5G coverage across central and tourist districts."
+      ]
+    },
+    {
+      "id": "transport",
+      "icon": "🚕",
+      "title_pt": "Transporte, Apps & Aeroportos",
+      "title_en": "Getting Around, Ride Apps & Airports",
+      "summary_pt": "Uber e 99 dominam o deslocamento urbano com tarifas muito acessíveis; metrôs de SP e Rio são limpos e rápidos fora do horário de pico.",
+      "summary_en": "Uber and 99 dominate urban transit at very affordable fares; São Paulo and Rio metros are clean and fast outside rush hours.",
+      "bullets_pt": [
+        "Baixe Uber e 99 juntos: se um der tarifa dinâmica na chuva ou pós-show, o outro costuma estar mais barato.",
+        "Nos aeroportos (Galeão, Guarulhos, Salvador, Recife): siga as placas oficiais de 'Carros por Aplicativo / Ride Apps' e recuse abordagens de motoristas particulares no saguão.",
+        "Para viagens curtas de ônibus entre cidades (ex.: Rio–Paraty, SP–Belo Horizonte), prefira plataformas oficiais como ClickBus ou rodoviárias oficiais (leito/semileito)."
+      ],
+      "bullets_en": [
+        "Install both Uber and 99: if one surges during rain or after a concert, the other is often cheaper.",
+        "At airports (GIG, GRU, SSA, REC): follow official 'Ride Apps' signs and decline unsolicited drivers inside the arrival hall.",
+        "For intercity coaches (e.g., Rio–Paraty, SP–Ouro Preto), book leito/semi-leito recliner buses via official terminals or ClickBus."
+      ]
+    },
+    {
+      "id": "power-water",
+      "icon": "🔌",
+      "title_pt": "Tomadas, Voltagem & Água",
+      "title_en": "Plugs, Voltage & Drinking Water",
+      "summary_pt": "O Brasil usa tomada padrão Tipo N (3 pinos redondos) e varia entre 127V e 220V conforme a cidade.",
+      "summary_en": "Brazil uses Type N plugs (3 round prongs) and switches between 127V and 220V depending on the city.",
+      "bullets_pt": [
+        "127V (110V): Rio de Janeiro, São Paulo, Salvador, Belo Horizonte, Belém, Curitiba, Porto Alegre e Manaus.",
+        "220V: Recife, Fortaleza, Natal, Florianópolis e Brasília (carregadores de celular/notebook são bivolt, mas cuidado com secadores!).",
+        "Água: brasileiros não bebem direto da torneira — peça 'água mineral sem gás' ou 'com gás' ou use filtros de barro/purificadores em casas e pousadas."
+      ],
+      "bullets_en": [
+        "127V (110V): Rio, São Paulo, Salvador, Belo Horizonte, Belém, Curitiba, Porto Alegre and Manaus.",
+        "220V: Recife, Fortaleza, Natal, Florianópolis and Brasília (phone/laptop chargers are dual-voltage; check hair dryers!).",
+        "Water: locals don't drink straight from the tap — ask for 'água sem gás' (still) or 'com gás' (sparkling), or use filtered water dispensers."
+      ]
+    },
+    {
+      "id": "tipping-bars",
+      "icon": "🍺",
+      "title_pt": "Etiqueta de Boteco, 10% & Couvert",
+      "title_en": "Boteco Etiquette, 10% Tip & Live Music",
+      "summary_pt": "Entender a conta do bar brasileiro evita sustos e garante sorriso de orelha a orelha com o garçom.",
+      "summary_en": "Understanding how Brazilian bar tabs work avoids surprises and earns instant warmth from the staff.",
+      "bullets_pt": [
+        "Taxa de serviço (10%): já vem sugerida na conta em quase todos os bares e restaurantes. Não é obrigatória por lei, mas é costume pagar quando o atendimento foi bom — não precisa dar gorjeta extra por cima.",
+        "Couvert artístico: bares com samba/choro/música ao vivo cobram taxa fixa por pessoa (geralmente R$ 10–35) que deve estar avisada na entrada ou no cardápio.",
+        "Cerveja 600 ml na 'camisinha' (porta-garrafa térmico) é para dividir em copos pequenos ('copo americano') — mantém a cerveja estupidamente gelada até o último gole."
+      ],
+      "bullets_en": [
+        "Service charge (10%): usually included as an optional line on the bill. Standard to pay for good service — no extra tip on top is expected.",
+        "Couvert artístico: venues with live samba/choro charge a small per-person music fee (typically R$ 10–35), posted at the door or menu.",
+        "600 ml beer bottles arrive in an insulated sleeve to share in small 'copo americano' glasses — keeping every pour ice-cold in the tropical heat."
+      ]
+    },
+    {
+      "id": "health-sus",
+      "icon": "🏥",
+      "title_pt": "Saúde, SUS & Clima Tropical",
+      "title_en": "Health, Free Public Care (SUS) & Sun",
+      "summary_pt": "O Brasil tem atendimento público universal de urgência (SUS) gratuito inclusive para estrangeiros, além de farmácias abertas por toda parte.",
+      "summary_en": "Brazil's universal public healthcare (SUS) provides free emergency care even to foreign visitors, alongside abundant pharmacies.",
+      "bullets_pt": [
+        "Emergências médicas: ligue 192 (SAMU) ou procure a UPA 24h mais próxima (gratuita). Mesmo assim, seguro viagem internacional é altamente recomendado.",
+        "Farmácias (Drogasil, Raia, Pacheco, Pague Menos): espalhadas em quase toda esquina; remédios simples não exigem receita, mas antibióticos sim.",
+        "Protetor solar FPS 50+ (sol equatorial no Nordeste e Norte engana mesmo nublado) e repelente com icaridina em trilhas, praias de mata e Amazônia."
+      ],
+      "bullets_en": [
+        "Medical emergencies: call 192 (SAMU ambulance) or visit any 24h UPA clinic (free). Still, travel insurance is strongly recommended for private hospitals.",
+        "Pharmacies (Drogasil, Raia, Pacheco, Pague Menos) are on nearly every block; basic meds are over-the-counter, antibiotics require a prescription.",
+        "Pack SPF 50+ sunscreen (equatorial UV in Northeast/Amazon burns even on cloudy days) and picaridin insect repellent for trails and rainforest trips."
+      ]
+    }
+  ],
+  "slang": [
+    { "term": "Barril / Barril dobrado", "region": "BA", "region_name": "Salvador · Bahia", "pt": "Algo complicado, tenso ou muito bom (depende do tom: 'tá barril' = complicado; 'som barril' = excelente).", "en": "Either tough/sketchy or awesome depending on tone — pure Salvador versatility.", "example": "A ladeira hoje tá barril pra subir a pé, bora de carro." },
+    { "term": "Massa!", "region": "BA", "region_name": "Salvador · Nordeste", "pt": "Muito bom, legal, excelente.", "en": "Awesome, cool, great!", "example": "Esse samba no Santo Antônio Além do Carmo tá massa demais!" },
+    { "term": "Oxe / Oxente", "region": "BA", "region_name": "Nordeste", "pt": "Interjeição universal de surpresa, espanto, dúvida ou indignação leve.", "en": "All-purpose Northeastern exclamation: 'Whoa!', 'Wait, what?!', 'Really?'", "example": "Oxe, você ainda não provou acarajé quente no Rio Vermelho?" },
+    { "term": "Pivete", "region": "BA", "region_name": "Salvador · Bahia", "pt": "Forma carinhosa ou informal de chamar um amigo ('cara', 'parceiro') em Salvador.", "en": "Friendly Salvador slang for 'dude', 'buddy' or 'kid'.", "example": "Chega aí, pivete, a cerveja já chegou!" },
+    { "term": "Lá ele!", "region": "BA", "region_name": "Salvador · Brasil", "pt": "Brincadeira baiana que virou febre nacional para fugir de frases com duplo sentido.", "en": "Playful Bahian catchphrase (like 'pause!' / 'no way!') used when a sentence sounds funny out of context.", "example": "Olha esse duplo sentido aí... lá ele!" },
+    { "term": "Mermão", "region": "RJ", "region_name": "Rio de Janeiro", "pt": "Contração de 'meu irmão' — jeito clássico carioca de se dirigir a alguém com ênfase.", "en": "'My brother / dude!' — quintessential Rio de Janeiro exclamation.", "example": "Mermão, esse bolinho de bacalhau do Nova Capela é outro nível." },
+    { "term": "Caô / Sem caô", "region": "RJ", "region_name": "Rio de Janeiro", "pt": "Mentira, enrolação ou problema. 'Sem caô' = sem problema, na moral, verdade.", "en": "Lie, drama or hassle. 'Sem caô' = no drama, for real, all good.", "example": "Pode ir tranquilo no Bip Bip, sem caô nenhum." },
+    { "term": "Sinistro", "region": "RJ", "region_name": "Rio de Janeiro", "pt": "Impressionante, incrível (ou assustador, dependendo do contexto).", "en": "Insane, mind-blowing, wicked cool (or spooky depending on context).", "example": "O pôr do sol no Arpoador hoje foi sinistro!" },
+    { "term": "Saideira", "region": "RJ", "region_name": "Brasil inteiro", "pt": "A 'última' cerveja antes de ir embora do boteco (que quase nunca é a última de verdade).", "en": "The 'one last beer for the road' at a boteco (rarely actually the last).", "example": "Garçom, traz a saideira que a roda de choro ainda não acabou!" },
+    { "term": "De bobeira / Tranquilo", "region": "RJ", "region_name": "Rio de Janeiro", "pt": "Relaxado, sem pressa, aproveitando o tempo livre.", "en": "Chilling, hanging out with zero rush.", "example": "Tô de bobeira em Santa Teresa, passa aqui no bar." },
+    { "term": "Arretado", "region": "PE", "region_name": "Recife · Pernambuco", "pt": "Sensacional, admirável, muito bom (também pode significar bravo/irritado).", "en": "Outstanding, terrific, top-notch (can also mean feisty/angry).", "example": "O frevo nas ladeiras de Olinda tá arretado!" },
+    { "term": "Visse?", "region": "PE", "region_name": "Recife · Pernambuco", "pt": "Equivalente a 'entendeu?', 'viu?', 'combinado?' no fim da frase.", "en": "'Got it?', 'You hear me?', 'Right?' added warmly to the end of sentences.", "example": "Não esquece de passar no Bar Central à noite, visse?" },
+    { "term": "Buzu", "region": "PE", "region_name": "Nordeste (PE/BA)", "pt": "Ônibus urbano.", "en": "City bus.", "example": "Vou pegar o buzu até o Recife Antigo." },
+    { "term": "Mangar", "region": "PE", "region_name": "Nordeste", "pt": "Zoar, tirar sarro, rir de alguém na brincadeira.", "en": "To tease or poke fun playfully at someone.", "example": "Deixa de mangar do meu sotaque, rapaz!" },
+    { "term": "Égua!", "region": "PA", "region_name": "Belém · Pará", "pt": "A expressão mais icônica do Pará: serve para admiração, surpresa, susto ou ênfase.", "en": "Belém's signature exclamation for amazement, surprise or emphasis ('Whoa! / No way!').", "example": "Égua, esse peixe frito com açaí no Ver-o-Peso tá bom demais!" },
+    { "term": "Pai d'égua", "region": "PA", "region_name": "Belém · Pará", "pt": "Excelente, de primeira qualidade, sensacional.", "en": "First-rate, top-quality, awesome (Belém badge of honor).", "example": "A cachaça de jambu do Meu Garoto é pai d'égua!" },
+    { "term": "Mano / Mana", "region": "PA", "region_name": "Belém · São Paulo", "pt": "Amigo, parceiro, irmã — super afetivo em Belém e cotidiano em SP.", "en": "'Bro / Sis' — warm everyday term in Belém and São Paulo.", "example": "Mano, bora ali na Praça da República ouvir um carimbó." },
+    { "term": "Rolê", "region": "SP", "region_name": "São Paulo · Brasil", "pt": "Passeio, saída, programa noturno ou jornada urbana.", "en": "Hangout, night out, outing or adventure around town.", "example": "Qual é o rolê de sexta? Vamos no Al Janiah no Bixiga!" },
+    { "term": "Mó", "region": "SP", "region_name": "São Paulo", "pt": "Contração de 'maior' usada como 'muito' ('mó legal', 'mó fila').", "en": "Short for 'super / really / huge' in São Paulo speech.", "example": "Tava mó gostoso o samba no Ó do Borogodó." },
+    { "term": "Fechou!", "region": "SP", "region_name": "São Paulo · Brasil", "pt": "Combinado! Negócio fechado! Topo!", "en": "Deal! Count me in! It's a plan!", "example": "Nos encontramos às 20h na porta do Estadão? Fechou!" },
+    { "term": "Pingado & Pão na chapa", "region": "SP", "region_name": "São Paulo", "pt": "Café com bastante leite no copo americano + pão francês prensado com manteiga na chapa (ritual de padaria).", "en": "Hot milk with a splash of coffee in a classic glass + griddled buttered bread roll (iconic SP breakfast).", "example": "Me vê um pingado claro e um pão na chapa com manteiga, por favor." },
+    { "term": "Trem", "region": "MG", "region_name": "Belo Horizonte · Minas", "pt": "Qualquer coisa no universo — objeto, comida, música, situação ou sentimento.", "en": "Literally 'train', in Minas Gerais it means 'thing / stuff / anything imaginable'.", "example": "Que trem bom esse fígado com jiló do Mercado Central!" },
+    { "term": "Uai", "region": "MG", "region_name": "Minas Gerais", "pt": "Expressão mineira clássica de surpresa, obviedade ou carinho na conversa.", "en": "Iconic Minas expression meaning 'Well, obviously!' or 'Huh, really?'", "example": "Uai, cê veio a BH e ainda não foi em Santa Tereza?" },
+    { "term": "Nú! / Nuh!", "region": "MG", "region_name": "Belo Horizonte · Minas", "pt": "Contração de 'Nossa Senhora!' usada quando algo impressiona muito.", "en": "'Whoa! / Unbelievable!' (shortened Minas expression of amazement).", "example": "Nú, olha a vista da Serra do Curral no fim da tarde!" },
+    { "term": "Arredar", "region": "MG", "region_name": "Minas Gerais", "pt": "Chegar para o lado, abrir espaço na mesa ou no banco.", "en": "To scoot over and make room at the table.", "example": "Arreda a cadeira aí que chegou mais gente na mesa!" },
+    { "term": "Bah!", "region": "RS", "region_name": "Porto Alegre · Sul", "pt": "Interjeição gaúcha universal para admiração, espanto, tristeza ou concordância.", "en": "Universal Rio Grande do Sul exclamation for amazement, sympathy or emphasis.", "example": "Bah, o pôr do sol no Guaíba hoje tava de cinema!" },
+    { "term": "Tri / Tri legal", "region": "RS", "region_name": "Porto Alegre · RS", "pt": "Muito bom, excelente ('tri' intensifica qualquer adjetivo).", "en": "Super / very cool ('tri legal' = super awesome).", "example": "O Sarau Elétrico no Bar Ocidente é tri bom." },
+    { "term": "Capaz!", "region": "RS", "region_name": "Sul do Brasil", "pt": "Dependendo do tom: 'de jeito nenhum / imagina!' (em resposta a 'obrigado') ou 'sério?!'.", "en": "Means 'No problem / you're welcome!' or 'No way, really?!' depending on intonation.", "example": "— Muito obrigado pela carona! — Capaz, tranquilo!" },
+    { "term": "Piá & Vina", "region": "PR", "region_name": "Curitiba · Paraná", "pt": "'Piá' = menino/garoto; 'Vina' = salsicha (do alemão Wiener) usada no cachorro-quente curitibano.", "en": "'Piá' = boy/kid; 'Vina' = sausage (from Wiener) in Curitiba hot dogs.", "example": "Ô piá, pede um dog com duas vinas no centro!" },
+    { "term": "Dazumbanho / Tanso", "region": "SC", "region_name": "Florianópolis · SC", "pt": "Gírias manezinhas clássicas: 'dazumbanho' = algo excelente/sensacional; 'tanso' = distraído/bobo (no bom humor).", "en": "Classic Florianópolis island slang: 'dazumbanho' = awesome; 'tanso' = goofy/clueless.", "example": "Essa ostra de Ribeirão da Ilha tá dazumbanho!" },
+    { "term": "Beleza / Joia / Valeu", "region": "BR", "region_name": "Todo o Brasil", "pt": "O trio de ouro da cordialidade brasileira: 'tudo certo', 'ótimo', 'obrigado'.", "en": "Brazil's everyday golden trio: 'All good / Great / Thanks!'", "example": "Beleza, valeu pela dica do boteco!" },
+    { "term": "Chopp trincando / Estupidamente gelada", "region": "BR", "region_name": "Todo o Brasil", "pt": "A temperatura sagrada da cerveja brasileira: quase congelando, com véu de noiva na garrafa.", "en": "The sacred temperature of Brazilian beer: frost-coated bottle, near-freezing cold.", "example": "Traz uma estupidamente gelada pra abrir os trabalhos!" },
+    { "term": "Por favor / Com licença / Obrigado(a)", "region": "BR", "region_name": "Todo o Brasil", "pt": "Palavras mágicas que abrem qualquer porta no Brasil (homens dizem 'obrigado', mulheres 'obrigada').", "en": "Magic words everywhere in Brazil: Please / Excuse me / Thank you.", "example": "Com licença, qual é o melhor samba hoje por aqui? Obrigado!" },
+    { "term": "Cadê?", "region": "BR", "region_name": "Todo o Brasil", "pt": "Contração popular de 'onde está?'.", "en": "'Where is it?' — universal everyday Portuguese.", "example": "Cadê a turma que combinou no bar?" },
+    { "term": "Bora!", "region": "BR", "region_name": "Todo o Brasil", "pt": "Vamos embora! Vamos nessa!", "en": "Let's go! Come on!", "example": "Bora conhecer a Lapa hoje!" },
+    { "term": "Gente boa", "region": "BR", "region_name": "Todo o Brasil", "pt": "Elogio máximo no Brasil para alguém simpático, confiável e acolhedor.", "en": "The highest everyday compliment in Brazil: a warm, genuine, good-hearted person.", "example": "O pessoal desse boteco é muito gente boa." }
+  ],
+  "cultural_calendar": [
+    { "month_pt": "Janeiro", "month_en": "January", "event": "Lavagem do Bonfim", "city": "Salvador (BA)", "desc_pt": "Cortejo de 8 km da Conceição da Praia à Colina Sagrada com baianas, percussão, fé sincrética e festa de rua.", "desc_en": "8 km procession with Bahian matriarchs, percussion, syncretic faith and open-air celebration." },
+    { "month_pt": "Fevereiro (2/2)", "month_en": "February 2", "event": "Festa de Iemanjá", "city": "Salvador · Rio Vermelho (BA)", "desc_pt": "Flores ao mar desde a madrugada, barcos enfeitados e uma das festas populares mais emocionantes do Brasil.", "desc_en": "Dawn flower offerings to the sea, decorated boats and one of Brazil's most moving street celebrations." },
+    { "month_pt": "Fev / Mar", "month_en": "Feb / Mar", "event": "Carnaval de Rua", "city": "Rio · Salvador · Recife/Olinda · BH · SP", "desc_pt": "Blocos gratuitos, trios pipoca, bonecos gigantes de Olinda e baterias ocupando cada esquina do país.", "desc_en": "Free street blocos, Salvador's open-street trios, Olinda's giant puppets and samba schools nationwide." },
+    { "month_pt": "Junho", "month_en": "June", "event": "São João & Festas Juninas", "city": "Nordeste (PE, PB, BA, MA)", "desc_pt": "Forró pé-de-serra, quadrilhas, milho assado, licor de jenipapo e bandeirinhas — tão gigante quanto o Carnaval no Nordeste.", "desc_en": "Traditional forró, folk dances, roasted corn and country fairs — rivaling Carnival across Northeast Brazil." },
+    { "month_pt": "Fim de Junho", "month_en": "Late June", "event": "Festival Folclórico de Parintins", "city": "Parintins (AM)", "desc_pt": "Duelo monumental entre os bois Garantido (vermelho) e Caprichoso (azul) em plena ilha amazônica.", "desc_en": "Monumental Amazonian folk-opera duel between Garantido (red) and Caprichoso (blue) on an Amazon river island." },
+    { "month_pt": "Outubro (2º dom)", "month_en": "October (2nd Sun)", "event": "Círio de Nazaré", "city": "Belém (PA)", "desc_pt": "Mais de 2 milhões de pessoas nas ruas de Belém, seguido do almoço sagrado de pato no tucupi e maniçoba.", "desc_en": "Over 2 million people in Belém's streets followed by Amazonian feasts of pato no tucupi and maniçoba." },
+    { "month_pt": "Outubro / Julho", "month_en": "Oct / Jul", "event": "FLIP — Festa Literária Internacional", "city": "Paraty (RJ)", "desc_pt": "Escritores, debates políticos e culturais, casas parceiras e cachaça nas ruas de pedra de Paraty.", "desc_en": "World-class writers, lively cultural debates and indie book houses across Paraty's cobblestone alleys." },
+    { "month_pt": "Novembro (20/11)", "month_en": "November 20", "event": "Mês da Consciência Negra", "city": "Todo o Brasil (Rio, Salvador, SP)", "desc_pt": "Rodas de samba, jongo, blocos afro, exposições e circuitos de memória negra em todo o país.", "desc_en": "Samba circles, jongo, Afro-Brazilian parades, exhibitions and Black-heritage walks nationwide." }
+  ]
+}

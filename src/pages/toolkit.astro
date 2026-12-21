@@ -1,0 +1,612 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+import toolkit from '../data/travel_toolkit.json';
+import mapData from '../data/brazil_map.json';
+
+const weatherCities = mapData.destinations
+	.filter((d) => d.foodSlug)
+	.map((d) => ({ slug: d.slug, name: d.name, state: d.state, lat: d.lat, lng: d.lng }));
+
+const regionsSlang = [
+	{ id: 'all', pt: 'Todas as Regiões', en: 'All Regions' },
+	{ id: 'BA', pt: 'Salvador / BA', en: 'Salvador / BA' },
+	{ id: 'RJ', pt: 'Rio / RJ', en: 'Rio / RJ' },
+	{ id: 'PE', pt: 'Recife / PE', en: 'Recife / PE' },
+	{ id: 'PA', pt: 'Belém / PA', en: 'Belém / PA' },
+	{ id: 'SP', pt: 'São Paulo / SP', en: 'São Paulo / SP' },
+	{ id: 'MG', pt: 'Minas / MG', en: 'Minas / MG' },
+	{ id: 'RS', pt: 'Sul (RS/PR/SC)', en: 'South (RS/PR/SC)' },
+	{ id: 'BR', pt: 'Todo o Brasil', en: 'All Brazil' },
+];
+
+const weatherPayload = JSON.stringify(weatherCities);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Brazil Survival Toolkit, Slang Translator & Live Weather · Guia de Sobrevivência e Gírias | ${SITE_TITLE}`}
+			description="Practical Brazil survival guide (PIX, Wise, eSIM, Uber, plugs, tipping, SUS), interactive regional slang translator (36 expressions), live weather in 10 capitals and cultural calendar."
+		/>
+		<style>
+			main {
+				width: min(1200px, calc(100% - 2em));
+				max-width: 1200px;
+			}
+			.tk-hero {
+				background: linear-gradient(135deg, #073d26 0%, #0b5d3b 65%, #167a52 100%);
+				color: #faf8f4;
+				border-radius: 16px;
+				padding: 1.85rem 2rem;
+				margin-bottom: 1.75rem;
+			}
+			.tk-kicker {
+				display: block;
+				font-size: 0.76rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.1em;
+				color: #f4c98e;
+				margin-bottom: 0.35rem;
+			}
+			.tk-hero h1 {
+				color: #ffffff;
+				margin: 0 0 0.5rem;
+			}
+			.tk-hero p {
+				color: rgba(250, 248, 244, 0.92);
+				margin: 0 0 1.1rem;
+				max-width: 820px;
+				font-size: 0.98rem;
+			}
+			.jump-pills {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+			}
+			.jump-pill {
+				background: rgba(255, 255, 255, 0.14);
+				border: 1px solid rgba(255, 255, 255, 0.28);
+				color: #ffffff;
+				text-decoration: none;
+				border-radius: 999px;
+				padding: 0.35rem 0.9rem;
+				font-size: 0.86rem;
+				font-weight: 700;
+			}
+			.jump-pill:hover {
+				background: #d9822b;
+				border-color: #d9822b;
+				color: #ffffff;
+			}
+
+			.sec-block {
+				margin-bottom: 2.75rem;
+				scroll-margin-top: 90px;
+			}
+			.sec-head {
+				margin-bottom: 1.1rem;
+			}
+			.sec-head h2 {
+				color: #073d26;
+				margin: 0 0 0.3rem;
+			}
+			.sec-head p {
+				margin: 0;
+				color: #586676;
+				font-size: 0.95rem;
+			}
+
+			.surv-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+				gap: 1.15rem;
+			}
+			.surv-card {
+				background: #ffffff;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 14px;
+				padding: 1.3rem;
+				display: flex;
+				flex-direction: column;
+				gap: 0.65rem;
+			}
+			.surv-top {
+				display: flex;
+				align-items: center;
+				gap: 0.6rem;
+			}
+			.surv-ico {
+				font-size: 1.55rem;
+				line-height: 1;
+			}
+			.surv-card h3 {
+				margin: 0;
+				font-size: 1.15rem;
+				color: #073d26;
+			}
+			.surv-sum {
+				margin: 0;
+				font-size: 0.92rem;
+				color: #2c3744;
+				line-height: 1.5;
+			}
+			.surv-list {
+				margin: 0;
+				padding-left: 1.15rem;
+				font-size: 0.88rem;
+				color: #3a4654;
+				display: flex;
+				flex-direction: column;
+				gap: 0.4rem;
+				line-height: 1.48;
+			}
+
+			/* Slang translator */
+			.slang-controls {
+				background: #ffffff;
+				border: 1px solid rgba(11, 93, 59, 0.16);
+				border-radius: 14px;
+				padding: 1rem 1.2rem;
+				margin-bottom: 1.15rem;
+				display: flex;
+				flex-direction: column;
+				gap: 0.8rem;
+			}
+			.slang-search {
+				width: 100%;
+				padding: 0.6rem 0.85rem;
+				border-radius: 10px;
+				border: 1px solid #d5cfc4;
+				background: #faf8f4;
+				font-size: 0.95rem;
+			}
+			.slang-chips {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4rem;
+			}
+			.s-chip {
+				font-family: 'Outfit', system-ui, sans-serif;
+				font-size: 0.82rem;
+				font-weight: 700;
+				background: #f5f2eb;
+				color: #24303c;
+				border: 1px solid rgba(20, 25, 31, 0.12);
+				border-radius: 999px;
+				padding: 0.3rem 0.78rem;
+				cursor: pointer;
+			}
+			.s-chip.is-active {
+				background: #0b5d3b;
+				color: #ffffff;
+				border-color: #0b5d3b;
+			}
+			.slang-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+				gap: 0.95rem;
+			}
+			.slang-card {
+				background: #ffffff;
+				border: 1px solid rgb(var(--gray-light));
+				border-left: 4px solid #d9822b;
+				border-radius: 12px;
+				padding: 1rem 1.1rem;
+				display: flex;
+				flex-direction: column;
+				gap: 0.4rem;
+			}
+			.slang-head {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				gap: 0.5rem;
+			}
+			.slang-term {
+				font-size: 1.12rem;
+				font-weight: 800;
+				color: #073d26;
+				margin: 0;
+			}
+			.slang-reg {
+				font-size: 0.72rem;
+				font-weight: 800;
+				background: #e8f3ee;
+				color: #0b5d3b;
+				padding: 0.14rem 0.55rem;
+				border-radius: 999px;
+				white-space: nowrap;
+			}
+			.slang-def {
+				margin: 0;
+				font-size: 0.9rem;
+				color: #24303c;
+				line-height: 1.48;
+			}
+			.slang-ex {
+				margin: 0.15rem 0 0;
+				font-size: 0.84rem;
+				font-style: italic;
+				color: #586676;
+				background: #faf8f4;
+				padding: 0.45rem 0.65rem;
+				border-radius: 8px;
+			}
+
+			/* Live weather */
+			.weather-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+				gap: 0.85rem;
+			}
+			.weather-card {
+				background: #ffffff;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 12px;
+				padding: 1rem;
+				display: flex;
+				flex-direction: column;
+				gap: 0.25rem;
+			}
+			.w-top {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+			.w-city {
+				font-weight: 800;
+				font-size: 0.96rem;
+				color: #14191f;
+			}
+			.w-ico {
+				font-size: 1.4rem;
+			}
+			.w-temp {
+				font-size: 1.65rem;
+				font-weight: 800;
+				color: #0b5d3b;
+				line-height: 1.1;
+			}
+			.w-meta {
+				font-size: 0.8rem;
+				color: #586676;
+			}
+
+			/* Cultural calendar */
+			.cal-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+				gap: 1rem;
+			}
+			.cal-card {
+				background: #ffffff;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 12px;
+				padding: 1.1rem;
+			}
+			.cal-month {
+				display: inline-block;
+				font-size: 0.74rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				background: #fdf2e6;
+				color: #9a4e0c;
+				padding: 0.18rem 0.6rem;
+				border-radius: 999px;
+				margin-bottom: 0.4rem;
+			}
+			.cal-card h3 {
+				margin: 0 0 0.2rem;
+				font-size: 1.1rem;
+				color: #073d26;
+			}
+			.cal-city {
+				margin: 0 0 0.45rem;
+				font-size: 0.82rem;
+				font-weight: 700;
+				color: #0b5d3b;
+			}
+			.cal-card p {
+				margin: 0;
+				font-size: 0.88rem;
+				color: #3a4654;
+				line-height: 1.48;
+			}
+
+			@media (max-width: 720px) {
+				.surv-grid {
+					grid-template-columns: 1fr;
+				}
+				.tk-hero {
+					padding: 1.3rem 1.15rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="tk-hero">
+				<span
+					class="tk-kicker"
+					data-en="Practical Traveler Toolkit · Ready for Pocket & Offline"
+					data-pt="Kit Prático do Viajante · Feito para o Bolso"
+				>
+					Practical Traveler Toolkit · Ready for Pocket & Offline
+				</span>
+				<h1
+					data-en="Brazil Survival Guide, Regional Slang & Live Weather"
+					data-pt="Guia de Sobrevivência, Gírias Regionais & Clima ao Vivo"
+				>
+					Brazil Survival Guide, Regional Slang & Live Weather
+				</h1>
+				<p
+					data-en="Everything you actually need on the ground: PIX & Wise payments, eSIMs, ride apps, voltage, boteco etiquette, 36 regional slang expressions, live temperatures and Brazil's cultural calendar."
+					data-pt="Tudo o que realmente resolve a vida na estrada: PIX e cartões, eSIM e chips, Uber/99, tomadas e voltagem, etiqueta de boteco, 36 gírias regionais, clima ao vivo nas 10 capitais e calendário de festas."
+				>
+					Everything you actually need on the ground: PIX & Wise payments, eSIMs, ride apps, voltage, boteco etiquette, 36 regional slang expressions, live temperatures and Brazil's cultural calendar.
+				</p>
+				<div class="jump-pills">
+					<a class="jump-pill" href="#survival" data-en="💳 Survival Guide" data-pt="💳 Guia de Sobrevivência">💳 Survival Guide</a>
+					<a class="jump-pill" href="#slang" data-en="🗣️ Slang Translator (36)" data-pt="🗣️ Tradutor de Gírias (36)">🗣️ Slang Translator (36)</a>
+					<a class="jump-pill" href="#weather" data-en="☀️ Live Weather (10 Cities)" data-pt="☀️ Clima ao Vivo (10 Capitais)">☀️ Live Weather (10 Cities)</a>
+					<a class="jump-pill" href="#calendar" data-en="🥁 Cultural Calendar" data-pt="🥁 Calendário de Festas">🥁 Cultural Calendar</a>
+				</div>
+			</section>
+
+			<!-- 1. SURVIVAL GUIDE -->
+			<section id="survival" class="sec-block">
+				<div class="sec-head">
+					<h2 data-en="1. On-the-Ground Survival Guide" data-pt="1. Guia de Sobrevivência na Prática">
+						1. On-the-Ground Survival Guide
+					</h2>
+					<p
+						data-en="No fluff: how money, phones, plugs, transport and boteco tabs really work across Brazil."
+						data-pt="Sem enrolação: como funcionam de verdade pagamentos, internet, tomadas, transporte e conta de boteco no Brasil."
+					>
+						No fluff: how money, phones, plugs, transport and boteco tabs really work across Brazil.
+					</p>
+				</div>
+				<div class="surv-grid">
+					{toolkit.survival_guides.map((g) => (
+						<article class="surv-card">
+							<div class="surv-top">
+								<span class="surv-ico" aria-hidden="true">{g.icon}</span>
+								<h3 data-en={g.title_en} data-pt={g.title_pt}>{g.title_en}</h3>
+							</div>
+							<p class="surv-sum" data-en={g.summary_en} data-pt={g.summary_pt}>{g.summary_en}</p>
+							<ul class="surv-list lang-en-only">
+								{g.bullets_en.map((b) => <li>{b}</li>)}
+							</ul>
+							<ul class="surv-list lang-pt-only">
+								{g.bullets_pt.map((b) => <li>{b}</li>)}
+							</ul>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<!-- 2. REGIONAL SLANG TRANSLATOR -->
+			<section id="slang" class="sec-block">
+				<div class="sec-head">
+					<h2
+						data-en="2. Interactive Regional Slang Translator"
+						data-pt="2. Tradutor Interativo de Gírias Regionais"
+					>
+						2. Interactive Regional Slang Translator
+					</h2>
+					<p
+						data-en="From Salvador's 'barril' and Belém's 'pai d'égua' to Rio's 'mermão' and Minas's 'trem' — speak like a local anywhere in Brazil."
+						data-pt="Do 'barril' baiano e 'pai d'égua' paraense ao 'mermão' carioca e o 'trem' mineiro — entenda o Brasil real em cada sotaque."
+					>
+						From Salvador's 'barril' and Belém's 'pai d'égua' to Rio's 'mermão' and Minas's 'trem' — speak like a local anywhere in Brazil.
+					</p>
+				</div>
+
+				<div class="slang-controls">
+					<input
+						id="slang-search"
+						class="slang-search"
+						type="search"
+						placeholder="Buscar gíria ou significado / Search slang or meaning (ex.: barril, trem, égua, saideira, awesome)..."
+					/>
+					<div class="slang-chips" role="toolbar" aria-label="Filter slang by region">
+						{regionsSlang.map((r) => (
+							<button
+								type="button"
+								class={`s-chip ${r.id === 'all' ? 'is-active' : ''}`}
+								data-slang-reg={r.id}
+								data-en={r.en}
+								data-pt={r.pt}
+							>
+								{r.en}
+							</button>
+						))}
+					</div>
+				</div>
+
+				<div id="slang-grid" class="slang-grid">
+					{toolkit.slang.map((s) => (
+						<article
+							class="slang-card"
+							data-reg={s.region}
+							data-search={`${s.term} ${s.region_name} ${s.pt} ${s.en} ${s.example}`.toLowerCase()}
+						>
+							<div class="slang-head">
+								<h3 class="slang-term">{s.term}</h3>
+								<span class="slang-reg">{s.region_name}</span>
+							</div>
+							<p class="slang-def" data-en={s.en} data-pt={s.pt}>{s.en}</p>
+							<p class="slang-ex">“{s.example}”</p>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<!-- 3. LIVE WEATHER (OPEN-METEO) -->
+			<section id="weather" class="sec-block">
+				<div class="sec-head">
+					<h2
+						data-en="3. Live Weather Across 10 Brazilian Capitals"
+						data-pt="3. Clima ao Vivo nas 10 Capitais Brasileiras"
+					>
+						3. Live Weather Across 10 Brazilian Capitals
+					</h2>
+					<p
+						data-en="Real-time temperatures and conditions via Open-Meteo open meteorological data."
+						data-pt="Temperatura e condições em tempo real via dados meteorológicos abertos Open-Meteo."
+					>
+						Real-time temperatures and conditions via Open-Meteo open meteorological data.
+					</p>
+				</div>
+				<div id="weather-grid" class="weather-grid">
+					{weatherCities.map((c) => (
+						<article class="weather-card" data-weather-slug={c.slug}>
+							<div class="w-top">
+								<span class="w-city">{c.name}, {c.state}</span>
+								<span class="w-ico" data-w-ico>⛅</span>
+							</div>
+							<div class="w-temp" data-w-temp>--°C</div>
+							<div class="w-meta" data-w-meta data-en="Loading live data..." data-pt="Carregando clima ao vivo...">
+								Loading live data...
+							</div>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<!-- 4. CULTURAL CALENDAR -->
+			<section id="calendar" class="sec-block">
+				<div class="sec-head">
+					<h2
+						data-en="4. Living Cultural & Festival Calendar"
+						data-pt="4. Calendário Vivo de Festas e Cultura Popular"
+					>
+						4. Living Cultural & Festival Calendar
+					</h2>
+					<p
+						data-en="Plan your trip around Brazil's street soul — beyond Carnival."
+						data-pt="Planeje a viagem no compasso das grandes celebrações populares — muito além do Carnaval."
+					>
+						Plan your trip around Brazil's street soul — beyond Carnival.
+					</p>
+				</div>
+				<div class="cal-grid">
+					{toolkit.cultural_calendar.map((ev) => (
+						<article class="cal-card">
+							<span class="cal-month" data-en={ev.month_en} data-pt={ev.month_pt}>{ev.month_en}</span>
+							<h3>{ev.event}</h3>
+							<div class="cal-city">{ev.city}</div>
+							<p data-en={ev.desc_en} data-pt={ev.desc_pt}>{ev.desc_en}</p>
+						</article>
+					))}
+				</div>
+			</section>
+		</main>
+		<Footer />
+
+		<script type="application/json" id="weather-cities-data" set:html={weatherPayload}></script>
+		<script is:inline>
+			(function () {
+				// Slang interactive filter
+				var reg = 'all';
+				var inp = document.getElementById('slang-search');
+				var cards = document.querySelectorAll('.slang-card');
+				var chips = document.querySelectorAll('[data-slang-reg]');
+
+				function filterSlang() {
+					var q = inp ? inp.value.trim().toLowerCase() : '';
+					cards.forEach(function (card) {
+						var r = card.getAttribute('data-reg') || '';
+						var matchReg =
+							reg === 'all' ||
+							r === reg ||
+							(reg === 'RS' && (r === 'RS' || r === 'PR' || r === 'SC'));
+						var hay = card.getAttribute('data-search') || '';
+						var matchQ = !q || hay.indexOf(q) !== -1;
+						card.style.display = matchReg && matchQ ? '' : 'none';
+					});
+				}
+
+				chips.forEach(function (btn) {
+					btn.addEventListener('click', function () {
+						reg = btn.getAttribute('data-slang-reg') || 'all';
+						chips.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+						filterSlang();
+					});
+				});
+				if (inp) inp.addEventListener('input', filterSlang);
+
+				// Live weather via Open-Meteo (free, no key)
+				var wEl = document.getElementById('weather-cities-data');
+				if (!wEl) return;
+				var cities = JSON.parse(wEl.textContent || '[]');
+				if (!cities.length) return;
+
+				var lats = cities.map(function (c) { return c.lat; }).join(',');
+				var lngs = cities.map(function (c) { return c.lng; }).join(',');
+				var url =
+					'https://api.open-meteo.com/v1/forecast?latitude=' +
+					lats +
+					'&longitude=' +
+					lngs +
+					'&current=temperature_2m,relative_humidity_2m,weather_code&timezone=America%2FSao_Paulo';
+
+				function weatherLabel(code, lang) {
+					if (code === 0) return { ico: '☀️', txt: lang === 'pt' ? 'Céu limpo' : 'Clear sky' };
+					if (code <= 3) return { ico: '⛅', txt: lang === 'pt' ? 'Parcialmente nublado' : 'Partly cloudy' };
+					if (code <= 48) return { ico: '🌫️', txt: lang === 'pt' ? 'Neblina' : 'Foggy' };
+					if (code <= 67) return { ico: '🌧️', txt: lang === 'pt' ? 'Chuva' : 'Rain' };
+					if (code <= 82) return { ico: '🌦️', txt: lang === 'pt' ? 'Pancadas de chuva' : 'Rain showers' };
+					return { ico: '⛈️', txt: lang === 'pt' ? 'Trovoada' : 'Thunderstorm' };
+				}
+
+				var lastWeatherData = null;
+
+				function paintWeather() {
+					if (!lastWeatherData) return;
+					var lang = (window.getDiscoverLang && window.getDiscoverLang()) || document.documentElement.dataset.lang || 'en';
+					var list = Array.isArray(lastWeatherData) ? lastWeatherData : [lastWeatherData];
+					cities.forEach(function (c, i) {
+						var item = list[i];
+						var card = document.querySelector('[data-weather-slug="' + c.slug + '"]');
+						if (!item || !item.current || !card) return;
+						var cur = item.current;
+						var wl = weatherLabel(Number(cur.weather_code || 0), lang);
+						var icoEl = card.querySelector('[data-w-ico]');
+						var tempEl = card.querySelector('[data-w-temp]');
+						var metaEl = card.querySelector('[data-w-meta]');
+						if (icoEl) icoEl.textContent = wl.ico;
+						if (tempEl) tempEl.textContent = Math.round(cur.temperature_2m) + '°C';
+						if (metaEl) {
+							metaEl.textContent =
+								wl.txt + ' · ' + (lang === 'pt' ? 'Umidade ' : 'Humidity ') + Math.round(cur.relative_humidity_2m) + '%';
+						}
+					});
+				}
+
+				fetch(url)
+					.then(function (r) { return r.json(); })
+					.then(function (data) {
+						lastWeatherData = data;
+						paintWeather();
+					})
+					.catch(function () {
+						cities.forEach(function (c) {
+							var card = document.querySelector('[data-weather-slug="' + c.slug + '"]');
+							var metaEl = card && card.querySelector('[data-w-meta]');
+							if (metaEl) metaEl.textContent = 'Offline';
+						});
+					});
+
+				window.addEventListener('db:lang-change', paintWeather);
+			})();
+		</script>
+	</body>
+</html>

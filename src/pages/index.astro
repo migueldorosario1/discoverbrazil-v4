@@ -339,6 +339,21 @@ const posts = _todosPosts.filter((post) => !_urlsDestaque.has(`/blog/${post.id}/
 
 			<BrazilInteractiveMap compact={true} />
 
+			<section class="db-tools-strip" aria-label="Discover Brazil Tools" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:2.25rem;">
+				<a href="/bars" style="background:#fff;border:1px solid rgba(11,93,59,.18);border-left:4px solid #d9822b;border-radius:12px;padding:1rem 1.15rem;text-decoration:none;color:inherit;">
+					<strong style="display:block;color:#073d26;font-size:1.05rem;margin-bottom:.25rem;" data-en="🍺 National Bars & Botecos Map" data-pt="🍺 Mapa Nacional de Bares e Botecos">🍺 National Bars & Botecos Map</strong>
+					<span style="font-size:.88rem;color:#586676;" data-en="352 bars mapped across 10 capitals: OpenStreetMap + 53 historic, cultural & progressive picks." data-pt="352 bares mapeados em 10 capitais: OpenStreetMap + 53 bares históricos, culturais e de esquerda.">352 bars mapped across 10 capitals: OpenStreetMap + 53 historic, cultural & progressive picks.</span>
+				</a>
+				<a href="/safety" style="background:#fff;border:1px solid rgba(11,93,59,.18);border-left:4px solid #0b5d3b;border-radius:12px;padding:1rem 1.15rem;text-decoration:none;color:inherit;">
+					<strong style="display:block;color:#073d26;font-size:1.05rem;margin-bottom:.25rem;" data-en="🛡️ Practical Safety Index" data-pt="🛡️ Índice de Segurança Prático">🛡️ Practical Safety Index</strong>
+					<span style="font-size:.88rem;color:#586676;" data-en="Honest day vs. night tips for 34 neighborhoods, Uber/Metro advice, scams and DEAT contacts." data-pt="Dicas honestas Dia × Noite para 34 bairros, transporte seguro, golpes comuns e delegacias do turista.">Honest day vs. night tips for 34 neighborhoods, Uber/Metro advice, scams and DEAT contacts.</span>
+				</a>
+				<a href="/toolkit" style="background:#fff;border:1px solid rgba(11,93,59,.18);border-left:4px solid #1e5b7a;border-radius:12px;padding:1rem 1.15rem;text-decoration:none;color:inherit;">
+					<strong style="display:block;color:#073d26;font-size:1.05rem;margin-bottom:.25rem;" data-en="🗣️ Survival Kit, Slang & Weather" data-pt="🗣️ Sobrevivência, Gírias & Clima">🗣️ Survival Kit, Slang & Weather</strong>
+					<span style="font-size:.88rem;color:#586676;" data-en="PIX & Wise guide, eSIMs, plugs, 36 regional slang expressions, live temperatures and festivals." data-pt="Guia PIX/cartões, eSIM, tomadas, 36 gírias regionais, clima ao vivo nas 10 capitais e festas.">PIX & Wise guide, eSIMs, plugs, 36 regional slang expressions, live temperatures and festivals.</span>
+				</a>
+			</section>
+
 			{destaques.length > 0 && (
 			<section class="featured-voices">
 				<h2 class="fv-section-title fv-mini">Featured</h2>
