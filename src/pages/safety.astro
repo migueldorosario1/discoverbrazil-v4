@@ -1,0 +1,501 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+import safetyData from '../data/safety_index.json';
+
+const levelBadge: Record<string, { pt: string; en: string; cls: string }> = {
+	baixo: { pt: 'Tranquilo', en: 'Low Caution', cls: 'lvl-low' },
+	moderado: { pt: 'Atenção', en: 'Moderate', cls: 'lvl-mod' },
+	alto: { pt: 'Cuidado Redobrado', en: 'Extra Care', cls: 'lvl-high' },
+};
+
+const totalNeighborhoods = safetyData.cities.reduce((acc, c) => acc + c.neighborhoods.length, 0);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Practical Brazil Safety Index · Índice de Segurança Prático | ${SITE_TITLE}`}
+			description="Honest, neighborhood-by-neighborhood practical safety guide for Brazil: day vs. night awareness, Uber/Metro tips, common tourist scams and official public-safety sources."
+		/>
+		<style>
+			main {
+				width: min(1180px, calc(100% - 2em));
+				max-width: 1180px;
+			}
+			.safety-hero {
+				background: linear-gradient(135deg, #073d26 0%, #0b5d3b 70%, #156e4d 100%);
+				color: #faf8f4;
+				border-radius: 16px;
+				padding: 1.85rem 2rem;
+				margin-bottom: 1.75rem;
+			}
+			.safety-kicker {
+				display: block;
+				font-size: 0.76rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.1em;
+				color: #f4c98e;
+				margin-bottom: 0.35rem;
+			}
+			.safety-hero h1 {
+				color: #ffffff;
+				margin: 0 0 0.5rem;
+			}
+			.safety-hero p {
+				margin: 0 0 1rem;
+				color: rgba(250, 248, 244, 0.92);
+				max-width: 820px;
+				font-size: 0.98rem;
+			}
+			.hero-pills {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.55rem;
+			}
+			.hero-pill {
+				background: rgba(255, 255, 255, 0.14);
+				border: 1px solid rgba(255, 255, 255, 0.25);
+				color: #ffffff;
+				border-radius: 999px;
+				padding: 0.28rem 0.8rem;
+				font-size: 0.84rem;
+				font-weight: 700;
+			}
+
+			.emerg-bar {
+				background: #fff7ed;
+				border: 1px solid rgba(217, 130, 43, 0.35);
+				border-left: 5px solid #d9822b;
+				border-radius: 12px;
+				padding: 1rem 1.25rem;
+				margin-bottom: 1.5rem;
+			}
+			.emerg-title {
+				font-size: 0.8rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: #9a4e0c;
+				margin: 0 0 0.65rem;
+			}
+			.emerg-grid {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.6rem;
+			}
+			.emerg-item {
+				background: #ffffff;
+				border: 1px solid #ecdcc7;
+				border-radius: 9px;
+				padding: 0.4rem 0.75rem;
+				font-size: 0.86rem;
+				display: inline-flex;
+				align-items: center;
+				gap: 0.45rem;
+			}
+			.emerg-code {
+				background: #b91c1c;
+				color: #ffffff;
+				font-weight: 800;
+				padding: 0.12rem 0.48rem;
+				border-radius: 6px;
+				font-size: 0.84rem;
+			}
+
+			.rules-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+				gap: 1rem;
+				margin-bottom: 1.85rem;
+			}
+			.rule-card {
+				background: #ffffff;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 12px;
+				padding: 1.1rem;
+			}
+			.rule-card h3 {
+				font-size: 1.02rem;
+				color: #073d26;
+				margin: 0 0 0.4rem;
+			}
+			.rule-card p {
+				margin: 0;
+				font-size: 0.88rem;
+				color: #3a4654;
+				line-height: 1.5;
+			}
+
+			.filter-bar {
+				background: #ffffff;
+				border: 1px solid rgba(11, 93, 59, 0.16);
+				border-radius: 12px;
+				padding: 0.9rem 1.1rem;
+				margin-bottom: 1.5rem;
+				display: grid;
+				grid-template-columns: 1fr 1.3fr;
+				gap: 0.85rem;
+			}
+			.f-col {
+				display: flex;
+				flex-direction: column;
+				gap: 0.25rem;
+			}
+			.f-col label {
+				font-size: 0.72rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: #586676;
+			}
+			.f-col select,
+			.f-col input {
+				font-family: inherit;
+				font-size: 0.94rem;
+				padding: 0.52rem 0.75rem;
+				border-radius: 9px;
+				border: 1px solid #d5cfc4;
+				background: #faf8f4;
+			}
+
+			.city-safety-card {
+				background: #ffffff;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 14px;
+				padding: 1.4rem;
+				margin-bottom: 1.5rem;
+				scroll-margin-top: 95px;
+			}
+			.cs-head {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 0.85rem;
+				flex-wrap: wrap;
+				border-bottom: 1px solid #ece8e0;
+				padding-bottom: 0.85rem;
+				margin-bottom: 1rem;
+			}
+			.cs-head h2 {
+				margin: 0;
+				color: #073d26;
+				font-size: 1.45rem;
+			}
+			.cs-source {
+				font-size: 0.78rem;
+				font-weight: 700;
+				color: #586676;
+				background: #f5f2eb;
+				padding: 0.24rem 0.65rem;
+				border-radius: 999px;
+			}
+
+			.nb-table {
+				display: flex;
+				flex-direction: column;
+				gap: 0.7rem;
+				margin-bottom: 1.1rem;
+			}
+			.nb-row {
+				background: #faf8f4;
+				border: 1px solid #e7e2d9;
+				border-radius: 11px;
+				padding: 0.9rem 1rem;
+			}
+			.nb-top {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 0.6rem;
+				flex-wrap: wrap;
+				margin-bottom: 0.4rem;
+			}
+			.nb-name {
+				font-weight: 800;
+				font-size: 1rem;
+				color: #14191f;
+			}
+			.nb-badges {
+				display: flex;
+				gap: 0.4rem;
+				flex-wrap: wrap;
+			}
+			.lvl-pill {
+				font-size: 0.74rem;
+				font-weight: 800;
+				padding: 0.18rem 0.6rem;
+				border-radius: 999px;
+				display: inline-flex;
+				align-items: center;
+				gap: 0.3rem;
+			}
+			.lvl-low {
+				background: #dcfce7;
+				color: #166534;
+			}
+			.lvl-mod {
+				background: #fef3c7;
+				color: #92400e;
+			}
+			.lvl-high {
+				background: #fee2e2;
+				color: #991b1b;
+			}
+			.nb-tip {
+				margin: 0;
+				font-size: 0.9rem;
+				line-height: 1.5;
+				color: #2c3744;
+			}
+
+			.cs-info-grid {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 0.9rem;
+				margin-bottom: 0.9rem;
+			}
+			.info-box {
+				background: #f7faf8;
+				border: 1px solid rgba(11, 93, 59, 0.16);
+				border-radius: 10px;
+				padding: 0.85rem 1rem;
+				font-size: 0.88rem;
+			}
+			.info-box.is-warn {
+				background: #fff9f2;
+				border-color: rgba(217, 130, 43, 0.28);
+			}
+			.info-box strong {
+				display: block;
+				font-size: 0.76rem;
+				text-transform: uppercase;
+				letter-spacing: 0.07em;
+				color: #073d26;
+				margin-bottom: 0.25rem;
+			}
+			.info-box.is-warn strong {
+				color: #9a4e0c;
+			}
+			.cs-foot {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 0.8rem;
+				flex-wrap: wrap;
+				padding-top: 0.7rem;
+				border-top: 1px dashed #e2dcd1;
+				font-size: 0.84rem;
+				color: #4a5968;
+			}
+			.cs-bar-link {
+				font-weight: 700;
+				color: #0b5d3b;
+				text-decoration: none;
+				background: #e8f3ee;
+				padding: 0.38rem 0.85rem;
+				border-radius: 999px;
+			}
+			.cs-bar-link:hover {
+				background: #0b5d3b;
+				color: #ffffff;
+			}
+			.method-box {
+				font-size: 0.84rem;
+				color: #586676;
+				border-top: 1px solid #e2dcd1;
+				padding-top: 1rem;
+				margin-top: 1.5rem;
+			}
+
+			@media (max-width: 780px) {
+				.filter-bar,
+				.cs-info-grid {
+					grid-template-columns: 1fr;
+				}
+				.safety-hero {
+					padding: 1.3rem 1.15rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="safety-hero">
+				<span
+					class="safety-kicker"
+					data-en="Practical Urban Safety · Honest & Grounded"
+					data-pt="Segurança Urbana Prática · Honesta e Sem Alarmismo"
+				>
+					Practical Urban Safety · Honest & Grounded
+				</span>
+				<h1
+					data-en="Brazil Neighborhood Safety Index"
+					data-pt="Índice de Segurança Prático por Bairro e Cidade"
+				>
+					Brazil Neighborhood Safety Index
+				</h1>
+				<p
+					data-en="Day vs. night street awareness, smart transport choices (Uber/99/Metro), common scams to dodge and tourist police contacts across Brazil's 10 major capitals."
+					data-pt="Atenção prática Dia × Noite por bairro, deslocamento inteligente (Uber/99/Metrô), golpes comuns a evitar e delegacias do turista nas 10 principais capitais do Brasil."
+				>
+					Day vs. night street awareness, smart transport choices (Uber/99/Metro), common scams to dodge and tourist police contacts across Brazil's 10 major capitals.
+				</p>
+				<div class="hero-pills">
+					<span class="hero-pill">🛡️ {safetyData.cities.length} <span data-en="Capitals" data-pt="Capitais">Capitals</span></span>
+					<span class="hero-pill">📍 {totalNeighborhoods} <span data-en="Neighborhoods Mapped" data-pt="Bairros Mapeados">Neighborhoods Mapped</span></span>
+					<span class="hero-pill" data-en="Public Data (ISP / SSP / FBSP)" data-pt="Dados Públicos (ISP / SSP / FBSP)">
+						Public Data (ISP / SSP / FBSP)
+					</span>
+				</div>
+			</section>
+
+			<section class="emerg-bar" aria-label="Emergency numbers in Brazil">
+				<h2
+					class="emerg-title"
+					data-en="National Emergency Numbers (Free from any phone in Brazil)"
+					data-pt="Telefones Nacionais de Emergência (Gratuitos de qualquer celular no Brasil)"
+				>
+					National Emergency Numbers (Free from any phone in Brazil)
+				</h2>
+				<div class="emerg-grid">
+					{safetyData.emergency_numbers.map((e) => (
+						<div class="emerg-item">
+							<span class="emerg-code">{e.code}</span>
+							<span data-en={e.en} data-pt={e.pt}>{e.en}</span>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section class="rules-grid" aria-label="Golden safety rules">
+				{safetyData.golden_rules.map((r) => (
+					<article class="rule-card">
+						<h3 data-en={r.title_en} data-pt={r.title_pt}>{r.title_en}</h3>
+						<p data-en={r.desc_en} data-pt={r.desc_pt}>{r.desc_en}</p>
+					</article>
+				))}
+			</section>
+
+			<section class="filter-bar" aria-label="Filter cities and neighborhoods">
+				<div class="f-col">
+					<label for="safety-city-filter" data-en="Jump to City" data-pt="Filtrar Cidade">Jump to City</label>
+					<select id="safety-city-filter">
+						<option value="all" data-en="All 10 Capitals" data-pt="Todas as 10 Capitais">All 10 Capitals</option>
+						{safetyData.cities.map((c) => (
+							<option value={c.slug}>{c.name} ({c.state})</option>
+						))}
+					</select>
+				</div>
+				<div class="f-col">
+					<label for="safety-search" data-en="Search neighborhood or keyword" data-pt="Buscar bairro ou dica">
+						Search neighborhood or keyword
+					</label>
+					<input
+						id="safety-search"
+						type="search"
+						placeholder="Ex.: Copacabana, Pelourinho, Lapa, Bixiga, Santa Tereza..."
+					/>
+				</div>
+			</section>
+
+			<div id="safety-cities-container">
+				{safetyData.cities.map((city) => (
+					<article
+						class="city-safety-card"
+						id={city.slug}
+						data-city-slug={city.slug}
+						data-search-text={`${city.name} ${city.state} ${city.neighborhoods.map((n) => `${n.name} ${n.tip_pt} ${n.tip_en}`).join(' ')}`.toLowerCase()}
+					>
+						<div class="cs-head">
+							<h2>{city.name}, {city.state}</h2>
+							<span class="cs-source">{city.source_agency}</span>
+						</div>
+
+						<div class="nb-table">
+							{city.neighborhoods.map((nb) => {
+								const d = levelBadge[nb.day] || levelBadge.moderado;
+								const n = levelBadge[nb.night] || levelBadge.moderado;
+								return (
+									<div class="nb-row">
+										<div class="nb-top">
+											<span class="nb-name">{nb.name}</span>
+											<div class="nb-badges">
+												<span class={`lvl-pill ${d.cls}`}>
+													☀️ <span data-en={`Day: ${d.en}`} data-pt={`Dia: ${d.pt}`}>Day: {d.en}</span>
+												</span>
+												<span class={`lvl-pill ${n.cls}`}>
+													🌙 <span data-en={`Night: ${n.en}`} data-pt={`Noite: ${n.pt}`}>Night: {n.en}</span>
+												</span>
+											</div>
+										</div>
+										<p class="nb-tip" data-en={nb.tip_en} data-pt={nb.tip_pt}>{nb.tip_en}</p>
+									</div>
+								);
+							})}
+						</div>
+
+						<div class="cs-info-grid">
+							<div class="info-box">
+								<strong data-en="Getting around safely" data-pt="Transporte seguro">Getting around safely</strong>
+								<span data-en={city.transport_en} data-pt={city.transport_pt}>{city.transport_en}</span>
+							</div>
+							<div class="info-box is-warn">
+								<strong data-en="Watch out for" data-pt="Atenção a golpes & cuidados">Watch out for</strong>
+								<span data-en={city.scams_en} data-pt={city.scams_pt}>{city.scams_en}</span>
+							</div>
+						</div>
+
+						<div class="cs-foot">
+							<span data-en={city.deat_en} data-pt={city.deat_pt}>{city.deat_en}</span>
+							<a
+								class="cs-bar-link"
+								href="/bars"
+								data-en={`Explore ${city.name} Bars Map →`}
+								data-pt={`Ver Bares de ${city.name} no Mapa →`}
+							>
+								Explore {city.name} Bars Map →
+							</a>
+						</div>
+					</article>
+				))}
+			</div>
+
+			<p
+				class="method-box"
+				data-en={safetyData.methodology_en}
+				data-pt={safetyData.methodology_pt}
+			>
+				{safetyData.methodology_en}
+			</p>
+		</main>
+		<Footer />
+
+		<script is:inline>
+			(function () {
+				var sel = document.getElementById('safety-city-filter');
+				var inp = document.getElementById('safety-search');
+				var cards = document.querySelectorAll('.city-safety-card');
+
+				function apply() {
+					var c = sel ? sel.value : 'all';
+					var q = inp ? inp.value.trim().toLowerCase() : '';
+					cards.forEach(function (card) {
+						var matchCity = c === 'all' || card.getAttribute('data-city-slug') === c;
+						var hay = card.getAttribute('data-search-text') || '';
+						var matchSearch = !q || hay.indexOf(q) !== -1;
+						card.style.display = matchCity && matchSearch ? '' : 'none';
+					});
+				}
+
+				if (sel) sel.addEventListener('change', apply);
+				if (inp) inp.addEventListener('input', apply);
+			})();
+		</script>
+	</body>
+</html>

@@ -1,0 +1,419 @@
+{
+  "schema_version": "v1",
+  "updated": "2026-12-21",
+  "methodology_pt": "Orientações práticas de campo cruzadas com estatísticas públicas estaduais (ISP-RJ, SSP-SP, SSP-BA, SDS-PE, SEJUSP-MG, SEGUP-PA, SSP-RS, SESP-PR, SSP-SC, SSP-AM) e o Anuário Brasileiro de Segurança Pública (FBSP). Sem alarmismo e sem ingenuidade: foco em prevenção cotidiana de furtos de oportunidade e deslocamento inteligente.",
+  "methodology_en": "On-the-ground practical guidance cross-referenced with official state public-safety agencies (ISP-RJ, SSP-SP, SSP-BA, SDS-PE, SEJUSP-MG, SEGUP-PA, SSP-RS, SESP-PR, SSP-SC, SSP-AM) and the Brazilian Public Security Yearbook (FBSP). Neither alarmist nor naive: focused on everyday theft prevention and smart urban transit.",
+  "emergency_numbers": [
+    { "code": "190", "pt": "Polícia Militar (Emergências)", "en": "Military Police (Emergencies)" },
+    { "code": "192", "pt": "SAMU (Ambulância / Saúde)", "en": "SAMU (Ambulance / Medical)" },
+    { "code": "193", "pt": "Corpo de Bombeiros", "en": "Fire & Rescue" },
+    { "code": "180", "pt": "Central de Atendimento à Mulher", "en": "Women's Support Hotline" },
+    { "code": "100", "pt": "Direitos Humanos", "en": "Human Rights Hotline" }
+  ],
+  "golden_rules": [
+    {
+      "title_pt": "Celular sempre guardado na rua",
+      "title_en": "Keep your phone tucked away outdoors",
+      "desc_pt": "A maioria dos incidentes com viajantes nas grandes capitais é furto rápido de celular na mão perto de ciclovias, semáforos ou praças. Entre numa loja, padaria ou bar para checar o mapa ou chamar o carro.",
+      "desc_en": "Most traveler incidents in major cities are quick phone snatches near bike lanes, traffic lights or busy corners. Step inside a shop, bakery or bar to check directions or order a ride."
+    },
+    {
+      "title_pt": "Apps de transporte (Uber/99) à noite",
+      "title_en": "Use ride-hailing apps (Uber/99) at night",
+      "desc_pt": "Depois das 22h, prefira pedir Uber ou 99 de dentro do bar e sair apenas quando o carro chegar, conferindo placa e nome do motorista. Evite cortar caminho a pé por ruas escuras.",
+      "desc_en": "After 10 PM, request Uber or 99 from inside the bar and step out only when the car arrives, double-checking the license plate. Skip shortcuts through dimly lit side streets."
+    },
+    {
+      "title_pt": "Conferir sempre a tela da maquininha",
+      "title_en": "Always check the card-terminal screen",
+      "desc_pt": "No Brasil quase tudo aceita aproximação (cartão ou PIX). Antes de encostar o cartão na praia ou em ambulantes, confira o valor exato na tela e nunca aceite maquininha com visor apagado.",
+      "desc_en": "Almost everything in Brazil takes contactless cards or PIX. Before tapping at beaches or street vendors, verify the exact number on screen and decline terminals with broken displays."
+    },
+    {
+      "title_pt": "Cópia digital e pouco dinheiro vivo",
+      "title_en": "Digital ID copies & light cash",
+      "desc_pt": "Deixe o passaporte no cofre do hotel e ande com foto do documento no celular (ou cópia impressa), um cartão principal com limite diário ajustado e pequena reserva em dinheiro.",
+      "desc_en": "Leave your passport in the hotel safe and carry a digital photo or photocopy, one main card with a sensible daily limit, and a small amount of cash."
+    }
+  ],
+  "cities": [
+    {
+      "slug": "rio-de-janeiro",
+      "name": "Rio de Janeiro",
+      "state": "RJ",
+      "source_agency": "ISP-RJ (Instituto de Segurança Pública) & FBSP",
+      "deat_pt": "DEAT (Delegacia Especial de Apoio ao Turismo) — Av. Afrânio de Melo Franco, 159, Leblon · Tel: (21) 2332-2924",
+      "deat_en": "DEAT Tourist Police — Av. Afrânio de Melo Franco, 159, Leblon · Phone: +55 (21) 2332-2924",
+      "transport_pt": "Metrô é excelente e seguro no eixo Zona Sul–Centro–Tijuca (até 0h). Para Lapa, Santa Teresa e voltas noturnas, use Uber/99 ou táxi oficial do app Taxi.Rio.",
+      "transport_en": "The Metro is clean and reliable along South Zone–Downtown–Tijuca (until midnight). For Lapa, Santa Teresa and late-night returns, use Uber/99 or official Taxi.Rio.",
+      "scams_pt": "Maquininha com valor inflado na areia da praia; táxi sem taxímetro saindo do Galeão (use guichê oficial ou ponto de app); furto de celular perto dos pontos de ônibus da Av. Atlântica.",
+      "scams_en": "Overcharged card terminals on the sand; unmetered taxis outside Galeão airport (use official booths or ride apps); phone snatches along Av. Atlântica bus stops.",
+      "neighborhoods": [
+        {
+          "name": "Ipanema & Leblon",
+          "day": "baixo",
+          "night": "moderado",
+          "tip_pt": "Ótimos para caminhar de dia e início da noite. Na areia, leve só o essencial; à noite evite o calçadão vazio após 23h.",
+          "tip_en": "Great for walking by day and early evening. Take only essentials to the sand; avoid empty boardwalk stretches after 11 PM."
+        },
+        {
+          "name": "Copacabana & Botafogo",
+          "day": "moderado",
+          "night": "moderado",
+          "tip_pt": "Bairros vivos com ótimos bares (como o Bip Bip). Atenção ao celular nas esquinas movimentadas da Nossa Senhora de Copacabana e Voluntários da Pátria.",
+          "tip_en": "Lively neighborhoods packed with classic bars (like Bip Bip). Watch your phone at busy intersections on Av. Nossa Senhora de Copacabana and Voluntários da Pátria."
+        },
+        {
+          "name": "Santa Teresa & Lapa",
+          "day": "moderado",
+          "night": "alto",
+          "tip_pt": "Santa Teresa é encantadora de dia e fim de tarde; evite subir ou descer a pé pelas escadarias desertas à noite — vá e volte de Uber até a porta do bar. Na Lapa, curta o miolo movimentado em grupo e cuidado com bolsos na multidão.",
+          "tip_en": "Santa Teresa is charming by day and sunset; skip walking up/down quiet stairways at night — take Uber door-to-door. In Lapa, stay on busy blocks and guard pockets in crowds."
+        },
+        {
+          "name": "Centro Histórico",
+          "day": "moderado",
+          "night": "alto",
+          "tip_pt": "Excelente nos dias úteis (Bar Luiz, Confeitaria Colombo, museus) e sábados de manhã. Esvazia muito depois das 19h e aos domingos — saia de metrô ou app.",
+          "tip_en": "Wonderful on weekdays (Bar Luiz, Colombo, museums) and Saturday mornings. Empties sharply after 7 PM and on Sundays — exit by Metro or ride app."
+        }
+      ]
+    },
+    {
+      "slug": "sao-paulo",
+      "name": "São Paulo",
+      "state": "SP",
+      "source_agency": "SSP-SP (Secretaria da Segurança Pública) & FBSP",
+      "deat_pt": "DEATUR-SP — Rua Cantareira, 390 (Centro) e Terminal 2 de Guarulhos · Tel: (11) 3257-4475",
+      "deat_en": "DEATUR Tourist Police — Rua Cantareira, 390 (Downtown) & GRU Airport Terminal 2 · Phone: +55 (11) 3257-4475",
+      "transport_pt": "Metrô e CPTM cobrem quase toda a cidade com excelente segurança até meia-noite. À noite, Uber/99 direto para a porta do bar, mantendo janelas fechadas em semáforos do Centro.",
+      "transport_en": "Metro is clean, extensive and safe until midnight. At night, take Uber/99 door-to-door and keep car windows rolled up at downtown traffic lights.",
+      "scams_pt": "Gangue da bicicleta (furto de celular na mão na Av. Paulista e Centro); golpe da maquininha em ambulantes de grandes eventos.",
+      "scams_en": "Bike-riding phone snatchers along Av. Paulista and Downtown; card-terminal overcharging around big street events.",
+      "neighborhoods": [
+        {
+          "name": "Pinheiros & Vila Madalena",
+          "day": "baixo",
+          "night": "moderado",
+          "tip_pt": "Polos gastronômicos e musicais (Ó do Borogodó). Caminháveis com atenção normal ao celular; peça app nas ruas mais residenciais tarde da noite.",
+          "tip_en": "Food and samba hubs (Ó do Borogodó). Very walkable with standard phone awareness; call a ride app on quieter residential streets late at night."
+        },
+        {
+          "name": "Avenida Paulista & Jardins",
+          "day": "moderado",
+          "night": "moderado",
+          "tip_pt": "Cheios e vibrantes, mas a Paulista exige atenção redobrada ao usar o celular perto do meio-fio e da ciclovia.",
+          "tip_en": "Vibrant and bustling, but Av. Paulista requires extra care when using phones near the curb or bike lane."
+        },
+        {
+          "name": "Bixiga, Santa Cecília & Barra Funda",
+          "day": "moderado",
+          "night": "moderado",
+          "tip_pt": "Coração cultural e dos bares políticos/boêmios (Al Janiah, Dona Tati). Curta as ruas movimentadas e volte de Uber direto da porta do bar.",
+          "tip_en": "Heart of São Paulo's cultural and progressive bar scene (Al Janiah, Dona Tati). Stick to busy streets and call Uber directly from the bar entrance."
+        },
+        {
+          "name": "Centro Histórico (República / Sé)",
+          "day": "moderado",
+          "night": "alto",
+          "tip_pt": "Riquíssimo em arquitetura, bares clássicos (Estadão, Bar Brahma) e mercados, mas pede atenção total ao celular e mochila — à noite circule apenas de app ponto a ponto.",
+          "tip_en": "Rich in architecture, classic bars (Estadão, Bar Brahma) and markets, yet demands full phone/bag awareness — move point-to-point by ride app at night."
+        }
+      ]
+    },
+    {
+      "slug": "salvador",
+      "name": "Salvador",
+      "state": "BA",
+      "source_agency": "SSP-BA (Secretaria da Segurança Pública da Bahia) & FBSP",
+      "deat_pt": "DELTUR (Delegacia de Proteção ao Turista) — Rua Gregório de Matos, 16, Pelourinho · Tel: (71) 3116-6817",
+      "deat_en": "DELTUR Tourist Police — Rua Gregório de Matos, 16, Pelourinho · Phone: +55 (71) 3116-6817",
+      "transport_pt": "Uber e 99 funcionam muito bem e são baratos em Salvador — use sempre à noite entre Pelourinho, Carmo, Barris e Rio Vermelho. Evite caminhar em ladeiras vazias entre bairros.",
+      "transport_en": "Uber and 99 are fast and affordable across Salvador — always use them at night between Pelourinho, Carmo, Barris and Rio Vermelho rather than walking empty connecting hills.",
+      "scams_pt": "Fitas do Bonfim ou pinturas corporais oferecidas como 'presente' no Pelourinho seguidas de cobrança alta (combine ou recuse educadamente antes).",
+      "scams_en": "'Free' Bonfim ribbons or body paint in Pelourinho followed by steep payment demands — agree on price upfront or decline politely with a smile.",
+      "neighborhoods": [
+        {
+          "name": "Santo Antônio Além do Carmo",
+          "day": "baixo",
+          "night": "moderado",
+          "tip_pt": "Um dos bairros mais deliciosos e seguros do Centro Histórico (Cruz do Pascoal, Bar do Ulisses). Caminhe pela Rua Direita movimentada e peça carro na volta.",
+          "tip_en": "One of the most charming, safest stretches of the Historic Center (Cruz do Pascoal, Bar do Ulisses). Stay on lively Rua Direita and order a ride app back."
+        },
+        {
+          "name": "Rio Vermelho",
+          "day": "baixo",
+          "night": "moderado",
+          "tip_pt": "Polo boêmio de Salvador (Casa da Mãe, Boteco do França, Largo de Santana). Muito animado à noite; atenção normal ao celular e carteira na multidão.",
+          "tip_en": "Salvador's bohemian nightlife hub (Casa da Mãe, Boteco do França, Largo de Santana). Lively at night; normal care with phone and wallet in crowds."
+        },
+        {
+          "name": "Pelourinho & Elevador Lacerda",
+          "day": "moderado",
+          "night": "alto",
+          "tip_pt": "Forte policiamento turístico na área central das praças de dia e em noites de terça/ensaios. Não entre em vielas desertas afastadas do circuito principal.",
+          "tip_en": "Strong tourist police presence in main squares by day and on music nights. Do not wander into empty alleys off the main plaza circuit."
+        },
+        {
+          "name": "Barra & Ondina",
+          "day": "baixo",
+          "night": "moderado",
+          "tip_pt": "Orla muito gostosa do Porto da Barra ao Farol de dia e pôr do sol. Evite areia escura tarde da noite.",
+          "tip_en": "Wonderful waterfront from Porto da Barra to the Lighthouse by day and sunset. Avoid dark beach stretches late at night."
+        }
+      ]
+    },
+    {
+      "slug": "recife-olinda",
+      "name": "Recife & Olinda",
+      "state": "PE",
+      "source_agency": "SDS-PE (Secretaria de Defesa Social) & FBSP",
+      "deat_pt": "DP Turista Recife — Aeroporto Internacional dos Guararapes · Tel: (81) 3184-3437",
+      "deat_en": "Recife Tourist Police — Guararapes International Airport · Phone: +55 (81) 3184-3437",
+      "transport_pt": "Uber/99 são a forma mais prática entre Boa Viagem, Recife Antigo, Boa Vista e Olinda. Atenção às placas de banho de mar em Boa Viagem (risco de tubarão fora das piscinas naturais dos arrecifes).",
+      "transport_en": "Uber/99 are the smartest way to hop between Boa Viagem, Recife Antigo, Boa Vista and Olinda. Respect ocean swimming warnings in Boa Viagem (stay inside shallow reef pools at low tide).",
+      "scams_pt": "Evitar mergulho em mar aberto nas áreas sinalizadas de Boa Viagem/Piedade; atenção a celulares no Recife Antigo após o esvaziamento comercial.",
+      "scams_en": "Never swim in open deep water along marked Boa Viagem/Piedade stretches; watch phones in Recife Antigo after business hours.",
+      "neighborhoods": [
+        {
+          "name": "Cidade Alta (Olinda)",
+          "day": "baixo",
+          "night": "moderado",
+          "tip_pt": "Ladeiras mágicas de dia e tardes de domingo (Bodega de Véio). À noite, fique no eixo movimentado do Amparo/Alto da Sé e desça de app.",
+          "tip_en": "Magical hills by day and Sunday afternoons (Bodega de Véio). At night stay on lively Rua do Amparo/Alto da Sé and take a ride app down."
+        },
+        {
+          "name": "Recife Antigo",
+          "day": "baixo",
+          "night": "moderado",
+          "tip_pt": "Excelente nos fins de semana e tardes culturais no Marco Zero e Rua do Bom Jesus. Evite ruas vazias nos fundos da ilha à noite.",
+          "tip_en": "Great on weekends and cultural afternoons around Marco Zero and Rua do Bom Jesus. Avoid empty back streets on the island at night."
+        },
+        {
+          "name": "Boa Vista & Santo Amaro (Mamede Simões)",
+          "day": "moderado",
+          "night": "moderado",
+          "tip_pt": "Coração boêmio e universitário (Bar Central, Liamba, Bar Savoy). Chegue e saia de Uber direto na rua dos bares.",
+          "tip_en": "Bohemian and university hub (Bar Central, Liamba, Bar Savoy). Arrive and depart by Uber right on the lively bar strip."
+        },
+        {
+          "name": "Boa Viagem & Brasília Teimosa",
+          "day": "baixo",
+          "night": "moderado",
+          "tip_pt": "Orla movimentada para caminhar e almoçar em Brasília Teimosa (Bar do Cabo). Evite o calçadão deserto de madrugada.",
+          "tip_en": "Bustling waterfront for walks and lunch in Brasília Teimosa (Bar do Cabo). Avoid deserted boardwalk areas late at night."
+        }
+      ]
+    },
+    {
+      "slug": "belo-horizonte",
+      "name": "Belo Horizonte",
+      "state": "MG",
+      "source_agency": "SEJUSP-MG & FBSP",
+      "deat_pt": "Delegacia Especializada de Apoio ao Turista — Av. Augusto de Lima, 1833, Barro Preto · Tel: (31) 3212-1356",
+      "deat_en": "BH Tourist Police — Av. Augusto de Lima, 1833, Barro Preto · Phone: +55 (31) 3212-1356",
+      "transport_pt": "BH é uma das capitais mais tranquilas e acolhedoras do Sudeste para rodar de boteco em boteco. Uber/99 cobrem tudo rápido e barato.",
+      "transport_en": "Belo Horizonte is one of Southeast Brazil's most relaxed, welcoming capitals for bar-hopping. Uber and 99 are quick and inexpensive.",
+      "scams_pt": "Baixa incidência de golpes turísticos; cuidado padrão com bolsa e celular na região da Praça Sete e Rodoviária.",
+      "scams_en": "Low tourist-scam rate; keep normal awareness around Praça Sete and the central bus station.",
+      "neighborhoods": [
+        {
+          "name": "Santa Tereza & Pompéia",
+          "day": "baixo",
+          "night": "baixo",
+          "tip_pt": "Clima de cidade do interior no meio da capital (Bar do Orlando, Bolão, Juramento 202). Caminhável e acolhedor, com atenção normal nas ruas mais vazias de madrugada.",
+          "tip_en": "Small-town warmth inside the capital (Bar do Orlando, Bolão, Juramento 202). Walkable and friendly, with standard late-night care."
+        },
+        {
+          "name": "Savassi, Lourdes & Funcionários",
+          "day": "baixo",
+          "night": "baixo",
+          "tip_pt": "Região arborizada, bem iluminada e excelente para caminhar a pé dia e noite.",
+          "tip_en": "Tree-lined, well-lit and very pleasant to walk day and night."
+        },
+        {
+          "name": "Centro (Mercado Central / Afonso Pena)",
+          "day": "moderado",
+          "night": "alto",
+          "tip_pt": "Imperdível durante o dia (Mercado Central, Café Nice). Evite a área perto da Rodoviária e viadutos à noite.",
+          "tip_en": "Essential by day (Mercado Central, Café Nice). Avoid areas around the bus terminal and overpasses after dark."
+        }
+      ]
+    },
+    {
+      "slug": "belem",
+      "name": "Belém",
+      "state": "PA",
+      "source_agency": "SEGUP-PA & FBSP",
+      "deat_pt": "DEATUR-PA — Av. Presidente Vargas, 800 (Campina) · Tel: (91) 3241-4821",
+      "deat_en": "DEATUR-PA Tourist Police — Av. Presidente Vargas, 800 (Campina) · Phone: +55 (91) 3241-4821",
+      "transport_pt": "Para circular entre Cidade Velha, Ver-o-Peso, Estação das Docas, Nazaré e Marco (Espaço Apoena), use Uber/99. A chuva tropical da tarde é pontual — leve guarda-chuva leve.",
+      "transport_en": "Use Uber/99 between Cidade Velha, Ver-o-Peso, Estação das Docas, Nazaré and Marco (Espaço Apoena). Daily tropical afternoon showers are brief — carry a light umbrella.",
+      "scams_pt": "Furtos de oportunidade na muvuca matinal do Ver-o-Peso (leve mochila na frente e celular guardado); combine valores de passeios de barco antes do embarque.",
+      "scams_en": "Pickpocketing in morning Ver-o-Peso market crowds (keep packs zipped in front); confirm boat-tour prices clearly before boarding.",
+      "neighborhoods": [
+        {
+          "name": "Nazaré, Batista Campos & Umarizal",
+          "day": "baixo",
+          "night": "moderado",
+          "tip_pt": "Bairros arborizados, seguros e ótimos para hospedagem e caminhadas diurnas.",
+          "tip_en": "Leafy, safe neighborhoods ideal for staying and daytime strolling."
+        },
+        {
+          "name": "Cidade Velha & Estação das Docas",
+          "day": "moderado",
+          "night": "moderado",
+          "tip_pt": "Estação das Docas e o entorno do Forte/Boteco das Onze são bem policiados; evite ruas isoladas da Cidade Velha tarde da noite.",
+          "tip_en": "Estação das Docas and the Forte/Boteco das Onze corridor are well-patrolled; skip quiet Cidade Velha side streets late at night."
+        },
+        {
+          "name": "Ver-o-Peso & Comércio (Campina)",
+          "day": "moderado",
+          "night": "alto",
+          "tip_pt": "Vá de manhã ou no almoço (Ver-o-Peso, Meu Garoto, Praça da República). A área comercial esvazia muito à noite.",
+          "tip_en": "Visit in the morning or at lunch (Ver-o-Peso, Meu Garoto, Praça da República). The commercial core empties sharply at night."
+        }
+      ]
+    },
+    {
+      "slug": "porto-alegre",
+      "name": "Porto Alegre",
+      "state": "RS",
+      "source_agency": "SSP-RS & FBSP",
+      "deat_pt": "1ª DP Centro / Apoio ao Turista — Rua Professor Freitas e Castro · Emergência: 190",
+      "deat_en": "Downtown Police & Tourist Support — Emergency: 190",
+      "transport_pt": "Uber e 99 operam muito bem. A Orla do Guaíba revitalizada e o Parque da Redenção são excelentes durante o dia e pôr do sol.",
+      "transport_en": "Uber and 99 work smoothly across the city. The revitalized Guaíba waterfront and Redenção Park are wonderful by day and sunset.",
+      "scams_pt": "Cuidado padrão com celular no Centro Histórico e arredores da Redenção após escurecer.",
+      "scams_en": "Standard phone care in the Historic Center and around Redenção Park after dark.",
+      "neighborhoods": [
+        {
+          "name": "Moinhos de Vento & Bom Fim",
+          "day": "baixo",
+          "night": "moderado",
+          "tip_pt": "Bom Fim (Bar Ocidente) e Moinhos são agradáveis e cheios de cafés e bares. À noite prefira a Av. Osvaldo Aranha iluminada ou carro de app.",
+          "tip_en": "Bom Fim (Bar Ocidente) and Moinhos are leafy and rich in cafés and bars. Stick to lit main avenues or ride apps late at night."
+        },
+        {
+          "name": "Cidade Baixa",
+          "day": "baixo",
+          "night": "moderado",
+          "tip_pt": "O bairro boêmio por excelência (Brechó do Futebol, Paraphernália, Natalício). Super animado de quinta a sábado; volte de Uber ao sair tarde.",
+          "tip_en": "Porto Alegre's signature bohemian district (Brechó do Futebol, Paraphernália, Natalício). Very lively Thu–Sat; take Uber when heading home late."
+        },
+        {
+          "name": "Centro Histórico (Mercado Público / Orla)",
+          "day": "moderado",
+          "night": "alto",
+          "tip_pt": "Ótimo de dia para Gambrinus, Casa de Cultura Mario Quintana e Orla do Guaíba; à noite esvazia bastante fora da Orla.",
+          "tip_en": "Great by day for Gambrinus, Mario Quintana Cultural House and the Guaíba waterfront; empties after dark away from the promenade."
+        }
+      ]
+    },
+    {
+      "slug": "curitiba",
+      "name": "Curitiba",
+      "state": "PR",
+      "source_agency": "SESP-PR & FBSP",
+      "deat_pt": "Delegacia de Crimes contra a Economia / Apoio ao Turista — Centro · Emergência: 190",
+      "deat_en": "Curitiba Tourist Support & Police — Downtown · Emergency: 190",
+      "transport_pt": "Rede integrada de ônibus (BRT) e Linha Turismo excelentes de dia; Uber/99 fáceis e econômicos à noite.",
+      "transport_en": "Curitiba's famous BRT bus network and Tourism Line are excellent by day; Uber/99 are affordable and quick at night.",
+      "scams_pt": "Baixíssima taxa de golpes turísticos; apenas atenção normal a pertences em terminais lotados e Praça Tiradentes à noite.",
+      "scams_en": "Very low tourist-scam rate; standard awareness in crowded bus hubs and Praça Tiradentes late at night.",
+      "neighborhoods": [
+        {
+          "name": "Batel, Água Verde & Juvevê",
+          "day": "baixo",
+          "night": "baixo",
+          "tip_pt": "Bairros tranquilos, bem iluminados e muito confortáveis para caminhar e sair para jantar.",
+          "tip_en": "Calm, well-lit neighborhoods very comfortable for walking and dining."
+        },
+        {
+          "name": "São Francisco & Largo da Ordem",
+          "day": "baixo",
+          "night": "moderado",
+          "tip_pt": "Polo dos bares clássicos e alternativos (Bar do Alemão, 92 Graus, Mercearia Fantinato). Animado à noite; atenção normal perto da saída para o Centro.",
+          "tip_en": "Hub of historic and alternative bars (Bar do Alemão, 92 Graus, Mercearia Fantinato). Lively at night; normal care near downtown edges."
+        },
+        {
+          "name": "Centro (Praça Osório / Rua XV)",
+          "day": "baixo",
+          "night": "moderado",
+          "tip_pt": "Excelente de dia e happy hour (Bar Stuart, Bar Palácio). Após 22h prefira sair de Uber direto da porta.",
+          "tip_en": "Great by day and happy hour (Bar Stuart, Bar Palácio). After 10 PM take Uber straight from the entrance."
+        }
+      ]
+    },
+    {
+      "slug": "florianopolis",
+      "name": "Florianópolis",
+      "state": "SC",
+      "source_agency": "SSP-SC & FBSP",
+      "deat_pt": "Delegacia de Proteção ao Turista (DPTUR) — Av. Paulo Fontes, Centro · Tel: (48) 3665-5723",
+      "deat_en": "DPTUR Tourist Police — Av. Paulo Fontes, Downtown · Phone: +55 (48) 3665-5723",
+      "transport_pt": "Uma das capitais com menores índices de criminalidade do Brasil. Atenção maior é ao trânsito no verão e ao respeito às bandeiras de correnteza nas praias de mar aberto (Joaquina, Mole, Campeche).",
+      "transport_en": "One of Brazil's lowest-crime capitals. Your biggest practical risks are summer traffic jams and strong ocean rip currents at open-sea beaches (Joaquina, Mole, Campeche) — respect lifeguard flags.",
+      "scams_pt": "Praticamente sem golpes de rua; confira apenas preços em barracas de praia na alta temporada e não deixe pertences soltos no carro estacionado em trilhas.",
+      "scams_en": "Very few street scams; check beach-stall menus in peak summer and never leave visible bags inside parked cars at trailheads.",
+      "neighborhoods": [
+        {
+          "name": "Centro Leste & Mercado Público",
+          "day": "baixo",
+          "night": "baixo",
+          "tip_pt": "Excelente para o circuito boêmio (Bugio Centro, Haôma, Box 32). Super amigável e caminhável.",
+          "tip_en": "Wonderful for the bohemian circuit (Bugio Centro, Haôma, Box 32). Friendly and very walkable."
+        },
+        {
+          "name": "Lagoa da Conceição & Campeche",
+          "day": "baixo",
+          "night": "baixo",
+          "tip_pt": "Clima praiano e relaxado (Bar do Boni). Atenção apenas ao estacionar perto de trilhas isoladas.",
+          "tip_en": "Relaxed beach-town vibe (Bar do Boni). Just avoid leaving valuables inside parked cars near secluded trails."
+        },
+        {
+          "name": "Sul da Ilha (Ribeirão da Ilha & Pântano do Sul)",
+          "day": "baixo",
+          "night": "baixo",
+          "tip_pt": "Extremamente tranquilo e autêntico (Bar do Arante, fazendas de ostras). Se fizer a trilha da Lagoinha do Leste, comece cedo com água e lanterna.",
+          "tip_en": "Extremely peaceful and authentic (Bar do Arante, oyster farms). For Lagoinha do Leste trail, start early with plenty of water."
+        }
+      ]
+    },
+    {
+      "slug": "manaus",
+      "name": "Manaus",
+      "state": "AM",
+      "source_agency": "SSP-AM & FBSP",
+      "deat_pt": "DEATUR-AM — Av. Tarumã, Centro (próximo ao Teatro Amazonas) · Tel: (92) 3214-7820",
+      "deat_en": "DEATUR-AM Tourist Police — Downtown (near Teatro Amazonas) · Phone: +55 (92) 3214-7820",
+      "transport_pt": "Uber/99 são muito práticos e com ar-condicionado indispensável no calor amazônico. Para passeios de rio (Encontro das Águas, floresta), feche apenas com agências credenciadas no Cadastur ou no Porto/Largo.",
+      "transport_en": "Air-conditioned Uber/99 rides are fast and essential in the Amazon heat. For river tours (Meeting of the Waters, rainforest), book only with Cadastur-registered operators.",
+      "scams_pt": "Guias clandestinos abordando turistas na saída do Porto de Manaus (exija credencial Cadastur e barco com coletes); cuidado padrão com celular no comércio da Eduardo Ribeiro.",
+      "scams_en": "Unlicensed river-tour touts outside Manaus Port (always check Cadastur credentials and life jackets); normal phone care on crowded downtown commercial streets.",
+      "neighborhoods": [
+        {
+          "name": "Largo de São Sebastião (Teatro Amazonas)",
+          "day": "baixo",
+          "night": "baixo",
+          "tip_pt": "Coração cultural super policiado e agradável à noite (Bar do Armando, Tacacá da Gisela, Casarão de Ideias). Excelente para caminhar ao redor da praça.",
+          "tip_en": "Well-patrolled, welcoming cultural heart by day and night (Bar do Armando, Tacacá da Gisela, Casarão de Ideias)."
+        },
+        {
+          "name": "Adrianópolis, Vieiralves & Parque 10",
+          "day": "baixo",
+          "night": "baixo",
+          "tip_pt": "Bairros modernos, arborizados e tranquilos para hospedagem e gastronomia (Cachaçaria do Dedé).",
+          "tip_en": "Modern, leafy and calm districts ideal for lodging and dining (Cachaçaria do Dedé)."
+        },
+        {
+          "name": "Centro Comercial & Porto (Adolpho Lisboa)",
+          "day": "moderado",
+          "night": "alto",
+          "tip_pt": "Ótimo de manhã para o Mercado Municipal Adolpho Lisboa e Bar Caldeira (em noites de samba vá de carro até a porta). Evite caminhar em ruas comerciais desertas após 19h.",
+          "tip_en": "Great in the morning for Adolpho Lisboa Market and Bar Caldeira (take Uber door-to-door on samba nights). Avoid empty commercial blocks after 7 PM."
+        }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import Header from '../../components/Header.astro';
 import DualRatingCard from '../../components/DualRatingCard.astro';
 import { SITE_TITLE } from '../../consts';
 import curatedData from '../../data/curated_bars.json';
+import safetyData from '../../data/safety_index.json';
 
 export function getStaticPaths() {
 	return curatedData.bars.map((bar) => ({
@@ -17,6 +18,7 @@ const { bar } = Astro.props;
 const tagMap = new Map(curatedData.tags_catalog.map((t) => [t.id, t]));
 const barTags = (bar.tags || []).map((tid) => tagMap.get(tid)).filter(Boolean);
 const sameCityBars = curatedData.bars.filter((b) => b.city === bar.city && b.id !== bar.id);
+const citySafety = safetyData.cities.find((c) => c.slug === bar.city);
 
 const criteria = [
 	{ key: 'autenticidade', en: 'Authenticity', pt: 'Autenticidade', val: bar.scores?.autenticidade ?? 9.0 },
@@ -412,6 +414,29 @@ if (bar.google_places?.rating && bar.google_places?.user_ratings_total) {
 							</a>
 						</div>
 					</section>
+
+					{citySafety && (
+						<section class="card">
+							<h2 data-en="Practical Safety & Return" data-pt="Segurança Prática & Volta">
+								Practical Safety & Return
+							</h2>
+							<p
+								style="font-size:0.9rem;line-height:1.5;margin:0 0 0.75rem;color:#2c3744;"
+								data-en={citySafety.transport_en}
+								data-pt={citySafety.transport_pt}
+							>
+								{citySafety.transport_en}
+							</p>
+							<a
+								class="action-btn secondary"
+								href={`/safety#${citySafety.slug}`}
+								data-en={`Full ${citySafety.name} Safety Index →`}
+								data-pt={`Índice de Segurança de ${citySafety.name} →`}
+							>
+								Full {citySafety.name} Safety Index →
+							</a>
+						</section>
+					)}
 				</aside>
 			</div>
 
