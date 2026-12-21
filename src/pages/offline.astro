@@ -1,0 +1,226 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="Offline Mode & Saved Bars · Discover Brazil"
+			description="Emergency numbers in Brazil, cached survival guides and your saved bars notebook — available even without internet."
+			noindex={true}
+		/>
+		<style>
+			main {
+				max-width: 920px;
+			}
+			.off-hero {
+				background: linear-gradient(135deg, #073d26 0%, #0b5d3b 70%, #12744b 100%);
+				color: #faf8f4;
+				border-radius: 16px;
+				padding: 1.9rem 2rem;
+				margin-bottom: 1.75rem;
+			}
+			.off-kicker {
+				font-size: 0.75rem;
+				font-weight: 800;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: #f4c98e;
+				display: inline-block;
+				margin-bottom: 0.4rem;
+			}
+			.off-hero h1 {
+				color: #ffffff;
+				margin: 0 0 0.45rem;
+			}
+			.off-hero p {
+				margin: 0;
+				color: rgba(250, 248, 244, 0.92);
+			}
+			.emerg-strip {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+				gap: 0.75rem;
+				margin-bottom: 1.75rem;
+			}
+			.emerg-box {
+				background: #fff;
+				border: 1px solid #e4dfd5;
+				border-top: 4px solid #b91c1c;
+				border-radius: 12px;
+				padding: 0.9rem;
+				text-align: center;
+			}
+			.emerg-num {
+				font-size: 1.65rem;
+				font-weight: 900;
+				color: #b91c1c;
+				display: block;
+				line-height: 1.1;
+			}
+			.emerg-lbl {
+				font-size: 0.82rem;
+				color: #4a5568;
+				font-weight: 600;
+			}
+			.card {
+				background: #ffffff;
+				border: 1px solid rgba(11, 93, 59, 0.16);
+				border-radius: 14px;
+				padding: 1.35rem 1.5rem;
+				margin-bottom: 1.4rem;
+			}
+			.card h2 {
+				font-size: 1.25rem;
+				color: #073d26;
+				margin: 0 0 0.75rem;
+			}
+			.quick-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+				gap: 0.75rem;
+			}
+			.q-link {
+				display: block;
+				background: #faf8f4;
+				border: 1px solid #e4dfd5;
+				border-left: 4px solid #0b5d3b;
+				border-radius: 10px;
+				padding: 0.85rem 1rem;
+				text-decoration: none;
+				color: #14191f;
+				font-weight: 700;
+			}
+			.q-link:hover {
+				border-color: #d9822b;
+				background: #ffffff;
+			}
+			.fav-list {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+				gap: 0.85rem;
+			}
+			:global(.off-fav-item) {
+				background: #faf8f4;
+				border: 1px solid #e4dfd5;
+				border-left: 4px solid #d9822b;
+				border-radius: 10px;
+				padding: 0.9rem;
+				display: flex;
+				flex-direction: column;
+				gap: 0.3rem;
+			}
+			:global(.off-fav-item a) {
+				font-weight: 800;
+				color: #073d26;
+				text-decoration: none;
+			}
+			:global(.off-fav-item small) {
+				color: #586676;
+				font-size: 0.84rem;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="off-hero">
+				<span
+					class="off-kicker"
+					data-en="PWA Offline Survival Mode"
+					data-pt="Modo Offline PWA · Bolso do Viajante"
+				>
+					PWA Offline Survival Mode
+				</span>
+				<h1
+					data-en="No signal? Your essential Brazil guides still work."
+					data-pt="Sem sinal? Seus guias essenciais do Brasil continuam no ar."
+				>
+					No signal? Your essential Brazil guides still work.
+				</h1>
+				<p
+					data-en="Emergency numbers, your saved bars notebook and cached guides stay available on your phone — even on the subway, beach or back-alley boteco."
+					data-pt="Telefones de emergência, sua caderneta de bares favoritos e os guias em cache seguem disponíveis no celular — mesmo no metrô, na praia ou no boteco sem sinal."
+				>
+					Emergency numbers, your saved bars notebook and cached guides stay available on your phone — even on the subway, beach or back-alley boteco.
+				</p>
+			</section>
+
+			<section class="emerg-strip" aria-label="Brazil Emergency Numbers">
+				<div class="emerg-box">
+					<span class="emerg-num">190</span>
+					<span class="emerg-lbl" data-en="Military Police" data-pt="Polícia Militar">Military Police</span>
+				</div>
+				<div class="emerg-box">
+					<span class="emerg-num">192</span>
+					<span class="emerg-lbl" data-en="SAMU Ambulance" data-pt="SAMU Ambulância">SAMU Ambulance</span>
+				</div>
+				<div class="emerg-box">
+					<span class="emerg-num">193</span>
+					<span class="emerg-lbl" data-en="Fire & Rescue" data-pt="Corpo de Bombeiros">Fire & Rescue</span>
+				</div>
+				<div class="emerg-box">
+					<span class="emerg-num">180</span>
+					<span class="emerg-lbl" data-en="Women's Support" data-pt="Central da Mulher">Women's Support</span>
+				</div>
+			</section>
+
+			<section class="card">
+				<h2 data-en="⭐ My Saved Bars Notebook (Stored on Device)" data-pt="⭐ Minha Caderneta de Bares Favoritos (Salvos no Celular)">
+					⭐ My Saved Bars Notebook (Stored on Device)
+				</h2>
+				<div id="offline-favs" class="fav-list"></div>
+			</section>
+
+			<section class="card">
+				<h2 data-en="Cached Offline Guides" data-pt="Guias Disponíveis em Cache">Cached Offline Guides</h2>
+				<div class="quick-grid">
+					<a class="q-link" href="/toolkit" data-en="🗣️ Survival Kit & 36 Slang Terms" data-pt="🗣️ Kit de Sobrevivência & 36 Gírias">🗣️ Survival Kit & 36 Slang Terms</a>
+					<a class="q-link" href="/safety" data-en="🛡️ Neighborhood Safety Index" data-pt="🛡️ Índice de Segurança por Bairro">🛡️ Neighborhood Safety Index</a>
+					<a class="q-link" href="/bars" data-en="🍺 National Bars & Botecos Map" data-pt="🍺 Mapa Nacional de Bares e Botecos">🍺 National Bars & Botecos Map</a>
+					<a class="q-link" href="/notebook" data-en="📓 Living Notebook Stories" data-pt="📓 Crônicas do Caderno Vivo">📓 Living Notebook Stories</a>
+				</div>
+			</section>
+		</main>
+		<Footer />
+
+		<script is:inline>
+			(function () {
+				function renderFavs() {
+					var box = document.getElementById('offline-favs');
+					if (!box) return;
+					var lang = window.getDiscoverLang ? window.getDiscoverLang() : 'en';
+					var favs = window.DBFavorites ? window.DBFavorites.getAll() : [];
+					if (!favs.length) {
+						box.innerHTML =
+							'<p style="margin:0;color:#586676;">' +
+							(lang === 'pt'
+								? 'Você ainda não salvou nenhum bar. Toque em "⭐ Salvar na Caderneta" em qualquer bar no Mapa de Bares para levar seu roteiro offline.'
+								: 'No saved bars yet. Tap "⭐ Save to Notebook" on any bar in the Bars Map to carry your custom bar route offline.') +
+							'</p>';
+						return;
+					}
+					box.innerHTML = favs
+						.map(function (b) {
+							var href = b.source === 'curated' ? '/bars/' + encodeURIComponent(b.id) : '/bars';
+							var loc = [b.neighborhood, b.cityName].filter(Boolean).join(' · ');
+							return (
+								'<div class="off-fav-item">' +
+								'<a href="' + href + '">' + (b.name || 'Bar') + '</a>' +
+								(loc ? '<small>' + loc + '</small>' : '') +
+								(b.address ? '<small>' + b.address + '</small>' : '') +
+								'</div>'
+							);
+						})
+						.join('');
+				}
+				renderFavs();
+				window.addEventListener('db:lang-change', renderFavs);
+				window.addEventListener('db:favs-change', renderFavs);
+			})();
+		</script>
+	</body>
+</html>

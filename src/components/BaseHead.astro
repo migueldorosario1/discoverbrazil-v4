@@ -48,7 +48,13 @@ if (typeof image === 'string') {
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#0B5D3B" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Discover Brazil" />
 {noindex && <meta name="robots" content="noindex,follow" />}
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" />
 <link rel="sitemap" href="/sitemap-index.xml" />
@@ -159,6 +165,71 @@ if (typeof image === 'string') {
 			});
 		} else {
 			applyLang(initial, false);
+		}
+	})();
+</script>
+
+<!-- PWA Service Worker, Install Prompt & Local Saved Bars Notebook -->
+<script is:inline>
+	(function () {
+		var FAV_KEY = 'db_fav_bars_v1';
+		function readFavs() {
+			try {
+				var raw = localStorage.getItem(FAV_KEY);
+				var parsed = raw ? JSON.parse(raw) : [];
+				return Array.isArray(parsed) ? parsed : [];
+			} catch (e) {
+				return [];
+			}
+		}
+		function writeFavs(list) {
+			try {
+				localStorage.setItem(FAV_KEY, JSON.stringify(list));
+			} catch (e) {}
+			window.dispatchEvent(new CustomEvent('db:favs-change', { detail: { count: list.length } }));
+		}
+		window.DBFavorites = {
+			getAll: readFavs,
+			count: function () { return readFavs().length; },
+			has: function (id) {
+				return readFavs().some(function (x) { return x && x.id === id; });
+			},
+			toggle: function (bar) {
+				if (!bar || !bar.id) return false;
+				var list = readFavs();
+				var idx = list.findIndex(function (x) { return x && x.id === bar.id; });
+				if (idx >= 0) {
+					list.splice(idx, 1);
+					writeFavs(list);
+					return false;
+				}
+				list.unshift({
+					id: bar.id,
+					name: bar.name || '',
+					neighborhood: bar.neighborhood || '',
+					city: bar.city || '',
+					cityName: bar.cityName || '',
+					state: bar.state || '',
+					address: bar.address || '',
+					source: bar.source || 'curated',
+					savedAt: new Date().toISOString(),
+				});
+				writeFavs(list);
+				return true;
+			},
+		};
+
+		window.__dbInstallPrompt = null;
+		window.addEventListener('beforeinstallprompt', function (e) {
+			e.preventDefault();
+			window.__dbInstallPrompt = e;
+			window.dispatchEvent(new CustomEvent('db:pwa-ready'));
+		});
+
+		if ('serviceWorker' in navigator) {
+			window.addEventListener('load', function () {
+				navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+			});
 		}
 	})();
 </script>

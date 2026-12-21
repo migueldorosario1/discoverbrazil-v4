@@ -382,6 +382,14 @@ if (bar.google_places?.rating && bar.google_places?.user_ratings_total) {
 						</h2>
 						<div id="bar-mini-map"></div>
 						<div class="btn-stack">
+							<button
+								type="button"
+								id="bar-fav-toggle"
+								class="action-btn secondary"
+								style="cursor:pointer;"
+							>
+								☆ Save to My Notebook (Offline)
+							</button>
 							<a
 								class="action-btn primary"
 								href={mapsUrl}
@@ -462,8 +470,46 @@ if (bar.google_places?.rating && bar.google_places?.user_ratings_total) {
 		<Footer />
 
 		<script src="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.js" is:inline></script>
-		<script is:inline define:vars={{ lat: bar.lat, lng: bar.lng, name: bar.name }}>
+		<script
+			is:inline
+			define:vars={{
+				lat: bar.lat,
+				lng: bar.lng,
+				name: bar.name,
+				favBar: {
+					id: bar.id,
+					name: bar.name,
+					neighborhood: bar.neighborhood,
+					city: bar.city,
+					cityName: bar.cityName,
+					state: bar.state,
+					address: bar.address || '',
+					source: 'curated',
+				},
+			}}
+		>
 			(function () {
+				var favBtn = document.getElementById('bar-fav-toggle');
+				function syncFavBtn() {
+					if (!favBtn || !window.DBFavorites) return;
+					var lang = window.getDiscoverLang ? window.getDiscoverLang() : 'en';
+					var saved = window.DBFavorites.has(favBar.id);
+					favBtn.className = 'action-btn ' + (saved ? 'primary' : 'secondary');
+					favBtn.textContent = saved
+						? (lang === 'pt' ? '★ Salvo na Minha Caderneta' : '★ Saved in My Notebook')
+						: (lang === 'pt' ? '☆ Salvar na Minha Caderneta (Offline)' : '☆ Save to My Notebook (Offline)');
+				}
+				if (favBtn) {
+					favBtn.addEventListener('click', function () {
+						if (!window.DBFavorites) return;
+						window.DBFavorites.toggle(favBar);
+						syncFavBtn();
+					});
+					syncFavBtn();
+					window.addEventListener('db:lang-change', syncFavBtn);
+					window.addEventListener('db:favs-change', syncFavBtn);
+				}
+
 				function initMini() {
 					if (typeof window.maplibregl === 'undefined') return;
 					var primaryStyle = 'https://tiles.openfreemap.org/styles/liberty';

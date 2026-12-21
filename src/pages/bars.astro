@@ -526,6 +526,14 @@ const payload = JSON.stringify({
 							{t.en}
 						</button>
 					))}
+					<button
+						type="button"
+						class="chip-btn"
+						data-tag-btn="favorites"
+						id="chip-favorites"
+					>
+						⭐ Saved (0)
+					</button>
 				</div>
 			</section>
 
@@ -784,6 +792,23 @@ const payload = JSON.stringify({
 
 					if (elActions) {
 						elActions.innerHTML = '';
+						if (window.DBFavorites) {
+							var isFav = window.DBFavorites.has(bar.id);
+							var favBtn = document.createElement('button');
+							favBtn.type = 'button';
+							favBtn.className = 'd-btn ' + (isFav ? 'd-btn-primary' : 'd-btn-secondary');
+							favBtn.style.cursor = 'pointer';
+							favBtn.textContent = isFav
+								? (lang === 'pt' ? '★ Salvo na Minha Caderneta' : '★ Saved in My Notebook')
+								: (lang === 'pt' ? '☆ Salvar na Minha Caderneta (Offline)' : '☆ Save to My Notebook (Offline)');
+							favBtn.addEventListener('click', function () {
+								window.DBFavorites.toggle(bar);
+								renderDetail(bar);
+								if (state.tag === 'favorites') updateFilter();
+								else renderList();
+							});
+							elActions.appendChild(favBtn);
+						}
 						if (bar.source === 'curated') {
 							var aProfile = document.createElement('a');
 							aProfile.className = 'd-btn d-btn-primary';
@@ -852,8 +877,10 @@ const payload = JSON.stringify({
 								? (lang === 'pt' ? bar.desc_pt : bar.desc_en).slice(0, 130) + '…'
 								: (bar.address || (lang === 'pt' ? 'Localização verificada via OpenStreetMap' : 'Location mapped via OpenStreetMap'));
 
+						var isFavCard = window.DBFavorites && window.DBFavorites.has(bar.id);
+						var favMark = isFavCard ? '⭐ ' : '';
 						card.innerHTML =
-							'<div class="bar-card-top"><h3>' + bar.name + '</h3>' + pill + '</div>' +
+							'<div class="bar-card-top"><h3>' + favMark + bar.name + '</h3>' + pill + '</div>' +
 							'<p class="bar-card-meta">' + loc + '</p>' +
 							'<p class="bar-card-excerpt">' + excerpt + '</p>';
 
@@ -873,15 +900,30 @@ const payload = JSON.stringify({
 					}
 				}
 
+				function updateFavChip() {
+					var chip = document.getElementById('chip-favorites');
+					if (!chip) return;
+					var c = window.DBFavorites ? window.DBFavorites.count() : 0;
+					var lang = getLang();
+					chip.textContent = (lang === 'pt' ? '⭐ Minha Caderneta (' : '⭐ Saved (') + c + ')';
+				}
+
 				function updateFilter() {
+					updateFavChip();
 					var q = state.search.trim().toLowerCase();
 					var pool = [];
-					if (state.layer === 'all' || state.layer === 'curated') pool = pool.concat(curatedBars);
-					if ((state.layer === 'all' || state.layer === 'osm') && state.tag === 'all') pool = pool.concat(osmBars);
+					if (state.tag === 'favorites') {
+						pool = curatedBars.concat(osmBars).filter(function (b) {
+							return window.DBFavorites && window.DBFavorites.has(b.id);
+						});
+					} else {
+						if (state.layer === 'all' || state.layer === 'curated') pool = pool.concat(curatedBars);
+						if ((state.layer === 'all' || state.layer === 'osm') && state.tag === 'all') pool = pool.concat(osmBars);
+					}
 
 					filteredBars = pool.filter(function (b) {
 						if (state.city !== 'all' && b.city !== state.city) return false;
-						if (state.tag !== 'all') {
+						if (state.tag !== 'all' && state.tag !== 'favorites') {
 							if (!Array.isArray(b.tags) || b.tags.indexOf(state.tag) === -1) return false;
 						}
 						if (q) {
@@ -1064,9 +1106,11 @@ const payload = JSON.stringify({
 				});
 
 				window.addEventListener('db:lang-change', function () {
+					updateFavChip();
 					renderDetail(selectedBar);
 					renderList();
 				});
+				window.addEventListener('db:favs-change', updateFavChip);
 
 				updateFilter();
 				if (selectedBar) renderDetail(selectedBar);

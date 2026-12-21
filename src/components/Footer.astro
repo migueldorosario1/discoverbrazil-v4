@@ -28,10 +28,22 @@ const year = new Date().getFullYear();
 			<a href="/notebook" data-en="Living Notebook" data-pt="Caderno Vivo">Living Notebook</a>
 			<a href="/food" data-en="Food Guides" data-pt="Guias de Gastronomia">Food Guides</a>
 			<a href="/blog" data-en="All Stories" data-pt="Todas as Reportagens">All Stories</a>
+			<a href="/offline" data-en="Offline & Saved Bars" data-pt="Offline & Favoritos">Offline & Saved Bars</a>
 			<a href="/about" data-en="About Us" data-pt="Quem Somos">About Us</a>
 			<a href="/rss.xml">RSS</a>
+			<button
+				type="button"
+				id="db-pwa-install-btn"
+				class="db-install-btn"
+				data-en="📲 Install App (PWA)"
+				data-pt="📲 Instalar App no Celular"
+			>
+				📲 Install App (PWA)
+			</button>
 		</nav>
 	</div>
+
+	<div id="db-pwa-hint" class="db-pwa-hint" hidden></div>
 
 	<div class="db-footer-bottom">
 		<span>&copy; {year} Discover Brazil ·</span>
@@ -112,4 +124,75 @@ const year = new Date().getFullYear();
 	.db-footer-bottom a:hover {
 		text-decoration: underline;
 	}
+	.db-install-btn {
+		background: #0b5d3b;
+		color: #ffffff;
+		border: 1px solid #1e875b;
+		border-radius: 999px;
+		padding: 0.38rem 0.9rem;
+		font-weight: 700;
+		font-size: 0.85rem;
+		cursor: pointer;
+		transition: background 0.15s;
+	}
+	.db-install-btn:hover {
+		background: #d9822b;
+		border-color: #d9822b;
+	}
+	.db-pwa-hint {
+		max-width: 1200px;
+		margin: 1rem auto 0;
+		background: rgba(255, 255, 255, 0.08);
+		border: 1px solid rgba(244, 201, 142, 0.35);
+		border-radius: 10px;
+		padding: 0.75rem 1rem;
+		color: #f4efea;
+		font-size: 0.86rem;
+		line-height: 1.5;
+	}
 </style>
+
+<script is:inline>
+	(function () {
+		var btn = document.getElementById('db-pwa-install-btn');
+		var hint = document.getElementById('db-pwa-hint');
+		if (!btn) return;
+		var isStandalone =
+			window.matchMedia('(display-mode: standalone)').matches ||
+			window.navigator.standalone === true;
+		if (isStandalone) {
+			btn.hidden = true;
+			return;
+		}
+		btn.addEventListener('click', function () {
+			var lang = window.getDiscoverLang ? window.getDiscoverLang() : 'en';
+			if (window.__dbInstallPrompt) {
+				window.__dbInstallPrompt.prompt();
+				window.__dbInstallPrompt.userChoice
+					.then(function (choice) {
+						if (choice && choice.outcome === 'accepted') {
+							btn.hidden = true;
+						}
+						window.__dbInstallPrompt = null;
+					})
+					.catch(function () {});
+				return;
+			}
+			if (hint) {
+				var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+				hint.hidden = false;
+				if (isIOS) {
+					hint.textContent =
+						lang === 'pt'
+							? 'No iPhone/iPad (Safari): toque no ícone de Compartilhar (quadrado com seta para cima) e escolha "Adicionar à Tela de Início". Os guias essenciais e seus bares salvos funcionarão offline.'
+							: 'On iPhone/iPad (Safari): tap the Share icon (square with upward arrow) and select "Add to Home Screen". Essential guides and your saved bars will work offline.';
+				} else {
+					hint.textContent =
+						lang === 'pt'
+							? 'Para instalar no celular ou computador: abra o menu do navegador (⋮) e toque em "Instalar aplicativo" ou "Adicionar à tela inicial".'
+							: 'To install on phone or desktop: open your browser menu (⋮) and choose "Install app" or "Add to Home screen".';
+				}
+			}
+		});
+	})();
+</script>
