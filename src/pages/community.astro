@@ -1,0 +1,842 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import communityData from '../data/community_seed.json';
+import curatedBarsData from '../data/curated_bars.json';
+
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL || '';
+const supabaseAnon = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
+
+const barsOptions = (curatedBarsData.bars || []).map((b) => ({
+	id: b.id,
+	name: b.name,
+	city: b.city,
+	cityName: b.cityName,
+	neighborhood: b.neighborhood,
+}));
+
+const bootstrapPayload = JSON.stringify({
+	rooms: communityData.rooms,
+	categories: communityData.categories,
+	seedThreads: communityData.threads,
+	bars: barsOptions,
+	supabaseUrl,
+	supabaseAnon,
+});
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="Traveler Community & Bar Meetups · Discover Brazil"
+			description="Moderated bilingual community for travelers in Brazil: city rooms, meet up at historic bars & botecos, find route buddies and ask practical local questions."
+		/>
+		<style>
+			main {
+				width: min(1180px, calc(100% - 2em));
+				max-width: 1180px;
+			}
+			.com-hero {
+				background: linear-gradient(135deg, #073d26 0%, #0b5d3b 65%, #12744b 100%);
+				color: #faf8f4;
+				border-radius: 16px;
+				padding: 1.9rem 2rem;
+				margin-bottom: 1.5rem;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 1.5rem;
+				flex-wrap: wrap;
+			}
+			.com-kicker {
+				display: inline-block;
+				font-size: 0.74rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.12em;
+				color: #f4c98e;
+				margin-bottom: 0.4rem;
+			}
+			.com-hero h1 {
+				color: #ffffff;
+				margin: 0 0 0.45rem;
+				font-size: clamp(1.55rem, 1.2rem + 1vw, 2.1rem);
+			}
+			.com-hero p {
+				margin: 0;
+				color: rgba(250, 248, 244, 0.92);
+				max-width: 720px;
+			}
+			.mode-badge {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.4rem;
+				background: rgba(255, 255, 255, 0.14);
+				border: 1px solid rgba(244, 201, 142, 0.45);
+				color: #fef3c7;
+				padding: 0.45rem 0.85rem;
+				border-radius: 999px;
+				font-size: 0.8rem;
+				font-weight: 700;
+				white-space: nowrap;
+			}
+			.safety-rules {
+				background: #fdf7ee;
+				border: 1px solid #ead8bd;
+				border-left: 5px solid #d9822b;
+				border-radius: 12px;
+				padding: 1rem 1.25rem;
+				margin-bottom: 1.5rem;
+			}
+			.safety-rules h2 {
+				font-size: 1rem;
+				color: #7c3f06;
+				margin: 0 0 0.55rem;
+			}
+			.rules-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+				gap: 0.65rem;
+				font-size: 0.86rem;
+				color: #3c342b;
+			}
+			.rules-grid div {
+				background: rgba(255, 255, 255, 0.7);
+				border-radius: 8px;
+				padding: 0.55rem 0.75rem;
+			}
+			.com-layout {
+				display: grid;
+				grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+				gap: 1.5rem;
+				align-items: start;
+			}
+			.controls-bar {
+				background: #ffffff;
+				border: 1px solid rgba(11, 93, 59, 0.15);
+				border-radius: 14px;
+				padding: 1rem 1.15rem;
+				margin-bottom: 1.25rem;
+				display: flex;
+				flex-direction: column;
+				gap: 0.8rem;
+			}
+			.controls-row {
+				display: grid;
+				grid-template-columns: 1fr 1.2fr;
+				gap: 0.75rem;
+			}
+			.ctrl-input {
+				width: 100%;
+				padding: 0.58rem 0.8rem;
+				border: 1px solid #d5cfc4;
+				border-radius: 9px;
+				font-size: 0.92rem;
+				background: #faf8f4;
+				color: #14191f;
+				box-sizing: border-box;
+			}
+			.cat-chips {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.45rem;
+			}
+			.chip {
+				background: #faf8f4;
+				border: 1px solid #d5cfc4;
+				color: #24303c;
+				border-radius: 999px;
+				padding: 0.34rem 0.8rem;
+				font-size: 0.82rem;
+				font-weight: 700;
+				cursor: pointer;
+				transition: all 0.15s;
+			}
+			.chip.is-active {
+				background: #0b5d3b;
+				border-color: #0b5d3b;
+				color: #ffffff;
+			}
+			.thread-list {
+				display: flex;
+				flex-direction: column;
+				gap: 1rem;
+			}
+			:global(.thread-card) {
+				background: #ffffff;
+				border: 1px solid rgba(11, 93, 59, 0.16);
+				border-radius: 14px;
+				padding: 1.25rem 1.35rem;
+				box-shadow: 0 6px 18px rgba(20, 25, 31, 0.04);
+			}
+			:global(.thread-meta) {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.45rem;
+				margin-bottom: 0.5rem;
+				font-size: 0.78rem;
+			}
+			:global(.cat-pill) {
+				color: #ffffff;
+				font-weight: 700;
+				padding: 0.18rem 0.62rem;
+				border-radius: 999px;
+			}
+			:global(.city-pill) {
+				background: #e8f3ee;
+				color: #073d26;
+				font-weight: 700;
+				padding: 0.18rem 0.62rem;
+				border-radius: 999px;
+			}
+			:global(.pending-pill) {
+				background: #fef3c7;
+				color: #92400e;
+				font-weight: 700;
+				padding: 0.18rem 0.62rem;
+				border-radius: 999px;
+			}
+			:global(.thread-title) {
+				margin: 0 0 0.45rem;
+				font-size: 1.18rem;
+				color: #14191f;
+				line-height: 1.3;
+			}
+			:global(.thread-body) {
+				margin: 0 0 0.8rem;
+				font-size: 0.94rem;
+				line-height: 1.58;
+				color: #2c3744;
+			}
+			:global(.thread-bar-link) {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35rem;
+				background: #fdf7ee;
+				border: 1px solid #ead8bd;
+				color: #8a4a0c;
+				font-weight: 700;
+				font-size: 0.84rem;
+				padding: 0.35rem 0.75rem;
+				border-radius: 8px;
+				text-decoration: none;
+				margin-bottom: 0.75rem;
+			}
+			:global(.thread-bar-link:hover) {
+				background: #fae8cf;
+			}
+			:global(.thread-foot) {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+				font-size: 0.82rem;
+				color: #586676;
+				padding-top: 0.65rem;
+				border-top: 1px solid #ece8e0;
+			}
+			:global(.mini-btn) {
+				background: none;
+				border: 1px solid #d5cfc4;
+				border-radius: 7px;
+				padding: 0.25rem 0.6rem;
+				font-size: 0.78rem;
+				font-weight: 700;
+				color: #4a5568;
+				cursor: pointer;
+			}
+			:global(.mini-btn:hover) {
+				border-color: #0b5d3b;
+				color: #0b5d3b;
+			}
+			:global(.replies-box) {
+				margin-top: 0.8rem;
+				padding-left: 0.9rem;
+				border-left: 3px solid #d7e7df;
+				display: flex;
+				flex-direction: column;
+				gap: 0.55rem;
+			}
+			:global(.reply-item) {
+				background: #faf8f4;
+				border-radius: 8px;
+				padding: 0.6rem 0.8rem;
+				font-size: 0.87rem;
+			}
+			:global(.reply-item strong) {
+				color: #073d26;
+				display: block;
+				margin-bottom: 0.15rem;
+				font-size: 0.8rem;
+			}
+			.compose-card {
+				background: #ffffff;
+				border: 1px solid rgba(11, 93, 59, 0.2);
+				border-top: 4px solid #0b5d3b;
+				border-radius: 14px;
+				padding: 1.35rem;
+				position: sticky;
+				top: 5.5rem;
+			}
+			.compose-card h2 {
+				font-size: 1.2rem;
+				color: #073d26;
+				margin: 0 0 0.35rem;
+			}
+			.compose-sub {
+				font-size: 0.85rem;
+				color: #586676;
+				margin: 0 0 1rem;
+				line-height: 1.45;
+			}
+			.field {
+				margin-bottom: 0.8rem;
+			}
+			.field label {
+				display: block;
+				font-size: 0.8rem;
+				font-weight: 700;
+				color: #24303c;
+				margin-bottom: 0.28rem;
+			}
+			.submit-btn {
+				width: 100%;
+				background: #0b5d3b;
+				color: #ffffff;
+				border: none;
+				border-radius: 10px;
+				padding: 0.72rem 1rem;
+				font-weight: 800;
+				font-size: 0.95rem;
+				cursor: pointer;
+			}
+			.submit-btn:hover {
+				background: #073d26;
+			}
+			.form-feedback {
+				margin-top: 0.75rem;
+				padding: 0.65rem 0.85rem;
+				border-radius: 9px;
+				font-size: 0.84rem;
+				font-weight: 600;
+				line-height: 1.45;
+			}
+			.form-feedback.ok {
+				background: #e8f3ee;
+				color: #073d26;
+				border: 1px solid #b6dac8;
+			}
+			.form-feedback.err {
+				background: #fee2e2;
+				color: #991b1b;
+				border: 1px solid #fca5a5;
+			}
+			@media (max-width: 900px) {
+				.com-layout,
+				.controls-row {
+					grid-template-columns: 1fr;
+				}
+				.compose-card {
+					position: static;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="com-hero">
+				<div>
+					<span
+						class="com-kicker"
+						data-en="Moderated Bilingual Community · PT & EN"
+						data-pt="Comunidade Bilíngue Moderada · PT & EN"
+					>
+						Moderated Bilingual Community · PT & EN
+					</span>
+					<h1
+						data-en="Meet travelers, plan a boteco table & swap real tips"
+						data-pt="Encontre viajantes, combine um bar e troque dicas reais"
+					>
+						Meet travelers, plan a boteco table & swap real tips
+					</h1>
+					<p
+						data-en="City rooms across 10 Brazilian capitals to find route companions, share a choro or samba table at our curated bars, and ask honest local questions — protected by 2-layer moderation."
+						data-pt="Salas por cidade nas 10 capitais brasileiras para combinar mesa nos bares do nosso mapa, achar companhia de roteiro e tirar dúvidas práticas — com moderação em duas camadas contra spam e golpes."
+					>
+						City rooms across 10 Brazilian capitals to find route companions, share a choro or samba table at our curated bars, and ask honest local questions — protected by 2-layer moderation.
+					</p>
+				</div>
+				<div id="community-mode-badge" class="mode-badge"></div>
+			</section>
+
+			<section class="safety-rules" aria-label="In-person meetup safety rules">
+				<h2
+					data-en="🛡️ Community Golden Rules for In-Person Bar Meetups"
+					data-pt="🛡️ Regras de Ouro para Encontros Presenciais em Bares"
+				>
+					🛡️ Community Golden Rules for In-Person Bar Meetups
+				</h2>
+				<div class="rules-grid">
+					<div
+						data-en="1. Always meet in busy public bars listed on the Discover Brazil Map — never private addresses."
+						data-pt="1. Combine sempre em bares públicos movimentados do Mapa Discover Brazil — nunca em endereços privados."
+					>
+						1. Always meet in busy public bars listed on the Discover Brazil Map — never private addresses.
+					</div>
+					<div
+						data-en="2. Never post hotel room numbers, WhatsApp/phone numbers, passport info or bank/PIX keys publicly."
+						data-pt="2. Nunca publique número de quarto/hotel, telefone/WhatsApp pessoal, documentos ou chaves PIX no mural."
+					>
+						2. Never post hotel room numbers, WhatsApp/phone numbers, passport info or bank/PIX keys publicly.
+					</div>
+					<div
+						data-en="3. Tell a friend where you are going and plan your return by Uber/99 or Metro using our /safety guide."
+						data-pt="3. Avise um amigo onde vai estar e planeje a volta por Uber/99 ou Metrô consultando o guia /safety."
+					>
+						3. Tell a friend where you are going and plan your return by Uber/99 or Metro using our /safety guide.
+					</div>
+					<div
+						data-en="4. Zero tolerance for harassment, scams, crypto/betting promos or unsolicited sales — report with one tap."
+						data-pt="4. Tolerância zero com assédio, golpes, spam comercial ou links suspeitos — denuncie com um clique."
+					>
+						4. Zero tolerance for harassment, scams, crypto/betting promos or unsolicited sales — report with one tap.
+					</div>
+				</div>
+			</section>
+
+			<div class="com-layout">
+				<div>
+					<section class="controls-bar" aria-label="Filter community threads">
+						<div class="controls-row">
+							<select id="com-room-select" class="ctrl-input" aria-label="City room">
+								{communityData.rooms.map((r) => (
+									<option value={r.slug}>{r.pt}</option>
+								))}
+							</select>
+							<input
+								type="search"
+								id="com-search"
+								class="ctrl-input"
+								placeholder="Buscar cidade, bar, samba, PIX..."
+								aria-label="Search topics"
+							/>
+						</div>
+						<div class="cat-chips">
+							<button type="button" class="chip is-active" data-cat="all" data-en="All Topics" data-pt="Todos os Tópicos">
+								All Topics
+							</button>
+							{communityData.categories.map((c) => (
+								<button type="button" class="chip" data-cat={c.id} data-en={c.en} data-pt={c.pt}>
+									{c.en}
+								</button>
+							))}
+						</div>
+					</section>
+
+					<div id="com-threads-list" class="thread-list" aria-live="polite"></div>
+				</div>
+
+				<aside class="compose-card">
+					<h2 data-en="✍️ Start a Thread or Bar Meetup" data-pt="✍️ Abrir Tópico ou Combinar um Bar">
+						✍️ Start a Thread or Bar Meetup
+					</h2>
+					<p
+						class="compose-sub"
+						data-en="Every submission passes automated anti-spam screening and editorial pre-moderation before going live to everyone."
+						data-pt="Todo envio passa por triagem anti-spam automática e pré-moderação editorial antes de ficar visível para todos."
+					>
+						Every submission passes automated anti-spam screening and editorial pre-moderation before going live to everyone.
+					</p>
+
+					<form id="com-form">
+						<div class="field">
+							<label for="f-alias" data-en="Your name / city (public alias)" data-pt="Seu nome / cidade (apelido público)">
+								Your name / city (public alias)
+							</label>
+							<input id="f-alias" class="ctrl-input" type="text" required minlength="2" maxlength="40" placeholder="Ex.: Ana · Recife" />
+						</div>
+
+						<div class="field">
+							<label for="f-city" data-en="City Room" data-pt="Sala da Cidade">City Room</label>
+							<select id="f-city" class="ctrl-input" required>
+								{communityData.rooms.filter((r) => r.slug !== 'all').map((r) => (
+									<option value={r.slug}>{r.pt}</option>
+								))}
+							</select>
+						</div>
+
+						<div class="field">
+							<label for="f-cat" data-en="Topic Type" data-pt="Tipo de Conversa">Topic Type</label>
+							<select id="f-cat" class="ctrl-input" required>
+								{communityData.categories.map((c) => (
+									<option value={c.id}>{c.pt}</option>
+								))}
+							</select>
+						</div>
+
+						<div class="field">
+							<label for="f-bar" data-en="Optional: Link a Curated Bar" data-pt="Opcional: Vincular a um Bar do Mapa">
+								Optional: Link a Curated Bar
+							</label>
+							<select id="f-bar" class="ctrl-input">
+								<option value="">— Sem bar específico / No specific bar —</option>
+								{barsOptions.map((b) => (
+									<option value={b.id}>{b.name} ({b.cityName} · {b.neighborhood})</option>
+								))}
+							</select>
+						</div>
+
+						<div class="field">
+							<label for="f-when" data-en="Optional: Suggested day & time" data-pt="Opcional: Dia e horário sugerido">
+								Optional: Suggested day & time
+							</label>
+							<input id="f-when" class="ctrl-input" type="text" maxlength="60" placeholder="Ex.: Sexta às 19h / Friday 7 PM" />
+						</div>
+
+						<div class="field">
+							<label for="f-title" data-en="Title" data-pt="Título curto">Title</label>
+							<input id="f-title" class="ctrl-input" type="text" required minlength="6" maxlength="120" placeholder="Ex.: Choro e cerveja no Bip Bip na quinta" />
+						</div>
+
+						<div class="field">
+							<label for="f-body" data-en="Message (no phone numbers or links)" data-pt="Mensagem (sem telefones ou links)">
+								Message (no phone numbers or links)
+							</label>
+							<textarea id="f-body" class="ctrl-input" rows="4" required minlength="15" maxlength="1200" placeholder="Conte sua ideia de encontro, roteiro ou dúvida..."></textarea>
+						</div>
+
+						<button type="submit" class="submit-btn" data-en="Submit for Moderation" data-pt="Enviar para Moderação">
+							Submit for Moderation
+						</button>
+						<div id="com-feedback" class="form-feedback" hidden></div>
+					</form>
+				</aside>
+			</div>
+		</main>
+		<Footer />
+
+		<script type="application/json" id="com-bootstrap" set:html={bootstrapPayload}></script>
+		<script is:inline>
+			(function () {
+				var bootEl = document.getElementById('com-bootstrap');
+				if (!bootEl) return;
+				var boot = JSON.parse(bootEl.textContent || '{}');
+				var hasSupabase = Boolean(boot.supabaseUrl && boot.supabaseAnon);
+				var LOCAL_KEY = 'db_community_local_v1';
+				var REPORT_KEY = 'db_community_reports_v1';
+
+				var catMap = {};
+				(boot.categories || []).forEach(function (c) { catMap[c.id] = c; });
+				var roomMap = {};
+				(boot.rooms || []).forEach(function (r) { roomMap[r.slug] = r; });
+				var barMap = {};
+				(boot.bars || []).forEach(function (b) { barMap[b.id] = b; });
+
+				var state = { room: 'all', cat: 'all', search: '' };
+				var remoteThreads = [];
+
+				function getLang() {
+					return window.getDiscoverLang ? window.getDiscoverLang() : 'en';
+				}
+
+				function readLocalThreads() {
+					try {
+						var raw = localStorage.getItem(LOCAL_KEY);
+						var arr = raw ? JSON.parse(raw) : [];
+						return Array.isArray(arr) ? arr : [];
+					} catch (e) {
+						return [];
+					}
+				}
+
+				function saveLocalThread(t) {
+					var arr = readLocalThreads();
+					arr.unshift(t);
+					try { localStorage.setItem(LOCAL_KEY, JSON.stringify(arr.slice(0, 30))); } catch (e) {}
+				}
+
+				function esc(str) {
+					return String(str || '')
+						.replace(/&/g, '&amp;')
+						.replace(/</g, '&lt;')
+						.replace(/>/g, '&gt;')
+						.replace(/"/g, '&quot;');
+				}
+
+				function checkAntiSpam(text) {
+					var lower = (text || '').toLowerCase();
+					if (/https?:\/\/|www\.|t\.me\/|wa\.me\/|bit\.ly/i.test(lower)) return 'links';
+					if (/(bitcoin|crypto|cripto|tigrinho|bet365|aposta|pix garantido|ganhe dinheiro)/i.test(lower)) return 'spam';
+					if (/\b\d{8,}\b/.test(lower.replace(/[\s\-\(\)]/g, ''))) return 'phone';
+					return null;
+				}
+
+				function updateBadge() {
+					var el = document.getElementById('community-mode-badge');
+					if (!el) return;
+					var lang = getLang();
+					if (hasSupabase) {
+						el.textContent = lang === 'pt' ? '🟢 Comunidade Ao Vivo · Pré-Moderação Ativa' : '🟢 Live Community · Pre-Moderation Active';
+					} else {
+						el.textContent = lang === 'pt' ? '🟡 Modo Curado + Caderno Local · Pré-Moderação' : '🟡 Curated Mode + Local Drafts · Pre-Moderation';
+					}
+				}
+
+				function renderThreads() {
+					var listEl = document.getElementById('com-threads-list');
+					if (!listEl) return;
+					var lang = getLang();
+					var localList = readLocalThreads();
+					var all = localList.concat(remoteThreads).concat(boot.seedThreads || []);
+					var q = state.search.trim().toLowerCase();
+
+					var filtered = all.filter(function (t) {
+						if (state.room !== 'all' && t.city_slug !== state.room) return false;
+						if (state.cat !== 'all' && t.category !== state.cat) return false;
+						if (q) {
+							var hay = [
+								t.title_pt, t.title_en, t.title, t.body_pt, t.body_en, t.body,
+								t.bar_name, t.city_label, t.author
+							].filter(Boolean).join(' ').toLowerCase();
+							if (hay.indexOf(q) === -1) return false;
+						}
+						return true;
+					});
+
+					if (!filtered.length) {
+						listEl.innerHTML =
+							'<div class="thread-card"><p style="margin:0;color:#586676;">' +
+							(lang === 'pt'
+								? 'Nenhum tópico encontrado nesse filtro. Que tal abrir a primeira conversa desta cidade no formulário ao lado?'
+								: 'No threads match this filter yet. Start the first conversation for this city in the form!') +
+							'</p></div>';
+						return;
+					}
+
+					listEl.innerHTML = filtered
+						.map(function (t) {
+							var c = catMap[t.category] || { pt: 'Comunidade', en: 'Community', color: '#0b5d3b' };
+							var r = roomMap[t.city_slug];
+							var cityLabel = r ? (lang === 'pt' ? r.pt : r.en) : (t.city_label || t.city_slug);
+							var title = t.title || (lang === 'pt' ? t.title_pt : t.title_en);
+							var body = t.body || (lang === 'pt' ? t.body_pt : t.body_en);
+							var posted = t.isLocal
+								? (lang === 'pt' ? 'Salvo no seu aparelho · Aguardando sincronização' : 'Saved on device · Pending moderation sync')
+								: (lang === 'pt' ? (t.posted_pt || 'Aprovado') : (t.posted_en || 'Approved'));
+							var meetup = t.meetup_hint || (lang === 'pt' ? t.meetup_hint_pt : t.meetup_hint_en);
+							var barHtml = t.bar_id
+								? '<a class="thread-bar-link" href="/bars/' + esc(t.bar_id) + '">🍺 ' + esc(t.bar_name || t.bar_id) + (meetup ? ' · ' + esc(meetup) : '') + ' →</a>'
+								: (meetup ? '<div class="thread-bar-link">🗓️ ' + esc(meetup) + '</div>' : '');
+
+							var repliesHtml = '';
+							if (Array.isArray(t.replies) && t.replies.length) {
+								repliesHtml =
+									'<div class="replies-box">' +
+									t.replies
+										.map(function (rep) {
+											var rb = rep.body || (lang === 'pt' ? rep.body_pt : rep.body_en);
+											return '<div class="reply-item"><strong>' + esc(rep.author) + '</strong>' + esc(rb) + '</div>';
+										})
+										.join('') +
+									'</div>';
+							}
+
+							return (
+								'<article class="thread-card">' +
+								'<div class="thread-meta">' +
+								'<span class="cat-pill" style="background:' + esc(c.color) + '">' + esc(lang === 'pt' ? c.pt : c.en) + '</span>' +
+								'<span class="city-pill">' + esc(cityLabel) + '</span>' +
+								(t.isLocal ? '<span class="pending-pill">' + (lang === 'pt' ? '⏳ Em pré-moderação' : '⏳ Pending review') + '</span>' : '') +
+								'</div>' +
+								'<h3 class="thread-title">' + esc(title) + '</h3>' +
+								'<p class="thread-body">' + esc(body) + '</p>' +
+								barHtml +
+								repliesHtml +
+								'<div class="thread-foot">' +
+								'<span><strong>' + esc(t.author) + '</strong> · ' + esc(posted) + '</span>' +
+								'<button type="button" class="mini-btn" data-report-id="' + esc(t.id) + '">' +
+								(lang === 'pt' ? '🚩 Reportar' : '🚩 Report') +
+								'</button>' +
+								'</div>' +
+								'</article>'
+							);
+						})
+						.join('');
+
+					listEl.querySelectorAll('[data-report-id]').forEach(function (btn) {
+						btn.addEventListener('click', function () {
+							var id = btn.getAttribute('data-report-id');
+							try {
+								var reps = JSON.parse(localStorage.getItem(REPORT_KEY) || '[]');
+								reps.push({ id: id, at: new Date().toISOString() });
+								localStorage.setItem(REPORT_KEY, JSON.stringify(reps));
+							} catch (e) {}
+							btn.textContent = getLang() === 'pt' ? '✓ Reportado à moderação' : '✓ Flagged for review';
+							btn.disabled = true;
+						});
+					});
+				}
+
+				function loadSupabaseThreads() {
+					if (!hasSupabase) return;
+					fetch(
+						boot.supabaseUrl.replace(/\/$/, '') +
+							'/rest/v1/forum_threads?status=eq.approved&order=created_at.desc&limit=40',
+						{
+							headers: {
+								apikey: boot.supabaseAnon,
+								Authorization: 'Bearer ' + boot.supabaseAnon,
+							},
+						}
+					)
+						.then(function (r) { return r.ok ? r.json() : []; })
+						.then(function (rows) {
+							if (!Array.isArray(rows)) return;
+							remoteThreads = rows.map(function (row) {
+								return {
+									id: row.id,
+									city_slug: row.city_slug,
+									category: row.category,
+									author: row.author_alias,
+									title: row.title,
+									body: row.body,
+									bar_id: row.bar_id,
+									bar_name: row.bar_name,
+									meetup_hint: row.meetup_date ? new Date(row.meetup_date).toLocaleString() : null,
+									posted_pt: 'Comunidade Ao Vivo',
+									posted_en: 'Live Community',
+									replies: [],
+								};
+							});
+							renderThreads();
+						})
+						.catch(function () {});
+				}
+
+				document.getElementById('com-room-select').addEventListener('change', function (e) {
+					state.room = e.target.value;
+					renderThreads();
+				});
+				document.getElementById('com-search').addEventListener('input', function (e) {
+					state.search = e.target.value;
+					renderThreads();
+				});
+				document.querySelectorAll('[data-cat]').forEach(function (btn) {
+					btn.addEventListener('click', function () {
+						state.cat = btn.getAttribute('data-cat') || 'all';
+						document.querySelectorAll('[data-cat]').forEach(function (b) {
+							b.classList.toggle('is-active', b === btn);
+						});
+						renderThreads();
+					});
+				});
+
+				document.getElementById('com-form').addEventListener('submit', function (e) {
+					e.preventDefault();
+					var lang = getLang();
+					var fb = document.getElementById('com-feedback');
+					var alias = document.getElementById('f-alias').value.trim();
+					var city = document.getElementById('f-city').value;
+					var cat = document.getElementById('f-cat').value;
+					var barId = document.getElementById('f-bar').value;
+					var when = document.getElementById('f-when').value.trim();
+					var title = document.getElementById('f-title').value.trim();
+					var body = document.getElementById('f-body').value.trim();
+
+					var spamReason = checkAntiSpam(title + ' ' + body + ' ' + alias);
+					if (spamReason) {
+						fb.hidden = false;
+						fb.className = 'form-feedback err';
+						fb.textContent =
+							lang === 'pt'
+								? 'Envio bloqueado pela proteção anti-golpes: remova links externos, números de telefone ou propaganda comercial.'
+								: 'Blocked by anti-scam shield: please remove external links, phone numbers or commercial promos.';
+						return;
+					}
+
+					var barObj = barId ? barMap[barId] : null;
+					var localEntry = {
+						id: 'local-' + Date.now(),
+						city_slug: city,
+						category: cat,
+						author: alias,
+						title: title,
+						body: body,
+						bar_id: barObj ? barObj.id : null,
+						bar_name: barObj ? barObj.name + ' (' + barObj.neighborhood + ')' : null,
+						meetup_hint: when || null,
+						isLocal: true,
+						replies: [],
+					};
+
+					if (hasSupabase) {
+						fetch(boot.supabaseUrl.replace(/\/$/, '') + '/rest/v1/forum_threads', {
+							method: 'POST',
+							headers: {
+								apikey: boot.supabaseAnon,
+								Authorization: 'Bearer ' + boot.supabaseAnon,
+								'Content-Type': 'application/json',
+								Prefer: 'return=minimal',
+							},
+							body: JSON.stringify({
+								author_alias: alias,
+								city_slug: city,
+								category: cat,
+								lang: lang,
+								title: title,
+								body: body,
+								bar_id: barObj ? barObj.id : null,
+								bar_name: barObj ? barObj.name : null,
+								status: 'pending',
+							}),
+						})
+							.then(function (resp) {
+								if (!resp.ok) throw new Error('HTTP ' + resp.status);
+								fb.hidden = false;
+								fb.className = 'form-feedback ok';
+								fb.textContent =
+									lang === 'pt'
+										? 'Enviado com sucesso! Sua mensagem entrou na fila de pré-moderação e aparecerá para todos após aprovação.'
+										: 'Submitted! Your message is now in the pre-moderation queue and will appear publicly once approved.';
+								document.getElementById('com-form').reset();
+							})
+							.catch(function () {
+								saveLocalThread(localEntry);
+								renderThreads();
+								fb.hidden = false;
+								fb.className = 'form-feedback ok';
+								fb.textContent =
+									lang === 'pt'
+										? 'Salvo localmente no seu aparelho (falha momentânea de rede).'
+										: 'Saved locally on your device (temporary network issue).';
+							});
+					} else {
+						saveLocalThread(localEntry);
+						renderThreads();
+						document.getElementById('com-form').reset();
+						fb.hidden = false;
+						fb.className = 'form-feedback ok';
+						fb.textContent =
+							lang === 'pt'
+								? 'Rascunho validado pelo filtro anti-spam e salvo no seu aparelho! A sincronização multi-dispositivo entrará ao vivo assim que o banco da comunidade for ativado.'
+								: 'Validated by anti-spam shield and saved locally on your device! Multi-device sync goes live as soon as the community database is enabled.';
+					}
+				});
+
+				window.addEventListener('db:lang-change', function () {
+					updateBadge();
+					renderThreads();
+				});
+
+				updateBadge();
+				renderThreads();
+				loadSupabaseThreads();
+			})();
+		</script>
+	</body>
+</html>

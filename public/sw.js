@@ -1,5 +1,5 @@
 /* Discover Brazil PWA Service Worker — Offline-First for Essential Travel Guides */
-const CACHE_NAME = 'db-pwa-v1';
+const CACHE_NAME = 'db-pwa-v2';
 const PRECACHE_URLS = [
   '/',
   '/offline',
@@ -7,6 +7,7 @@ const PRECACHE_URLS = [
   '/safety',
   '/toolkit',
   '/notebook',
+  '/community',
   '/map',
   '/data/osm_bars_brazil.json',
   '/manifest.webmanifest',

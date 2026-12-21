@@ -1,0 +1,193 @@
+{
+  "schema_version": "v1",
+  "rooms": [
+    { "slug": "all", "pt": "Todas as Cidades", "en": "All Cities" },
+    { "slug": "rio-de-janeiro", "pt": "Rio de Janeiro (RJ)", "en": "Rio de Janeiro (RJ)" },
+    { "slug": "salvador", "pt": "Salvador (BA)", "en": "Salvador (BA)" },
+    { "slug": "sao-paulo", "pt": "São Paulo (SP)", "en": "São Paulo (SP)" },
+    { "slug": "recife-olinda", "pt": "Recife & Olinda (PE)", "en": "Recife & Olinda (PE)" },
+    { "slug": "belo-horizonte", "pt": "Belo Horizonte (MG)", "en": "Belo Horizonte (MG)" },
+    { "slug": "belem", "pt": "Belém (PA)", "en": "Belém (PA)" },
+    { "slug": "porto-alegre", "pt": "Porto Alegre (RS)", "en": "Porto Alegre (RS)" },
+    { "slug": "curitiba", "pt": "Curitiba (PR)", "en": "Curitiba (PR)" },
+    { "slug": "florianopolis", "pt": "Florianópolis (SC)", "en": "Florianópolis (SC)" },
+    { "slug": "manaus", "pt": "Manaus (AM)", "en": "Manaus (AM)" },
+    { "slug": "geral", "pt": "Brasil Geral & Roteiros", "en": "Brazil General & Routes" }
+  ],
+  "categories": [
+    { "id": "meetup_bar", "pt": "🍺 Combine um Bar", "en": "🍺 Bar Meetup", "color": "#d9822b" },
+    { "id": "itinerary", "pt": "🧭 Companhia de Roteiro", "en": "🧭 Route Buddy", "color": "#0b5d3b" },
+    { "id": "local_tip", "pt": "💡 Dica de Viajante", "en": "💡 Traveler Tip", "color": "#1e5b7a" },
+    { "id": "safety_ask", "pt": "🛡️ Dúvida de Segurança", "en": "🛡️ Safety Question", "color": "#8a3a26" }
+  ],
+  "threads": [
+    {
+      "id": "seed-rio-bipbip",
+      "city_slug": "rio-de-janeiro",
+      "city_label": "Rio de Janeiro (RJ)",
+      "category": "meetup_bar",
+      "author": "Marina · Lisboa / SP",
+      "posted_pt": "Tópico Fixado · Comunidade",
+      "posted_en": "Pinned Topic · Community",
+      "bar_id": "cur-rio-bip-bip",
+      "bar_name": "Bip Bip (Copacabana)",
+      "meetup_hint_pt": "Segundas e quintas, 20h",
+      "meetup_hint_en": "Mondays & Thursdays, 8 PM",
+      "title_pt": "Roda de choro no Bip Bip — alguém anima dividir mesa na calçada?",
+      "title_en": "Choro circle at Bip Bip — anyone up for sharing a sidewalk spot?",
+      "body_pt": "Vou estar no Rio nesta semana e quero muito conhecer a roda de choro acústica do Bip Bip respeitando o silêncio durante as músicas e o estalar de dedos no final. Quem quiser se juntar às 20h na Rua Almirante Gonçalves, comenta aqui!",
+      "body_en": "I'll be in Rio this week and would love to catch the acoustic choro circle at Bip Bip — respecting the quiet listening tradition and finger snaps at the end. Anyone want to meet around 8 PM on Rua Almirante Gonçalves?",
+      "replies": [
+        {
+          "author": "Daniel · Rio (Local)",
+          "body_pt": "Dica de ouro: chegue 15 minutos antes das 20h e lembre que lá você mesmo pega a cerveja no freezer e acerta tudo na saída no caderninho.",
+          "body_en": "Golden tip: arrive 15 minutes before 8 PM and remember it's self-service from the fridge on the honor system — settle your tab at the end."
+        }
+      ]
+    },
+    {
+      "id": "seed-ssa-pascoal",
+      "city_slug": "salvador",
+      "city_label": "Salvador (BA)",
+      "category": "meetup_bar",
+      "author": "Tomás · Buenos Aires",
+      "posted_pt": "Tópico Aberto · Comunidade",
+      "posted_en": "Open Thread · Community",
+      "bar_id": "cur-ssa-bar-cruz-do-pascoal",
+      "bar_name": "Bar Cruz do Pascoal (Santo Antônio)",
+      "meetup_hint_pt": "Sexta-feira, 17h (pôr do sol)",
+      "meetup_hint_en": "Friday, 5 PM (sunset)",
+      "title_pt": "Pôr do sol no Santo Antônio Além do Carmo + Cruz do Pascoal",
+      "title_en": "Sunset in Santo Antônio Além do Carmo + Bar Cruz do Pascoal",
+      "body_pt": "Caminhada tranquila saindo do Largo de Santo Antônio até a varanda do Bar Cruz do Pascoal para ver o sol cair na Baía de Todos-os-Santos. Depois, volta de Uber direto da praça principal.",
+      "body_en": "Easy stroll from Largo de Santo Antônio to the balcony at Bar Cruz do Pascoal to watch sunset over All Saints Bay, then Uber back from the main square.",
+      "replies": [
+        {
+          "author": "Lívia · Salvador (Local)",
+          "body_pt": "Se quiser esticar para música ao vivo depois, vale muito checar a programação da Casa da Mãe no Rio Vermelho ou o Velho Espanha nos Barris.",
+          "body_en": "If you want live music later, check Casa da Mãe in Rio Vermelho or Velho Espanha in Barris."
+        }
+      ]
+    },
+    {
+      "id": "seed-sp-aljaniah",
+      "city_slug": "sao-paulo",
+      "city_label": "São Paulo (SP)",
+      "category": "meetup_bar",
+      "author": "Claire · Montreal",
+      "posted_pt": "Tópico Aberto · Comunidade",
+      "posted_en": "Open Thread · Community",
+      "bar_id": "cur-sp-al-janiah",
+      "bar_name": "Al Janiah (Bixiga)",
+      "meetup_hint_pt": "Quinta-feira, 19h30",
+      "meetup_hint_en": "Thursday, 7:30 PM",
+      "title_pt": "Noite cultural no Bixiga: Al Janiah e depois samba na Vila Madalena?",
+      "title_en": "Cultural evening in Bixiga: Al Janiah then samba?",
+      "body_pt": "Viajando sozinha por São Paulo e procurando companhia para jantar comida árabe/palestina no Al Janiah e conversar sobre cultura e política latino-americana. Encontro sempre em grupo aberto no salão principal.",
+      "body_en": "Solo traveler in São Paulo looking for company for Palestinian food and live music at Al Janiah. Open group table right in the main hall.",
+      "replies": [
+        {
+          "author": "Rafa · São Paulo (Local)",
+          "body_pt": "Ótima escolha! Peça o falafel e o homus; para ir do Bixiga até o Ó do Borogodó em Pinheiros, melhor ir de Uber/99 direto de porta a porta.",
+          "body_en": "Great pick! Order the falafel and hummus; to go from Bixiga to Ó do Borogodó in Pinheiros, take Uber/99 door-to-door."
+        }
+      ]
+    },
+    {
+      "id": "seed-bh-mercado",
+      "city_slug": "belo-horizonte",
+      "city_label": "Belo Horizonte (MG)",
+      "category": "itinerary",
+      "author": "Pedro · Porto Alegre",
+      "posted_pt": "Tópico Aberto · Comunidade",
+      "posted_en": "Open Thread · Community",
+      "bar_id": "cur-bh-mercado-central",
+      "bar_name": "Mercado Central de BH",
+      "meetup_hint_pt": "Sábado, 10h30",
+      "meetup_hint_en": "Saturday, 10:30 AM",
+      "title_pt": "Roteiro gastronômico de sábado: Mercado Central → Santa Tereza",
+      "title_en": "Saturday food & boteco loop: Mercado Central → Santa Tereza",
+      "body_pt": "Alguém quer fazer o clássico mineiro? Começar às 10h30 com fígado com jiló e queijo Canastra no Mercado Central e à tarde subir para Santa Tereza (Bar do Orlando e Bolão).",
+      "body_en": "Anyone up for the classic Minas loop? Starting 10:30 AM with Canastra cheese and petiscos at Mercado Central, then heading to Santa Tereza in the afternoon (Bar do Orlando & Bolão).",
+      "replies": []
+    },
+    {
+      "id": "seed-bel-veropeso",
+      "city_slug": "belem",
+      "city_label": "Belém (PA)",
+      "category": "local_tip",
+      "author": "Raquel · Belém (Local)",
+      "posted_pt": "Dica Verificada · Local",
+      "posted_en": "Verified Local Tip",
+      "bar_id": "cur-bel-meu-garoto",
+      "bar_name": "Bar Meu Garoto (Campina)",
+      "meetup_hint_pt": "Manhã cedo + final de tarde",
+      "meetup_hint_en": "Early morning + late afternoon",
+      "title_pt": "Como combinar Ver-o-Peso, cachaça de jambu no Meu Garoto e carimbó no Apoena",
+      "title_en": "How to pair Ver-o-Peso, jambu cachaça at Meu Garoto & carimbó at Apoena",
+      "body_pt": "Para quem vem a Belém pela primeira vez: chegue ao Ver-o-Peso antes das 9h para provar açaí com peixe frito (sem açúcar!). No fim da tarde, passe no Meu Garoto para a cachaça de jambu que adormece a língua, e feche a noite com carimbó no Espaço Cultural Apoena.",
+      "body_en": "For first-timers in Belém: hit Ver-o-Peso before 9 AM for savory açaí with fried fish (no sugar!). Late afternoon, stop at Meu Garoto for tongue-tingling jambu cachaça, then finish with live carimbó at Espaço Cultural Apoena.",
+      "replies": []
+    },
+    {
+      "id": "seed-rec-olinda",
+      "city_slug": "recife-olinda",
+      "city_label": "Recife & Olinda (PE)",
+      "category": "itinerary",
+      "author": "Lucas · Utrecht",
+      "posted_pt": "Tópico Aberto · Comunidade",
+      "posted_en": "Open Thread · Community",
+      "bar_id": "cur-rec-bodega-veio-olinda",
+      "bar_name": "Bodega de Véio (Olinda)",
+      "meetup_hint_pt": "Domingo à tarde",
+      "meetup_hint_en": "Sunday afternoon",
+      "title_pt": "Subindo as ladeiras de Olinda no domingo + caldinho na Bodega de Véio",
+      "title_en": "Sunday walk in historic Olinda + Bodega de Véio",
+      "body_pt": "Vou passar o domingo explorando as ladeiras, ateliês e igrejas de Olinda e queria companhia para dividir uns caldinhos e cerveja gelada na Bodega de Véio à tarde.",
+      "body_en": "Spending Sunday exploring Olinda's hills and art studios and looking for company for cold beer and petiscos at Bodega de Véio in the afternoon.",
+      "replies": []
+    },
+    {
+      "id": "seed-geral-pix",
+      "city_slug": "geral",
+      "city_label": "Brasil Geral",
+      "category": "safety_ask",
+      "author": "Hannah · Berlin",
+      "posted_pt": "Dúvida Frequente · Comunidade",
+      "posted_en": "FAQ Thread · Community",
+      "bar_id": null,
+      "bar_name": null,
+      "meetup_hint_pt": null,
+      "meetup_hint_en": null,
+      "title_pt": "Estrangeiro consegue pagar em botecos sem PIX? Preciso levar muito dinheiro vivo?",
+      "title_en": "Can foreign travelers pay at street botecos without PIX? How much cash?",
+      "body_pt": "Estou indo para Rio, Salvador e Recife por 3 semanas. Vi que todo mundo usa PIX, mas não tenho CPF. Cartão Wise/Nomad funciona bem na maioria dos bares e vendedores de praia?",
+      "body_en": "Visiting Rio, Salvador and Recife for 3 weeks. I read everyone uses PIX, but I don't have a CPF. Do Wise/international contactless cards work at most bars and beach vendors?",
+      "replies": [
+        {
+          "author": "Equipe Editorial · Discover Brazil",
+          "body_pt": "Sim! Cartões contactless (Visa/Mastercard/Wise) passam até em barraquinhas de praia e ambulantes de cerveja. Leve apenas R$ 50–100 em notas trocadas para feiras pequenas ou entradas de samba de rua. Veja o guia completo em /toolkit.",
+          "body_en": "Yes! Contactless Visa/Mastercard/Wise works even with beach vendors and street stalls. Just carry R$ 50–100 in small bills for tiny markets or street samba cover. Full guide at /toolkit."
+        }
+      ]
+    },
+    {
+      "id": "seed-poa-ocidente",
+      "city_slug": "porto-alegre",
+      "city_label": "Porto Alegre (RS)",
+      "category": "meetup_bar",
+      "author": "Sofia · Montevidéu",
+      "posted_pt": "Tópico Aberto · Comunidade",
+      "posted_en": "Open Thread · Community",
+      "bar_id": "cur-poa-bar-ocidente",
+      "bar_name": "Bar Ocidente (Bom Fim)",
+      "meetup_hint_pt": "Quinta-feira, 21h",
+      "meetup_hint_en": "Thursday, 9 PM",
+      "title_pt": "Sarau e música ao vivo no Bar Ocidente (Bom Fim)",
+      "title_en": "Live music & cultural night at Bar Ocidente (Bom Fim)",
+      "body_pt": "Chegando do Uruguai para passar o fim de semana em Porto Alegre. Alguém do Bom Fim ou viajando pela cidade topa conhecer o histórico Bar Ocidente na quinta à noite?",
+      "body_en": "Coming up from Uruguay for the weekend in Porto Alegre. Any locals in Bom Fim or fellow travelers keen to visit the historic Bar Ocidente Thursday night?",
+      "replies": []
+    }
+  ]
+}
