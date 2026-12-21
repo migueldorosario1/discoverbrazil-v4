@@ -1,0 +1,283 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+import notebook from '../data/living_notebook.json';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Living Notebook · Caderno Vivo: Anedotas, Música & Praias | ${SITE_TITLE}`}
+			description="Field notes from real Brazil: urban anecdotes, live samba/choro/frevo/carimbó routes and authentic beaches beyond tourist clichés — in Portuguese and English."
+		/>
+		<style>
+			main {
+				width: min(1160px, calc(100% - 2em));
+				max-width: 1160px;
+			}
+			.nb-hero {
+				background: linear-gradient(135deg, #1b2822 0%, #0b5d3b 68%, #9a5b1a 100%);
+				color: #faf8f4;
+				border-radius: 16px;
+				padding: 1.9rem 2rem;
+				margin-bottom: 1.75rem;
+			}
+			.nb-kicker {
+				display: block;
+				font-size: 0.76rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.1em;
+				color: #f4c98e;
+				margin-bottom: 0.35rem;
+			}
+			.nb-hero h1 {
+				color: #ffffff;
+				margin: 0 0 0.5rem;
+			}
+			.nb-hero p {
+				color: rgba(250, 248, 244, 0.92);
+				margin: 0;
+				max-width: 820px;
+				font-size: 0.98rem;
+			}
+			.nb-toolbar {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				align-items: center;
+				gap: 0.75rem;
+				background: #ffffff;
+				border: 1px solid rgba(11, 93, 59, 0.16);
+				border-radius: 12px;
+				padding: 0.85rem 1rem;
+				margin-bottom: 1.5rem;
+			}
+			.nb-chips {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.45rem;
+			}
+			.nb-chip {
+				font-family: 'Outfit', system-ui, sans-serif;
+				font-size: 0.84rem;
+				font-weight: 700;
+				background: #f5f2eb;
+				color: #24303c;
+				border: 1px solid rgba(20, 25, 31, 0.12);
+				border-radius: 999px;
+				padding: 0.34rem 0.85rem;
+				cursor: pointer;
+			}
+			.nb-chip.is-active {
+				background: #0b5d3b;
+				color: #ffffff;
+				border-color: #0b5d3b;
+			}
+			.nb-search {
+				min-width: 240px;
+				flex: 1;
+				max-width: 340px;
+				padding: 0.48rem 0.78rem;
+				border-radius: 9px;
+				border: 1px solid #d5cfc4;
+				background: #faf8f4;
+				font-size: 0.92rem;
+			}
+			.nb-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+				gap: 1.25rem;
+			}
+			.nb-card {
+				background: #ffffff;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 14px;
+				padding: 1.35rem;
+				display: flex;
+				flex-direction: column;
+				gap: 0.65rem;
+				box-shadow: 0 6px 20px rgba(20, 25, 31, 0.04);
+			}
+			.nb-card[data-cat='anedotas'] { border-top: 4px solid #d9822b; }
+			.nb-card[data-cat='musica'] { border-top: 4px solid #0b5d3b; }
+			.nb-card[data-cat='praias'] { border-top: 4px solid #1e5b7a; }
+			.nb-meta {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 0.5rem;
+				font-size: 0.76rem;
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: 0.07em;
+			}
+			.nb-cat-badge {
+				color: #0b5d3b;
+				background: #e8f3ee;
+				padding: 0.18rem 0.6rem;
+				border-radius: 999px;
+			}
+			.nb-city {
+				color: #7c5124;
+			}
+			.nb-card h2 {
+				margin: 0;
+				font-size: 1.22rem;
+				line-height: 1.28;
+				color: #14191f;
+			}
+			.nb-sum {
+				margin: 0;
+				font-size: 0.92rem;
+				font-weight: 600;
+				color: #3a4654;
+				line-height: 1.5;
+			}
+			.nb-body {
+				margin: 0;
+				font-size: 0.91rem;
+				color: #2c3744;
+				line-height: 1.62;
+				border-top: 1px solid #f0ece4;
+				padding-top: 0.65rem;
+			}
+			.nb-foot {
+				margin-top: auto;
+				padding-top: 0.55rem;
+			}
+			.nb-link {
+				display: inline-flex;
+				align-items: center;
+				font-size: 0.86rem;
+				font-weight: 700;
+				color: #0b5d3b;
+				text-decoration: none;
+			}
+			.nb-link:hover {
+				text-decoration: underline;
+			}
+			@media (max-width: 720px) {
+				.nb-grid {
+					grid-template-columns: 1fr;
+				}
+				.nb-hero {
+					padding: 1.3rem 1.15rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="nb-hero">
+				<span
+					class="nb-kicker"
+					data-en="Field Notes · Urban Culture, Live Music & Real Beaches"
+					data-pt="Caderno de Campo · Anedotas, Música Viva e Praias Reais"
+				>
+					Field Notes · Urban Culture, Live Music & Real Beaches
+				</span>
+				<h1
+					data-en="The Living Notebook of Real Brazil"
+					data-pt="Caderno Vivo do Brasil de Verdade"
+				>
+					The Living Notebook of Real Brazil
+				</h1>
+				<p
+					data-en="Local anecdotes, neighborhood history, acoustic samba & carimbó routes and honest beach guides — the stories behind the map."
+					data-pt="Anedotas locais, histórias das cidades, rotas de música ao vivo (samba, choro, frevo, carimbó) e praias reais fora do clichê — as histórias vivas por trás do mapa."
+				>
+					Local anecdotes, neighborhood history, acoustic samba & carimbó routes and honest beach guides — the stories behind the map.
+				</p>
+			</section>
+
+			<section class="nb-toolbar" aria-label="Notebook filters">
+				<div class="nb-chips">
+					{notebook.categories.map((c) => (
+						<button
+							type="button"
+							class={`nb-chip ${c.id === 'all' ? 'is-active' : ''}`}
+							data-nb-cat={c.id}
+							data-en={c.en}
+							data-pt={c.pt}
+						>
+							{c.en}
+						</button>
+					))}
+				</div>
+				<input
+					id="nb-search"
+					class="nb-search"
+					type="search"
+					placeholder="Buscar história ou cidade / Search story or city..."
+				/>
+			</section>
+
+			<section class="nb-grid" id="nb-grid">
+				{notebook.entries.map((entry) => {
+					const catObj = notebook.categories.find((c) => c.id === entry.category);
+					return (
+						<article
+							class="nb-card"
+							data-cat={entry.category}
+							data-search={`${entry.city} ${entry.state} ${entry.title_pt} ${entry.title_en} ${entry.body_pt} ${entry.body_en}`.toLowerCase()}
+						>
+							<div class="nb-meta">
+								<span class="nb-cat-badge" data-en={catObj?.en || entry.category} data-pt={catObj?.pt || entry.category}>
+									{catObj?.en || entry.category}
+								</span>
+								<span class="nb-city">{entry.city} · {entry.state}</span>
+							</div>
+							<h2 data-en={entry.title_en} data-pt={entry.title_pt}>{entry.title_en}</h2>
+							<p class="nb-sum" data-en={entry.summary_en} data-pt={entry.summary_pt}>{entry.summary_en}</p>
+							<p class="nb-body" data-en={entry.body_en} data-pt={entry.body_pt}>{entry.body_en}</p>
+							<div class="nb-foot">
+								<a
+									class="nb-link"
+									href={entry.barLink}
+									data-en="Explore on the Map & Bars Guide →"
+									data-pt="Explorar no Mapa e Guia de Bares →"
+								>
+									Explore on the Map & Bars Guide →
+								</a>
+							</div>
+						</article>
+					);
+				})}
+			</section>
+		</main>
+		<Footer />
+
+		<script is:inline>
+			(function () {
+				var activeCat = 'all';
+				var inp = document.getElementById('nb-search');
+				var cards = document.querySelectorAll('.nb-card');
+				var chips = document.querySelectorAll('[data-nb-cat]');
+
+				function apply() {
+					var q = inp ? inp.value.trim().toLowerCase() : '';
+					cards.forEach(function (card) {
+						var matchCat = activeCat === 'all' || card.getAttribute('data-cat') === activeCat;
+						var hay = card.getAttribute('data-search') || '';
+						var matchQ = !q || hay.indexOf(q) !== -1;
+						card.style.display = matchCat && matchQ ? '' : 'none';
+					});
+				}
+
+				chips.forEach(function (btn) {
+					btn.addEventListener('click', function () {
+						activeCat = btn.getAttribute('data-nb-cat') || 'all';
+						chips.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+						apply();
+					});
+				});
+				if (inp) inp.addEventListener('input', apply);
+			})();
+		</script>
+	</body>
+</html>

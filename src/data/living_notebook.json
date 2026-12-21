@@ -1,0 +1,142 @@
+{
+  "schema_version": "v1",
+  "updated": "2026-12-21",
+  "categories": [
+    { "id": "all", "pt": "Todo o Caderno", "en": "All Entries" },
+    { "id": "anedotas", "pt": "Anedotas & Alma Urbana", "en": "Urban Anecdotes" },
+    { "id": "musica", "pt": "Rotas de Música ao Vivo", "en": "Live Music Routes" },
+    { "id": "praias", "pt": "Praias Reais", "en": "Real Beaches" }
+  ],
+  "entries": [
+    {
+      "id": "bip-bip-estalar-dedos",
+      "category": "anedotas",
+      "city": "Rio de Janeiro",
+      "state": "RJ",
+      "barLink": "/bars/cur-rio-bip-bip",
+      "title_pt": "Por que no Bip Bip de Copacabana ninguém bate palmas — só estala os dedos",
+      "title_en": "Why nobody claps at Copacabana's Bip Bip — only finger snaps",
+      "summary_pt": "Num botequim de 20 metros quadrados rodeado de prédios residenciais, Alfredinho criou o código mais gentil da boemia carioca: som acústico, cerveja no autosserviço e aplauso silencioso.",
+      "summary_en": "Inside a 20-square-meter boteco surrounded by apartment blocks, Alfredinho invented Rio's gentlest nightlife rule: acoustic samba, honor-system beer and silent finger-snap applause.",
+      "body_pt": "Quem chega pela primeira vez ao Bip Bip, na Rua Almirante Gonçalves, estranha: o músico termina um choro de Pixinguinha de arrepiar e a plateia inteira levanta as mãos estalando os dedos em vez de bater palmas. A regra nasceu da diplomacia de bairro: sem microfone e sem palmas estrondosas, a roda atravessa a noite há décadas em paz com os moradores dos andares de cima. A cerveja também segue o pacto de confiança — você mesmo abre o freezer, pega a garrafa e anota na saída. É uma lição de civilidade carioca em estado puro.",
+      "body_en": "First-timers at Bip Bip in Copacabana are always startled: the band finishes a spine-tingling Pixinguinha choro and the entire crowd raises its hands snapping fingers instead of clapping. The rule was born of pure neighborhood diplomacy — with no microphones and no loud applause, the music has thrived peacefully beneath residential apartments for decades. Even the beer runs on trust: grab your own bottle from the fridge and settle up on your way out."
+    },
+    {
+      "id": "belem-acai-com-peixe-frito",
+      "category": "anedotas",
+      "city": "Belém",
+      "state": "PA",
+      "barLink": "/bars/cur-bel-ver-o-peso",
+      "title_pt": "O choque cultural do açaí de Belém: peixe frito, farinha d'água e zero açúcar",
+      "title_en": "Belém's açaí culture shock: crispy fried fish, cassava flour and zero sugar",
+      "summary_pt": "Esqueça a tigela doce com granola e leite condensado do Sudeste. Às margens da Baía do Guajará, o açaí é caldo roxo denso, quente ou em temperatura ambiente, servido como acompanhamento de peixe crocante.",
+      "summary_en": "Forget sweet smoothie bowls with granola. Along Guajará Bay, real Amazonian açaí is a thick, earthy purple savory staple served beside crispy fried river fish.",
+      "body_pt": "No Ver-o-Peso, pedir 'açaí com leite condensado' arranca um sorriso bem-humorado de qualquer paraense. Em Belém, o fruto fresco batido na hora tem gosto terroso, quase mineral, e entra na mesa do almoço lado a lado com filhote ou dourada frita, camarão seco e farinha de baguda crocante. Quem experimenta sem preconceito descobre em cinco minutos por que a cozinha do Pará é uma das mais originais das Américas — e ainda arremata o passeio com uma dose de cachaça de jambu que deixa a língua formigando.",
+      "body_en": "At Ver-o-Peso market, asking for sweet condensed milk on açaí earns a playful laugh from any Belém local. Freshly pulped Amazonian açaí is rich, earthy and unsweetened, poured straight over toasted cassava flour beside sizzling fried river fish and dried shrimp. Try it with an open mind and you'll immediately understand why Pará holds one of the Americas' most original culinary traditions — especially followed by a tingling shot of jambu cachaça."
+    },
+    {
+      "id": "bh-matematica-do-trem-e-figado",
+      "category": "anedotas",
+      "city": "Belo Horizonte",
+      "state": "MG",
+      "barLink": "/bars/cur-bh-mercado-central",
+      "title_pt": "A matemática mineira do 'trem', do 'arreda' e do fígado com jiló às 10 da manhã",
+      "title_en": "The Minas Gerais philosophy of 'trem' and liver-with-jiló at 10 AM",
+      "summary_pt": "Em Belo Horizonte, o dia útil de sábado começa no Mercado Central: queijo Canastra na sacola, cerveja no balcão do Bar da Lora e conversa boa com gente que parece te conhecer há vinte anos.",
+      "summary_en": "In Belo Horizonte, Saturday starts at 10 AM inside Mercado Central: Canastra cheese in your bag, an icy beer at Bar da Lora and warm conversation with strangers who feel like old friends.",
+      "body_pt": "Nenhum guia internacional explica direito por que um viajante deveria comer fígado acebolado com jiló num sábado às dez da manhã. Mas basta encostar no balcão dentro do Mercado Central de BH para a mágica acontecer: o amargor leve do jiló corta a gordura, a cebola caramelizada abraça o pão francês e a cerveja trincando transforma estranhos em compadres. Em Minas, 'trem' serve para o prato, para a música e para o afeto — e 'arreda aí' é sempre um convite para mais uma cadeira na mesa.",
+      "body_en": "No conventional guidebook can explain why you should eat sautéed beef liver with bitter jiló at 10 AM on a Saturday. Yet lean on a counter inside BH's Mercado Central and the alchemy makes instant sense: crisp bitterness, sweet onions, crusty bread and an ice-cold beer turn strangers into old friends. In Minas, 'trem' names everything good, and 'arreda' always means pulling up one more chair."
+    },
+    {
+      "id": "floripa-bilhetinhos-bar-do-arante",
+      "category": "anedotas",
+      "city": "Florianópolis",
+      "state": "SC",
+      "barLink": "/bars/cur-fln-bar-do-arante",
+      "title_pt": "68 anos de bilhetinhos nas paredes: a cápsula do tempo de Pântano do Sul",
+      "title_en": "68 years of handwritten notes on the walls: Pântano do Sul's time capsule",
+      "summary_pt": "No extremo sul da Ilha de Santa Catarina, longe dos beach clubs caros, o Bar do Arante guarda milhares de recados colados no teto por pescadores, poetas e viajantes desde 1958.",
+      "summary_en": "At the quiet southern tip of Santa Catarina Island, far from pricey beach clubs, Bar do Arante holds thousands of ceiling notes left by fishermen, poets and travelers since 1958.",
+      "body_pt": "A história começou quando viajantes deixavam bilhetes pregados na parede para avisar amigos que haviam seguido para a praia ou voltado para o centro. Hoje o salão inteiro do Bar do Arante é uma biblioteca afetiva escrita em guardanapos, cartões e folhas de caderno em dezenas de idiomas. Peça tainha grelhada na temporada (maio a julho) ou anchova com pirão de peixe, olhe para o teto e deixe o seu próprio recado.",
+      "body_en": "It began when travelers pinned notes on the wall telling friends which beach they had walked to. Today Bar do Arante's entire dining room is a living scrapbook written on napkins and slips of paper in dozens of languages. Order grilled mullet (tainha in winter) or fresh catch with fish pirão, look up at the ceiling and pin your own note to history."
+    },
+    {
+      "id": "rota-acustica-rio-samba-choro",
+      "category": "musica",
+      "city": "Rio de Janeiro",
+      "state": "RJ",
+      "barLink": "/bars/cur-rio-renascenca-clube",
+      "title_pt": "Rota acústica do Rio: segunda no Renascença, terça no Bip Bip e fim de semana na Lapa",
+      "title_en": "Rio's acoustic music circuit: Monday at Renascença, Tuesday at Bip Bip, weekend in Lapa",
+      "summary_pt": "O roteiro musical que foge de casa de show cara para turista: segunda à tarde no Samba do Trabalhador (Andaraí), terça de choro em Copacabana e sexta nas rodas da Rua do Ouvidor e Lapa.",
+      "summary_en": "Skip overpriced tourist shows: Monday afternoon at Samba do Trabalhador in Andaraí, Tuesday choro in Copacabana and Friday sidewalk circles on Rua do Ouvidor and Lapa.",
+      "body_pt": "No Rio de Janeiro, a melhor música do planeta acontece em volta de uma mesa, não num palco distante. Comece a semana na segunda-feira às 16h30 no Clube Renascença (Andaraí), onde Moacyr Luz comanda o Samba do Trabalhador sob as árvores do pátio. Na terça à noite, desça para o choro acústico do Bip Bip. No sábado, suba Santa Teresa até o Bar do Mineiro ou Armazém São Thiago antes de cair na Lapa e fechar a madrugada no Nova Capela.",
+      "body_en": "In Rio, the world's finest live music happens around a wooden table, not behind velvet ropes. Start Monday at 4:30 PM at Renascença Clube in Andaraí for Moacyr Luz's legendary Samba do Trabalhador. Tuesday night belongs to acoustic choro at Bip Bip. By the weekend, pair Santa Teresa's classic botecos with Lapa's street circles and a late supper at Nova Capela."
+    },
+    {
+      "id": "rota-musical-salvador-carmo-rv",
+      "category": "musica",
+      "city": "Salvador",
+      "state": "BA",
+      "barLink": "/bars/cur-ssa-casa-da-mae",
+      "title_pt": "O mapa sonoro de Salvador: percussão no Pelourinho, varanda no Carmo e MPB no Rio Vermelho",
+      "title_en": "Salvador's living soundscape: Pelourinho drums, Carmo balconies and Rio Vermelho stages",
+      "summary_pt": "Da batida que ecoa nas pedras do Centro Histórico aos shows intimistas na Casa da Mãe e rodas de samba nos Barris, cada noite soteropolitana tem seu próprio compasso.",
+      "summary_en": "From percussion echoing across Historic Center cobblestones to intimate concerts at Casa da Mãe and sidewalk samba in Barris, every night in Salvador has its own groove.",
+      "body_pt": "Salvador não separa música de vida cotidiana. Comece o fim de tarde na varanda do Bar Cruz do Pascoal, no Santo Antônio Além do Carmo, vendo o sol mergulhar na Baía de Todos-os-Santos. Depois escolha o rumo da noite: terça tem ensaio de percussão nas praças do Pelourinho; quinta e sexta pedem o samba democrático do Velho Espanha nos Barris ou um show intimista na Casa da Mãe, no Rio Vermelho — sempre com parada no acarajé do Largo de Santana.",
+      "body_en": "Salvador never separates music from daily street life. Start at sunset on Bar Cruz do Pascoal's bayfront balcony in Santo Antônio Além do Carmo. Then follow the night's pulse: Tuesday percussion rehearsals in Pelourinho squares, Thursday–Friday samba at Velho Espanha in Barris, or an unforgettable intimate set at Casa da Mãe in Rio Vermelho — topped off with hot street acarajé at Largo de Santana."
+    },
+    {
+      "id": "rota-frevo-olinda-carimbo-belem",
+      "category": "musica",
+      "city": "Recife, Olinda & Belém",
+      "state": "PE / PA",
+      "barLink": "/bars/cur-rec-bodega-veio-olinda",
+      "title_pt": "Do frevo de rua em Olinda ao carimbó e à guitarrada de Belém",
+      "title_en": "From Olinda street frevo to Belém's carimbó and guitarrada",
+      "summary_pt": "Dois extremos musicais do Norte e Nordeste onde a música popular não virou peça de museu — ela explode viva nas ladeiras, nos mercados e nos espaços culturais independentes.",
+      "summary_en": "Two vibrant poles of Northern and Northeastern Brazil where folk music isn't locked in a museum — it erupts live in cobblestone alleys, markets and indie cultural houses.",
+      "body_pt": "Em Olinda, domingo à tarde na Rua do Amparo (na porta da Bodega de Véio) costuma virar cortejo espontâneo de frevo e maracatu sem aviso prévio. Já no Recife, a Rua Mamede Simões e o Bar Central mantêm acesa a cena independente pernambucana. Subindo para a foz do Amazonas, Belém responde com o tambor curimbó e os solos elétricos da guitarrada no Espaço Cultural Apoena e sob as mangueiras da Praça da República. Viajar pelo Brasil com os ouvidos abertos muda completamente o roteiro.",
+      "body_en": "In Olinda, a quiet Sunday afternoon outside Bodega de Véio on Rua do Amparo routinely turns into an impromptu brass frevo procession. Downtown Recife keeps the indie flame glowing along Rua Mamede Simões at Bar Central. Up north at the mouth of the Amazon, Belém answers with hypnotic carimbó drums and electric guitarrada riffs at Espaço Cultural Apoena and under Praça da República's mango trees."
+    },
+    {
+      "id": "praia-alter-do-chao-tapajos",
+      "category": "praias",
+      "city": "Alter do Chão",
+      "state": "PA",
+      "barLink": "/map",
+      "title_pt": "Alter do Chão: o Caribe de água doce que nasce e some todo ano no Rio Tapajós",
+      "title_en": "Alter do Chão: the freshwater Caribbean that appears and vanishes every year on the Tapajós",
+      "summary_pt": "Entre agosto e dezembro, quando o rio baixa, bancos de areia branquíssima emergem no meio da Amazônia cercados por água morna e verde-esmeralda.",
+      "summary_en": "Between August and December, as river levels drop, snow-white sandbars emerge in the heart of the Amazon surrounded by warm emerald freshwater.",
+      "body_pt": "A 35 km de Santarém, no oeste do Pará, Alter do Chão quebra qualquer estereótipo sobre a Amazônia. Na estação seca (agosto a janeiro), a Ilha do Amor e a Ponta do Cururu revelam praias fluviais de areia fina sem sal e sem ondas, perfeitas para nadar ao entardecer enquanto pescadores assam tucunaré na brasa na piracaia. Na cheia (março a junho), o cenário vira outro espetáculo: você rema de canoa por dentro da floresta encantada submersa.",
+      "body_en": "Just 35 km from Santarém in western Pará, Alter do Chão shatters every stereotype about the Amazon. During the dry season (August–January), Ilha do Amor and Ponta do Cururu reveal powdery white freshwater beaches with calm emerald water and sunset fish roasts (piracaia). In the high-water season (March–June), paddle a wooden canoe straight through the flooded rainforest canopy."
+    },
+    {
+      "id": "praia-porto-da-barra-salvador",
+      "category": "praias",
+      "city": "Salvador",
+      "state": "BA",
+      "barLink": "/safety#salvador",
+      "title_pt": "Porto da Barra ao pôr do sol: a enseada mais democrática de Salvador",
+      "title_en": "Porto da Barra at sunset: Salvador's most democratic cove",
+      "summary_pt": "Uma das raras praias urbanas do litoral brasileiro voltadas para o oeste — mar calmo de piscina, moradores de toda a cidade, queijo coalho na brasa e aplauso coletivo quando o sol toca a baía.",
+      "summary_en": "One of Brazil's rare west-facing urban beaches — calm turquoise cove water, locals from every corner of town, grilled cheese skewers and collective applause as the sun hits the bay.",
+      "body_pt": "Esqueça praias isoladas de resort fechado: o Porto da Barra é Salvador inteira misturada em 600 metros de areia entre dois fortes coloniais. Vá de manhã cedo (antes das 9h) se quiser nadar na água cristalina em silêncio, ou chegue às 16h30 para mergulhar no dourado do fim de tarde e acompanhar o pôr do sol sobre a Baía de Todos-os-Santos. Depois, suba de Uber para o Rio Vermelho ou Santo Antônio Além do Carmo.",
+      "body_en": "Skip gated resort sands: Porto da Barra gathers all of Salvador across 600 meters of golden shoreline framed by two colonial forts. Arrive early (before 9 AM) for a tranquil swim in glassy water, or show up around 4:30 PM to watch the sun melt into All Saints Bay alongside the entire neighborhood before heading out to Rio Vermelho or Carmo."
+    },
+    {
+      "id": "praia-sul-da-ilha-floripa",
+      "category": "praias",
+      "city": "Florianópolis",
+      "state": "SC",
+      "barLink": "/bars/cur-fln-bar-do-arante",
+      "title_pt": "O Sul da Ilha em Floripa: Lagoinha do Leste, Pântano do Sul e ostras frescas sem pose VIP",
+      "title_en": "Southern Florianópolis: Lagoinha do Leste trail, Pântano do Sul and fresh oysters with zero VIP hype",
+      "summary_pt": "Longe dos estacionamentos caros e da música eletrônica do Norte da Ilha, o Sul preserva vilas de pescadores açorianos, trilhas de Mata Atlântica e a melhor ostra do país em Ribeirão da Ilha.",
+      "summary_en": "Far from the pricey clubs of the North, southern Florianópolis preserves Azorean fishing villages, wild Atlantic Forest trails and Brazil's finest fresh oysters in Ribeirão da Ilha.",
+      "body_pt": "Quem conhece só Jurerê Internacional vai embora sem ter visto a alma verdadeira de Florianópolis. Reserve um dia inteiro para o Sul da Ilha: faça a trilha do Matadeiro até a selvagem Lagoinha do Leste (leve água, protetor e saia cedo), almoce peixe fresco no lendário Bar do Arante em Pântano do Sul e termine o entardecer nos trapiches de Ribeirão da Ilha provando ostras colhidas minutos antes na fazenda marinha em frente.",
+      "body_en": "Travelers who only visit Jurerê leave without seeing Florianópolis's real soul. Dedicate a full day to the South of the island: hike from Matadeiro to wild, roadless Lagoinha do Leste (pack water and start early), feast on local fish at Bar do Arante in Pântano do Sul, and finish at dusk on Ribeirão da Ilha's piers tasting oysters harvested minutes earlier from the bay."
+    }
+  ]
+}

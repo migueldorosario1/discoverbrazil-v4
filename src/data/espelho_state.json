@@ -1,0 +1,104 @@
+{
+  "schema_version": "v1",
+  "last_run_utc": "2026-12-21T11:28:43Z",
+  "seen_ids": {
+    "328776": {
+      "status": "published",
+      "reason": "cultura_turismo_brasil",
+      "slug": "20261221-padilha-vai-filmar-a-origem-do-urubu-no-primeiro-filme-do-flamen",
+      "title": "Padilha vai filmar a origem do urubu no primeiro filme do Flamengo",
+      "date": "2026-12-21",
+      "source_url": "https://www.ocafezinho.com/2026-12-21/padilha-vai-filmar-a-origem-do-urubu-no-primeiro-filme-do-flamengo/"
+    },
+    "328391": {
+      "status": "rejected",
+      "reason": "entretenimento_estrangeiro_sem_turismo_br",
+      "title": "Silo é a 4ª série mais popular do guia JustWatch no Brasil em 2026",
+      "date": "2026-12-21"
+    },
+    "328812": {
+      "status": "published",
+      "reason": "cultura_turismo_brasil",
+      "slug": "20261220-produtora-oficializa-cancelamento-do-show-de-shakira-em-balneari",
+      "title": "Produtora oficializa cancelamento do show de Shakira em Balneário Camboriú",
+      "date": "2026-12-20",
+      "source_url": "https://www.ocafezinho.com/2026-12-20/produtora-oficializa-cancelamento-do-show-de-shakira-em-balneario-camboriu/"
+    },
+    "327960": {
+      "status": "published",
+      "reason": "cultura_turismo_brasil",
+      "slug": "20261219-documentario-com-a-voz-de-raoni-tera-producao-de-dicaprio-e-joli",
+      "title": "Documentário com a voz de Raoni terá produção de DiCaprio e Jolie",
+      "date": "2026-12-19",
+      "source_url": "https://www.ocafezinho.com/2026-12-19/documentario-com-a-voz-de-raoni-tera-producao-de-dicaprio-e-jolie/"
+    },
+    "327546": {
+      "status": "rejected",
+      "reason": "politica_partidaria_no_titulo",
+      "title": "PL do streaming espera a caneta de Lula",
+      "date": "2026-12-19"
+    },
+    "328024": {
+      "status": "rejected",
+      "reason": "duplicata_assunto_no_lote",
+      "title": "Show de Shakira no Réveillon de Balneário Camboriú é cancelado após acusação de calote",
+      "date": "2026-12-18"
+    },
+    "327654": {
+      "status": "published",
+      "reason": "cultura_turismo_brasil",
+      "slug": "20261218-carnaval-de-bh-tera-patrocinio-privado-apos-corte-estadual-de-ve",
+      "title": "Carnaval de BH terá patrocínio privado após corte estadual de verba",
+      "date": "2026-12-18",
+      "source_url": "https://www.ocafezinho.com/2026-12-18/carnaval-de-bh-tera-patrocinio-privado-apos-corte-estadual-de-verba/"
+    },
+    "327063": {
+      "status": "rejected",
+      "reason": "entretenimento_estrangeiro_sem_turismo_br",
+      "title": "Doutor Destino bate o recorde de estreia no Brasil com R$ 40,92 milhões",
+      "date": "2026-12-18"
+    },
+    "327029": {
+      "status": "rejected",
+      "reason": "entretenimento_estrangeiro_sem_turismo_br",
+      "title": "Duna e Vingadores podem faturar US$ 1,07 bilhão no mundo na estreia dupla",
+      "date": "2026-12-17"
+    },
+    "323021": {
+      "status": "rejected",
+      "reason": "politica_partidaria_no_titulo",
+      "title": "Rendeiras da Paraíba fazem faixa de renda renascença para presentear Lula na posse",
+      "date": "2026-12-13"
+    },
+    "322967": {
+      "status": "rejected",
+      "reason": "politica_partidaria_no_titulo",
+      "title": "Blocos de BH dizem que corte de Cleitinho pode inviabilizar desfiles",
+      "date": "2026-12-13"
+    },
+    "326979": {
+      "status": "published",
+      "reason": "cultura_brasil_resumo",
+      "slug": "20261217-das-amarras-coloniais-um-grito-de-liberdade",
+      "title": "Das amarras coloniais: um grito de liberdade",
+      "date": "2026-12-17",
+      "source_url": "https://www.ocafezinho.com/2026-12-17/das-amarras-coloniais-um-grito-de-liberdade/"
+    },
+    "323877": {
+      "status": "published",
+      "reason": "cultura_turismo_brasil",
+      "slug": "20261215-trailer-de-marta-mostra-a-luta-da-rainha-dentro-e-fora-de-campo",
+      "title": "Trailer de Marta mostra a luta da rainha dentro e fora de campo",
+      "date": "2026-12-15",
+      "source_url": "https://www.ocafezinho.com/2026-12-15/trailer-de-marta-mostra-a-luta-da-rainha-dentro-e-fora-de-campo/"
+    }
+  },
+  "published_ids": [
+    328776,
+    328812,
+    327960,
+    327654,
+    326979,
+    323877
+  ]
+}
