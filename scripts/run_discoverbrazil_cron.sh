@@ -91,10 +91,10 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
   exit 0
 fi
 
-# 6. Demand gate de build/deploy: só compila e publica se houver diff real de conteúdo/dados
-CHANGED="$(git status --porcelain src/content/blog/ src/data/ public/)"
+# 6. Demand gate de build/deploy: só compila e publica se houver conteúdo/dado real alterado (não apenas timestamp)
+CHANGED="$(git status --porcelain src/content/blog/ src/data/curated_bars.json public/hero/ public/data/osm_bars_brazil.json)"
 if [[ -z "$CHANGED" ]]; then
-  log "DEMAND GATE: nenhuma novidade para publicar. Encerrando com custo zero."
+  log "DEMAND GATE: nenhuma novidade de conteúdo/dados para publicar. Encerrando com custo zero."
   exit 0
 fi
 

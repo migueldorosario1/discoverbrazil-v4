@@ -260,7 +260,7 @@ def main():
         created.append(wp_id)
         print(f"[PUBLICADO] #{wp_id} -> {slug}.md ({hero_local})")
 
-    if not args.dry_run:
+    if not args.dry_run and (created or skipped):
         state["last_run_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         os.makedirs(os.path.dirname(state_path), exist_ok=True)
         with open(state_path, "w", encoding="utf-8") as f:
