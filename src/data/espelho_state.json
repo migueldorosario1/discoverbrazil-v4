@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "last_run_utc": "2026-12-22T10:25:59Z",
+  "last_run_utc": "2026-12-23T10:25:56Z",
   "seen_ids": {
     "328776": {
       "status": "published",
@@ -127,6 +127,32 @@
       "reason": "entretenimento_estrangeiro_sem_turismo_br",
       "title": "Fúria, com Emmy Rossum, é a 5ª série mais popular do guia JustWatch no Brasil em 2026",
       "date": "2026-12-21"
+    },
+    "330266": {
+      "status": "rejected",
+      "reason": "entretenimento_estrangeiro_sem_turismo_br",
+      "title": "Diretor de Duna 3 dispensa IA em novo filme",
+      "date": "2026-12-22"
+    },
+    "330696": {
+      "status": "rejected",
+      "reason": "fora_do_recorte_tematico_brasil",
+      "title": "Marisa Monte acusa relator do marco da IA de ceder ao lobby privado",
+      "date": "2026-12-22"
+    },
+    "329588": {
+      "status": "rejected",
+      "reason": "politica_partidaria_no_titulo",
+      "title": "Sem cachê, Roger Waters leva defesa da Palestina à posse de Lula",
+      "date": "2026-12-22"
+    },
+    "331336": {
+      "status": "published",
+      "reason": "cultura_brasil_resumo",
+      "slug": "20261223-procon-sc-diz-que-5-504-consumidores-compraram-ingressos-de-shak",
+      "title": "Procon-SC diz que 5.504 consumidores compraram ingressos de Shakira",
+      "date": "2026-12-23",
+      "source_url": "https://www.ocafezinho.com/2026-12-23/procon-sc-diz-que-5-504-consumidores-compraram-ingressos-de-shakira/"
     }
   },
   "published_ids": [
@@ -138,6 +164,7 @@
     323877,
     323498,
     322994,
-    329036
+    329036,
+    331336
   ]
 }
