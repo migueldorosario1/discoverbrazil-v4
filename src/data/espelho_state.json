@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "last_run_utc": "2026-12-23T10:25:56Z",
+  "last_run_utc": "2026-12-23T22:25:58Z",
   "seen_ids": {
     "328776": {
       "status": "published",
@@ -153,6 +153,20 @@
       "title": "Procon-SC diz que 5.504 consumidores compraram ingressos de Shakira",
       "date": "2026-12-23",
       "source_url": "https://www.ocafezinho.com/2026-12-23/procon-sc-diz-que-5-504-consumidores-compraram-ingressos-de-shakira/"
+    },
+    "331565": {
+      "status": "published",
+      "reason": "cultura_brasil_resumo",
+      "slug": "20261223-sergio-dias-dos-mutantes-se-aposenta-dos-palcos-apos-doenca-neur",
+      "title": "Sérgio Dias, dos Mutantes, se aposenta dos palcos após doença neurológica",
+      "date": "2026-12-23",
+      "source_url": "https://www.ocafezinho.com/2026-12-23/sergio-dias-dos-mutantes-se-aposenta-dos-palcos-apos-doenca-neurologica/"
+    },
+    "331699": {
+      "status": "rejected",
+      "reason": "politica_partidaria_no_titulo",
+      "title": "Morre aos 96 anos Clint Eastwood, que filmou a guerra dos dois lados",
+      "date": "2026-12-23"
     }
   },
   "published_ids": [
@@ -165,6 +179,7 @@
     323498,
     322994,
     329036,
-    331336
+    331336,
+    331565
   ]
 }
