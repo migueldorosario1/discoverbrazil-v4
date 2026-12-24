@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "last_run_utc": "2026-12-23T22:25:58Z",
+  "last_run_utc": "2026-12-24T10:25:59Z",
   "seen_ids": {
     "328776": {
       "status": "published",
@@ -167,6 +167,20 @@
       "reason": "politica_partidaria_no_titulo",
       "title": "Morre aos 96 anos Clint Eastwood, que filmou a guerra dos dois lados",
       "date": "2026-12-23"
+    },
+    "330992": {
+      "status": "published",
+      "reason": "cultura_turismo_brasil",
+      "slug": "20261224-feito-pipa-estreia-na-netflix-em-4-de-janeiro-depois-de-24-premi",
+      "title": "Feito Pipa estreia na Netflix em 4 de janeiro depois de 24 prêmios",
+      "date": "2026-12-24",
+      "source_url": "https://www.ocafezinho.com/2026-12-24/feito-pipa-estreia-na-netflix-em-4-de-janeiro-depois-de-24-premios/"
+    },
+    "331670": {
+      "status": "rejected",
+      "reason": "entretenimento_estrangeiro_sem_turismo_br",
+      "title": "Vingadores: Doutor Destino tem a maior estreia da história no Brasil",
+      "date": "2026-12-24"
     }
   },
   "published_ids": [
@@ -180,6 +194,7 @@
     322994,
     329036,
     331336,
-    331565
+    331565,
+    330992
   ]
 }
