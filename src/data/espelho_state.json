@@ -1,6 +1,6 @@
 {
   "schema_version": "v1",
-  "last_run_utc": "2026-12-24T10:25:59Z",
+  "last_run_utc": "2026-12-25T22:26:00Z",
   "seen_ids": {
     "328776": {
       "status": "published",
@@ -181,6 +181,46 @@
       "reason": "entretenimento_estrangeiro_sem_turismo_br",
       "title": "Vingadores: Doutor Destino tem a maior estreia da história no Brasil",
       "date": "2026-12-24"
+    },
+    "332147": {
+      "status": "rejected",
+      "reason": "fora_do_recorte_tematico_brasil",
+      "title": "Netflix estreia em janeiro drama sobre a origem do império de Murdoch",
+      "date": "2026-12-24"
+    },
+    "333400": {
+      "status": "published",
+      "reason": "cultura_turismo_brasil",
+      "slug": "20261225-baile-do-menino-deus-faz-a-ultima-apresentacao-de-natal-no-marco",
+      "title": "Baile do Menino Deus faz a última apresentação de Natal no Marco Zero do Recife nesta sexta",
+      "date": "2026-12-25",
+      "source_url": "https://www.ocafezinho.com/2026-12-25/baile-do-menino-deus-faz-a-ultima-apresentacao-de-natal-no-marco-zero-do-recife-nesta-sexta/"
+    },
+    "333531": {
+      "status": "published",
+      "reason": "cultura_turismo_brasil",
+      "slug": "20261225-turne-de-shakira-no-brasil-encolhe-a-metade-e-fica-so-no-nordest",
+      "title": "Turnê de Shakira no Brasil encolhe à metade e fica só no Nordeste",
+      "date": "2026-12-25",
+      "source_url": "https://www.ocafezinho.com/2026-12-25/turne-de-shakira-no-brasil-encolhe-a-metade-e-fica-so-no-nordeste/"
+    },
+    "333431": {
+      "status": "rejected",
+      "reason": "fora_do_recorte_tematico_brasil",
+      "title": "Breno Altman indica 15 romances essenciais para a esquerda",
+      "date": "2026-12-25"
+    },
+    "332684": {
+      "status": "rejected",
+      "reason": "politica_partidaria_no_titulo",
+      "title": "Lula amplia cota de filme brasileiro quando um título domina salas",
+      "date": "2026-12-25"
+    },
+    "332942": {
+      "status": "rejected",
+      "reason": "fora_do_recorte_tematico_brasil",
+      "title": "Série sobre assassinato de menina no Natal lidera ranking de séries em inglês da Netflix",
+      "date": "2026-12-25"
     }
   },
   "published_ids": [
@@ -195,6 +235,8 @@
     329036,
     331336,
     331565,
-    330992
+    330992,
+    333400,
+    333531
   ]
 }
