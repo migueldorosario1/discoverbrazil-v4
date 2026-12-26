@@ -223,12 +223,9 @@
       "date": "2026-12-25"
     },
     "333774": {
-      "status": "published",
-      "reason": "cultura_brasil_resumo",
-      "slug": "20261226-preservacao-da-grande-muralha-impulsiona-renda-e-combate-a-pobre",
-      "title": "Preservação da Grande Muralha impulsiona renda e combate à pobreza na China",
-      "date": "2026-12-26",
-      "source_url": "https://www.ocafezinho.com/2026-12-26/preservacao-da-grande-muralha-impulsiona-renda-e-combate-a-pobreza-na-china/"
+      "status": "skipped",
+      "reason": "turismo_estrangeiro_fora_do_brasil",
+      "title": "Preservação da Grande Muralha impulsiona renda e combate à pobreza"
     }
   },
   "published_ids": [
@@ -245,7 +242,6 @@
     331565,
     330992,
     333400,
-    333531,
-    333774
+    333531
   ]
 }

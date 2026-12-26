@@ -36,14 +36,16 @@ HOLLYWOOD_ONLY_RE = re.compile(
     re.I,
 )
 
-BRAZIL_CULTURE_RE = re.compile(
-    r"\b(brasil|brasileir[oa]|turismo|viagem|viagens|carnaval|blocos|balneário camboriú|"
-    r"rio de janeiro|carioca|são paulo|paulist[ao]|salvador|bahia|baian[oa]|recife|olinda|"
+BRAZIL_ANCHOR_RE = re.compile(
+    r"\b(brasil|brasileir[oa]s?|carnaval|blocos|balneário camboriú|"
+    r"rio de janeiro|carioca|são paulo|paulist[ao]|salvador|bahia|baian[oa]|recife|olinda|marco zero|"
     r"pernambuc|belém|pará|paraense|amazôn|raoni|belo horizonte|\bbh\b|minas gerais|mineir[oa]|"
-    r"florianópolis|santa catarina|curitiba|porto alegre|manaus|fortaleza|ceará|paraty|ouro preto|"
-    r"nordeste|pantanal|iguaçu|samba|choro|forró|frevo|carimbó|bossa nova|mpb|racionais|"
-    r"gastronomia|boteco|praia|show|festival|cinema brasileiro|feito pipa|flamengo|marta|"
-    r"padilha|museu|patrimônio|cultura popular|réveillon)\b",
+    r"florianópolis|santa catarina|procon-sc|curitiba|paraná|porto alegre|rio grande do sul|gaúch[oa]|"
+    r"manaus|fortaleza|ceará|cearense|paraty|ouro preto|fóz do iguaçu|iguaçu|pantanal|lençóis maranhenses|"
+    r"nordeste|nordestin[oa]|sudeste|centro-oeste|maranhão|alagoas|maceió|natal|joão pessoa|aracaju|"
+    r"samba|choro|forró|frevo|carimbó|bossa nova|mpb|tropicália|mutantes|racionais|boteco|"
+    r"cinema brasileiro|filme brasileiro|feito pipa|flamengo|maracanã|marta|padilha|"
+    r"baile do menino deus|círio de nazaré|parintins|cultura brasileira)\b",
     re.I,
 )
 
@@ -80,12 +82,12 @@ def classify_post(title, excerpt_txt, categories):
         return False, "politica_partidaria_no_titulo"
     if HOLLYWOOD_ONLY_RE.search(title) and not re.search(r"\b(turismo|carnaval|show|balneário|rio|salvador|bh|recife|belém)\b", title, re.I):
         return False, "entretenimento_estrangeiro_sem_turismo_br"
+    if BRAZIL_ANCHOR_RE.search(title):
+        return True, "cat_turismo_brasil" if 18896 in categories else "cultura_turismo_brasil"
+    if BRAZIL_ANCHOR_RE.search(excerpt_txt) and not POLITICS_BLOCK_RE.search(excerpt_txt):
+        return True, "cat_turismo_brasil_resumo" if 18896 in categories else "cultura_brasil_resumo"
     if 18896 in categories:
-        return True, "cat_turismo"
-    if BRAZIL_CULTURE_RE.search(title):
-        return True, "cultura_turismo_brasil"
-    if BRAZIL_CULTURE_RE.search(excerpt_txt) and not POLITICS_BLOCK_RE.search(excerpt_txt):
-        return True, "cultura_brasil_resumo"
+        return False, "turismo_estrangeiro_fora_do_brasil"
     return False, "fora_do_recorte_tematico_brasil"
 
 
